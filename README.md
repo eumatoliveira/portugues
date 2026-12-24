@@ -13,7 +13,7 @@
 ## Vídeo
 
 <p align="center">
-  <a href="docs/site/assets/ads-portugues.mp4"><img src="docs/imagens/video-capa.jpg" width="720" alt="Assistir ao vídeo de apresentação da linguagem Português, 13 segundos, em português e com legendas"></a>
+  <a href="https://portugues-docs.vercel.app/assets/ads-portugues.mp4"><img src="docs/imagens/video-capa.jpg" width="720" alt="Assistir ao vídeo de apresentação da linguagem Português, 13 segundos, em português e com legendas"></a>
 </p>
 
 E se programar fosse tão simples quanto escrever uma frase em português? Em 13 segundos, conheça uma linguagem sem chaves, sem ponto e vírgula e sem palavras em inglês. Clique na imagem para assistir.
