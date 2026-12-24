@@ -1,0 +1,14 @@
+{
+  "full_name": "SAP/cloud-sdk-js",
+  "html_url": "https://github.com/SAP/cloud-sdk-js",
+  "license": {
+    "key": "apache-2.0",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://api.github.com/licenses/apache-2.0",
+    "node_id": "MDc6TGljZW5zZTI="
+  },
+  "archived": false,
+  "default_branch": "main",
+  "description": "Use the SAP Cloud SDK for JavaScript / TypeScript to reduce development effort when building applications on SAP Business Technology Platform that communicate with SAP solutions and services such as SAP S/4HANA Cloud, SAP SuccessFactors, and many others. "
+}

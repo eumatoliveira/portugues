@@ -1,0 +1,3 @@
+- [LICENSE](https://raw.githubusercontent.com/electron/electron/54b8578b4db6f629df14f2ee884235863ef710c8/LICENSE) 5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d
+- [README.md](https://raw.githubusercontent.com/electron/electron/54b8578b4db6f629df14f2ee884235863ef710c8/README.md) cb788749d3f0d3991e9c17b0cbcd9fd15a8c9bd73e45874d0a936fdbd9d3745b
+- [docs/tutorial/security.md](https://raw.githubusercontent.com/electron/electron/54b8578b4db6f629df14f2ee884235863ef710c8/docs/tutorial/security.md) e62ac53eafd16ca58d1cc9267a95612495f550505e3a53c32243f035540cbdb1

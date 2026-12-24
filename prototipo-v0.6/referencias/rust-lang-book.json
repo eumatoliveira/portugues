@@ -1,0 +1,14 @@
+{
+  "full_name": "rust-lang/book",
+  "html_url": "https://github.com/rust-lang/book",
+  "license": {
+    "key": "other",
+    "name": "Other",
+    "spdx_id": "NOASSERTION",
+    "url": null,
+    "node_id": "MDc6TGljZW5zZTA="
+  },
+  "archived": false,
+  "default_branch": "main",
+  "description": "The Rust Programming Language"
+}

@@ -1,0 +1,14 @@
+{
+  "full_name": "electron/electron",
+  "html_url": "https://github.com/electron/electron",
+  "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+  },
+  "archived": false,
+  "default_branch": "main",
+  "description": ":electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS"
+}

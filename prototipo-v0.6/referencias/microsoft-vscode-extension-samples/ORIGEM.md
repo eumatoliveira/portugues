@@ -1,0 +1,3 @@
+- [LICENSE](https://raw.githubusercontent.com/microsoft/vscode-extension-samples/ea85cf9019d7d777b666445e6988a712096e0cd9/LICENSE) 20535828272932407c2f5172aeb714ac7b374a34e5ecb1825af509f2902cde54
+- [README.md](https://raw.githubusercontent.com/microsoft/vscode-extension-samples/ea85cf9019d7d777b666445e6988a712096e0cd9/README.md) 79a2cfb600b03b2f533c6d4da0831614cb6580cb5b76c795ea9eddaa07ee8364
+- [completions-sample/README.md](https://raw.githubusercontent.com/microsoft/vscode-extension-samples/ea85cf9019d7d777b666445e6988a712096e0cd9/completions-sample/README.md) 1a4f91c44c2e868c7008ac82bc01db6d92ff53760af6a9eb33294454a75d7cc5

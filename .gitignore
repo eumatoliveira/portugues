@@ -1,0 +1,22 @@
+# Rust build outputs / Saídas de compilação Rust
+/target/
+
+# Generated output folders / Pastas de código gerado
+/gerado/
+**/gerado/
+/alvo/
+**/alvo/
+
+# Temp & editor artifacts / Temporários e editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# Python & local tool caches / Caches de Python e de ferramentas locais
+__pycache__/
+*.pyc
+.impeccable/
+
+# Local extension packages / Pacotes locais da extensão
+*.vsix

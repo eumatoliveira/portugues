@@ -1,0 +1,14 @@
+{
+  "full_name": "nodejs/docker-node",
+  "html_url": "https://github.com/nodejs/docker-node",
+  "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+  },
+  "archived": false,
+  "default_branch": "main",
+  "description": "Official Docker Images for Node.js :whale: :turtle: :rocket: "
+}

@@ -1,0 +1,1 @@
+{"name":"ptg-cloud-tools","private":true,"scripts":{"vercel":"vercel","netlify":"netlify","cloudflare":"wrangler","supabase":"supabase"}}

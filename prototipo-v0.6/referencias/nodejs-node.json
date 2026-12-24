@@ -1,0 +1,14 @@
+{
+  "full_name": "nodejs/node",
+  "html_url": "https://github.com/nodejs/node",
+  "license": {
+    "key": "other",
+    "name": "Other",
+    "spdx_id": "NOASSERTION",
+    "url": null,
+    "node_id": "MDc6TGljZW5zZTA="
+  },
+  "archived": false,
+  "default_branch": "main",
+  "description": "Node.js JavaScript runtime \u2728\ud83d\udc22\ud83d\ude80\u2728"
+}

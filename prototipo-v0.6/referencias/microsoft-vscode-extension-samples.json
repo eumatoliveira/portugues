@@ -1,0 +1,14 @@
+{
+  "full_name": "microsoft/vscode-extension-samples",
+  "html_url": "https://github.com/microsoft/vscode-extension-samples",
+  "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+  },
+  "archived": false,
+  "default_branch": "main",
+  "description": "Sample code illustrating the VS Code extension API."
+}

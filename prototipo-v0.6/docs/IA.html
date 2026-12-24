@@ -1,0 +1,116 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aprendizado de máquina e redes neurais • Python 3.12</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="aprendizado-de-máquina-e-redes-neurais--python-312">Aprendizado
+de máquina e redes neurais • Python 3.12</h1>
+<p>A instalação de IA é opcional. O gerador Node e a prévia do navegador
+não precisam de PyTorch. Não é preciso instalar Ollama nem ter GPU. Abra
+um terminal na raiz extraída do ZIP. Os exemplos usam dados locais do
+scikit-learn ou dados sintéticos. A primeira instalação das bibliotecas
+usa internet.</p>
+<h2 id="windows--powershell">Windows • PowerShell</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span><span class="dv">3.12</span> <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>m pip install <span class="op">-</span>r ia<span class="op">/</span>requirements<span class="op">.</span><span class="fu">txt</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>m pip install torch<span class="op">==</span><span class="dv">2.8</span><span class="op">.</span><span class="dv">0</span> <span class="op">--</span>index-url https<span class="op">://</span>download<span class="op">.</span><span class="fu">pytorch</span><span class="op">.</span><span class="fu">org</span><span class="op">/</span>whl<span class="op">/</span>cpu</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> ia<span class="op">/</span>exemplos<span class="op">/</span>cnn<span class="op">.</span><span class="fu">py</span></span></code></pre></div>
+<p>Para rodar apenas os modelos clássicos, omita a instalação de torch e
+use svm.py. No Linux use python3.12 e .venv/bin/python. As versões
+reproduzem o ensaio em CPU Linux. Antes de colocar em produção, revise
+atualizações e valide compatibilidade no seu ambiente.</p>
+<h2 id="da-frase-ao-programa">Da frase ao programa</h2>
+<p>Em um arquivo de texto chamado modelo.ptg escreva uma instrução da
+tabela. Rode node projeto.js modelo.ptg. O terminal mostra o caminho da
+nova pasta. Rode o src/treinar.py dela com o Python do ambiente virtual.
+Para fazer tudo pelo terminal com um exemplo pronto</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">$pasta</span> <span class="op">=</span> node projeto<span class="op">.</span><span class="fu">js</span> ia<span class="op">/</span>exemplos<span class="op">/</span>cnn<span class="op">.</span><span class="fu">ptg</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> <span class="st">&quot;</span><span class="va">$pasta</span><span class="st">\src\treinar.py&quot;</span></span></code></pre></div>
+<p>O navegador exporta Python ou YAML. A extensão usa os comandos de
+geração descritos em INSTALACAO.md. Cada treino é um programa separado
+de uma linha. Não misture janela ou cálculos com a instrução. O
+código-fonte está em ia/modelos.js. Os treinos rodam somente quando você
+executa Python. Nenhum arquivo de pesos é salvo. Os resultados são JSON
+no terminal.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Português</th>
+<th>English</th>
+<th>Arquivo em ia/exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>treinar regressão linear</td>
+<td>train linear regression</td>
+<td>linear.py</td>
+</tr>
+<tr class="even">
+<td>treinar regressão logística</td>
+<td>train logistic regression</td>
+<td>logistica.py</td>
+</tr>
+<tr class="odd">
+<td>treinar árvore de decisão</td>
+<td>train decision tree</td>
+<td>arvore.py</td>
+</tr>
+<tr class="even">
+<td>treinar floresta aleatória</td>
+<td>train random forest</td>
+<td>floresta.py</td>
+</tr>
+<tr class="odd">
+<td>treinar vizinhos mais próximos</td>
+<td>train nearest neighbors</td>
+<td>knn.py</td>
+</tr>
+<tr class="even">
+<td>treinar svm</td>
+<td>train svm</td>
+<td>svm.py</td>
+</tr>
+<tr class="odd">
+<td>treinar agrupamento</td>
+<td>train clustering</td>
+<td>kmeans.py</td>
+</tr>
+<tr class="even">
+<td>treinar rede neural</td>
+<td>train neural network</td>
+<td>mlp.py</td>
+</tr>
+<tr class="odd">
+<td>treinar rede convolucional</td>
+<td>train convolutional network</td>
+<td>cnn.py</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reproduzir-e-interpretar">Reproduzir e interpretar</h2>
+<p>Rode python ia/testar.py usando o ambiente configurado e Node no
+PATH. O script cria projetos temporários, compara o Python gerado com os
+exemplos, executa os nove treinos e verifica as métricas. O registro
+original está em ia/resultados.json. A semente é 42 e a divisão
+treino/teste é 80/20. Os números podem variar com plataforma e versão.
+Não há validação cruzada, ajuste de hiperparâmetros, importação
+automática de CSV ou serviço de inferência.</p>
+<ul>
+<li>Classificação usa load_digits. O F1 macro atribui o mesmo peso a
+cada dígito. As redes usam 12 épocas na CPU. Os resultados são de um
+único particionamento.</li>
+<li>Regressão linear usa make_regression. MAE mede o erro absoluto médio
+na unidade do alvo sintético e R² mede ajuste relativo à média.</li>
+<li>K-means usa make_blobs com quatro grupos. A silhueta mede separação
+e coesão sem usar os rótulos no treino.</li>
+</ul>
+<h2 id="documentação-oficial">Documentação oficial</h2>
+<ul>
+<li><a
+href="https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html">https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html</a></li>
+<li><a
+href="https://pytorch.org/get-started/locally/">https://pytorch.org/get-started/locally/</a></li>
+<li><a
+href="https://scikit-learn.org/stable/common_pitfalls.html">https://scikit-learn.org/stable/common_pitfalls.html</a></li>
+<li><a
+href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html</a></li>
+</ul>
+</main>

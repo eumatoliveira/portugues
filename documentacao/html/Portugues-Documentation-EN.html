@@ -1,0 +1,767 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Português — Complete Documentation (v0.3)</title><style>
+@page {
+  size: A4;
+  margin: 15mm 14mm 17mm 14mm;
+  @bottom-left {
+    content: "Português Programming Language — v0.3 / Spec v0.0.1";
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 7.5pt;
+    color: #64748b;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 7.5pt;
+    color: #475569;
+  }
+}
+@page :first {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 8.4pt;
+  line-height: 1.42;
+  color: #1e293b;
+  background: #ffffff;
+}
+.cover {
+  height: 297mm;
+  padding: 28mm 22mm 22mm 22mm;
+  background: linear-gradient(155deg, #0b192c 0%, #102a43 55%, #0f4c5c 100%);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+}
+.cover-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  border-radius: 999px;
+  font-size: 8.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 18mm;
+}
+.cover h1 {
+  font-size: 40pt;
+  line-height: 1.08;
+  margin: 0 0 8mm 0;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.cover .subtitle {
+  font-size: 14pt;
+  line-height: 1.45;
+  color: #cbd5e1;
+  max-width: 145mm;
+  margin: 0 0 14mm 0;
+}
+.cover-code {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-left: 4px solid #22c55e;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  font-size: 9.2pt;
+  line-height: 1.55;
+  color: #e2e8f0;
+  white-space: pre;
+}
+.cover-meta {
+  border-top: 1px solid rgba(148, 163, 184, 0.35);
+  padding-top: 6mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8mm;
+  font-size: 8.5pt;
+  color: #cbd5e1;
+}
+.cover-meta strong {
+  display: block;
+  color: #ffffff;
+  font-size: 9.2pt;
+  margin-top: 2px;
+}
+h1.section {
+  font-size: 14.5pt;
+  color: #0f172a;
+  border-bottom: 2.5px solid #0f766e;
+  padding-bottom: 3px;
+  margin: 12px 0 8px 0;
+  page-break-after: avoid;
+}
+h2 {
+  font-size: 11.5pt;
+  color: #0f4c5c;
+  margin: 14px 0 6px 0;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 10pt;
+  color: #1e293b;
+  margin: 10px 0 4px 0;
+  page-break-after: avoid;
+}
+p { margin: 0 0 7px 0; }
+ul, ol { margin: 0 0 8px 0; padding-left: 18px; }
+li { margin-bottom: 3px; }
+.toc {
+  columns: 1;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px 0;
+}
+.toc li {
+  padding: 4px 0;
+  border-bottom: 1px dotted #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5pt;
+}
+.toc li span.num {
+  color: #0f766e;
+  font-weight: 700;
+  min-width: 28px;
+  display: inline-block;
+}
+.toc-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.page-break { page-break-before: auto; margin-top: 16px; }
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  font-size: 7.7pt;
+  line-height: 1.42;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 6px 0 10px 0;
+  page-break-inside: avoid;
+}
+code {
+  font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  font-size: 8.3pt;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 10px 0;
+  font-size: 7.9pt;
+  page-break-inside: auto;
+}
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th {
+  background: #0f4c5c;
+  color: #ffffff;
+  text-align: left;
+  padding: 5px 6px;
+  font-weight: 600;
+}
+td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 3px 5px;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f8fafc; }
+.callout {
+  border-left: 4px solid #0f766e;
+  background: #f0fdfa;
+  padding: 8px 11px;
+  border-radius: 0 6px 6px 0;
+  margin: 8px 0;
+  font-size: 8.6pt;
+  page-break-inside: avoid;
+}
+.callout.warn {
+  border-left-color: #d97706;
+  background: #fffbeb;
+}
+.callout.info {
+  border-left-color: #0284c7;
+  background: #f0f9ff;
+}
+.callout strong { color: #0f172a; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 6px 0 8px 0;
+}
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  page-break-inside: avoid;
+}
+.card h3 { margin: 0 0 4px 0; color: #0f4c5c; font-size: 9.2pt; }
+.svg-wrap {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+  background: #f8fafc;
+  margin: 8px 0 10px 0;
+  page-break-inside: avoid;
+}
+.ok { color: #15803d; font-weight: 600; }
+.recheck { color: #b45309; font-weight: 600; }
+.unconf { color: #b91c1c; font-weight: 600; }
+.small { font-size: 7.8pt; color: #475569; }
+</style></head><body>
+<div class="cover">
+  <div>
+    <div class="cover-badge">Official Documentation · v0.3 · Specification v0.0.1</div>
+    <h1>Português</h1>
+    <p class="subtitle">A statically typed programming language with a controlled natural-language surface (Portuguese, English, and Spanish), compiled by a pure Rust core into deterministic JavaScript ES Modules.</p>
+    <div class="cover-code">language english
+// Official first program
+function main() {
+    constant name = "Matheus"
+    print("Hello, {name}!")
+    for number in 1..=5 {
+        print(number)
+    }
+    print("Welcome to the Português language!")
+}</div>
+  </div>
+  <div class="cover-meta">
+    <div>Edition<strong>English</strong></div>
+    <div>Date<strong>December 24, 2026</strong></div>
+    <div>License<strong>MIT OR Apache-2.0</strong></div>
+    <div>Compiler<strong>Pure Rust (no I/O in core)</strong></div>
+    <div>MVP Target<strong>JavaScript (.mjs) + ECMA-426</strong></div>
+    <div>Legacy<strong>prototipo-v0.5 (regex/ML)</strong></div>
+  </div>
+</div>
+
+<h1 class="section">Table of Contents</h1>
+<div class="toc-box">
+  <ul class="toc">
+    <li><span><span class="num">01</span> Vision, DNA, and Core Principles</span></li>
+    <li><span><span class="num">02</span> Installation, <code>ptg</code> CLI, and Environment Status</span></li>
+    <li><span><span class="num">03</span> Compiler Architecture and Pipeline</span></li>
+    <li><span><span class="num">04</span> Multilingual Lexical Reference (PT / EN / ES)</span></li>
+    <li><span><span class="num">05</span> Formal EBNF Grammar and Pratt Precedence</span></li>
+    <li><span><span class="num">06</span> Type System and Execution Semantics</span></li>
+    <li><span><span class="num">07</span> Practical Guide, Web/Backend Targets, and Translation</span></li>
+    <li><span><span class="num">08</span> Complete Diagnostics Catalog (PTG-XXXX)</span></li>
+    <li><span><span class="num">09</span> Cognitive Accessibility</span></li>
+    <li><span><span class="num">10</span> Custom IDE Strategy: Monaco, Monarch, and Code - OSS</span></li>
+    <li><span><span class="num">11</span> Ecosystem, Local AI, and Roadmap (v0.4 → v3.x)</span></li>
+    <li><span><span class="num">12</span> Verified Official Sources, Licenses, and Legacy v0.5</span></li>
+  </ul>
+</div>
+
+<div class="callout info">
+  <strong>Engineering transparency:</strong> This manual strictly separates what is <strong>already implemented</strong> in the Rust MVP (v0.1–v0.3) from the <strong>planned roadmap</strong> (v0.4–v3.x) and the legacy <code>prototipo-v0.5/</code> template prototype.
+</div>
+
+<h1 class="section">1. Vision, DNA, and Core Principles</h1>
+<p><strong>Português</strong> (extension <code>.ptg</code>, CLI <code>ptg</code>) lowers the barrier between human reasoning and production software engineering. Instead of relying on opaque AI-generated code, developers author <strong>controlled natural language</strong> (Portuguese, English, or Spanish) while the compiler emits deterministic, readable backend code commented line-by-line back to the source.</p>
+
+<div class="grid-2">
+  <div class="card"><h3>Single source of truth</h3><p>The <code>.ptg</code> file is always authoritative. Output under <code>gerado/&lt;target&gt;/</code> is derived, never hand-edited, and regenerated on change.</p></div>
+  <div class="card"><h3>Accessibility by design</h3><p>Built to support neurodivergent learners (ADHD, autism, dyslexia, intellectual disabilities): one idea per line, explicit <code>{}</code> braces, plain error messages.</p></div>
+  <div class="card"><h3>100% CPU, offline compiler</h3><p>Compiling and checking <code>.ptg</code> requires no GPU or LLM. Any local AI assistant is strictly optional and on-demand (RAG, v0.6+).</p></div>
+  <div class="card"><h3>Foundational safety from day 1</h3><p>No <code>eval</code>, safe escaping of ECMAScript reserved words, zero silent installs, and parameterized SQL when PostgreSQL arrives.</p></div>
+</div>
+
+<h2>Planned technology DNA</h2>
+<table>
+  <thead><tr><th>Reference</th><th>Borrowed characteristic</th><th>Repository status</th></tr></thead>
+  <tbody>
+    <tr><td>Python</td><td>Simplicity, readability, <code>/</code> division always yields <code>Real</code></td><td>Partial in MVP v0.3</td></tr>
+    <tr><td>TypeScript</td><td>Static, strong, inferred type checking prior to JS emit</td><td>Implemented in MVP v0.3</td></tr>
+    <tr><td>JavaScript / Node.js</td><td>Deterministic <code>.mjs</code> ES Modules, local and web execution</td><td>Implemented in MVP v0.3</td></tr>
+    <tr><td>Rust</td><td>Safe compiler (<code>unsafe_code = "forbid"</code>), immutable by default</td><td>Implemented in MVP v0.3</td></tr>
+    <tr><td>R / PyTorch / scikit-learn</td><td>Statistics, vectors, ML, neural networks</td><td>Legacy scripts in <code>prototipo-v0.5/ia/</code> (v0.8)</td></tr>
+    <tr><td>React / PostgreSQL</td><td>Declarative UI and table DSL / parameterized SQL</td><td>Roadmap v0.5 / v0.9</td></tr>
+    <tr><td>WebAssembly / LLVM / CUDA</td><td>Portable Wasm, native binaries, GPU via NVPTX</td><td>Roadmap v1.x / v2.x</td></tr>
+    <tr><td>COBOL / Mainframe</td><td>GnuCOBOL (❌ unconfirmed) and REST via IBM z/OS Connect (⚠️)</td><td>Roadmap v3.x</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h1 class="section">2. Installation, <code>ptg</code> CLI, and Environment Status</h1>
+<h2>Prerequisites</h2>
+<ul>
+  <li><strong>Rust / Cargo</strong> (verified with Cargo <code>1.100.1</code>, edition 2021, <code>rust-version = "1.75"</code>).</li>
+  <li><strong>Node.js</strong> on <code>PATH</code> for running generated <code>.mjs</code> modules and golden tests (verified with Node <code>v24.14.0</code>).</li>
+  <li><strong>Windows (MSVC):</strong> Build Tools with C++ <strong>and</strong> the <em>Windows 10/11 SDK</em> (provides <code>kernel32.lib</code>).</li>
+</ul>
+
+<div class="callout warn">
+  <strong>Verified local status (2026-12-24):</strong> <code>cargo fmt --check</code>, <code>cargo check --workspace --all-targets</code>, <code>cargo clippy --workspace --all-targets -- -D warnings</code>, and <code>cargo doc</code> exited with <code>0</code>. Linking <code>cargo test</code> and the <code>ptg</code> executable is currently <strong>blocked</strong> because local VS 2026 BuildTools lacks the Windows SDK (<code>LNK1181: kernel32.lib</code>). Nothing was installed automatically without consent.
+</div>
+
+<h2><code>ptg</code> CLI commands</h2>
+<table>
+  <thead><tr><th>Command (EN alias)</th><th>PT / ES aliases</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>ptg new &lt;dir&gt; [--language pt|en|es]</code></td><td><code>novo</code> / <code>nuevo</code></td><td>Scaffolds <code>portugues.toml</code>, <code>api.backend.ptg</code>, and <code>loja.web.ptg</code></td></tr>
+    <tr><td><code>ptg run &lt;file.ptg&gt; [--verbose]</code></td><td><code>executar</code> / <code>ejecutar</code></td><td>Compiles to <code>gerado/&lt;target&gt;/</code> and runs via <code>ExecutorNode</code></td></tr>
+    <tr><td><code>ptg build &lt;file|dir&gt; [--target web|backend] [--out dir]</code></td><td><code>compilar</code> / <code>compila</code></td><td>Emits <code>.mjs</code>, <code>.mjs.map</code>, <code>ptg_runtime.mjs</code>, and <code>index.html</code> (web)</td></tr>
+    <tr><td><code>ptg check &lt;file|dir&gt; [--format text|json]</code></td><td><code>verificar</code> / <code>verifica</code></td><td>Checks without emitting files; text or LSP-compatible JSON</td></tr>
+    <tr><td><code>ptg watch &lt;dir|file.ptg&gt;</code></td><td><code>observar</code></td><td>Polls mtimes (300 ms) and rebuilds only the modified target</td></tr>
+    <tr><td><code>ptg translate &lt;file.ptg&gt; --to pt|en|es [--write]</code></td><td><code>traduzir</code> / <code>traduce</code></td><td>Converts keywords, types, builtins, and header keeping comments intact</td></tr>
+    <tr><td><code>ptg version</code> / <code>ptg help</code></td><td><code>versao</code> / <code>ajuda</code> / <code>ayuda</code></td><td>Prints version or usage help</td></tr>
+  </tbody>
+</table>
+
+<h2>Exit codes and observability</h2>
+<ul>
+  <li><code>0</code> — success · <code>1</code> — compile/translation error · <code>2</code> — invalid CLI usage · <code>3</code> — runtime/environment error (e.g. <code>PTG-0901</code> missing Node).</li>
+  <li><code>--verbose</code> or <code>PTG_LOG=debug</code> emits structured key=value logs to stderr: <code>[ptg] fase=compilar arquivo=... destino=... idioma=... tokens=... itens=... ms=...</code>.</li>
+</ul>
+
+<h2>Workspace layout</h2>
+<pre><code>portugues/
+├── Cargo.toml                  # workspace (unsafe_code = "forbid", missing_docs = "warn")
+├── compilador/src/             # pure core WITHOUT I/O (idioma, diagnostico, lexico, ast, sintaxe, semantica, mapa_fonte, gerador_js, traducao)
+├── terminal/src/               # ptg binary + Adapters (executor, projeto, observador, observabilidade)
+├── especificacao/              # formal v0.0.1 spec (PT) + OVERVIEW.en.md
+├── conhecimento/               # curated ecosystem catalog (MCP, HF, webhooks, APIs, GitHub, SO)
+├── exemplos/ &amp; testes/casos/   # official programs and golden test cases
+├── documentacao/               # roadmap, scripts, and PDF manuals (PT/EN/ES)
+├── .agents/skills/portugues-lang/SKILL.md
+└── prototipo-v0.5/             # legacy regex + 9 ML scripts (Portugol-Studio excluded)</code></pre>
+
+<div class="page-break"></div>
+
+<h1 class="section">3. Compiler Architecture and Pipeline</h1>
+<p>The workspace isolates the <strong>pure compiler core</strong> (<code>compilador/</code>, zero filesystem or process calls) from <strong>external effects</strong> (<code>terminal/</code>, behind <code>Executor</code>, <code>SistemaArquivos</code>, and <code>Relogio</code> traits). The compiler depends on only three crates: <code>unicode-ident 1.0.27</code>, <code>unicode-normalization 0.1.26</code>, and <code>unicode-security 0.1.3</code>.</p>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 760 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c5c"/>
+    </marker>
+  </defs>
+  <rect x="8" y="20" width="95" height="52" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="55" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">arquivo.ptg</text>
+  <text x="55" y="57" text-anchor="middle" font-size="8.5" fill="#0369a1">PT / EN / ES</text>
+
+  <line x1="103" y1="46" x2="124" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="126" y="20" width="102" height="52" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="177" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">lexico.rs</text>
+  <text x="177" y="57" text-anchor="middle" font-size="8" fill="#0f766e">NFC · XID · UTS #39</text>
+
+  <line x1="228" y1="46" x2="249" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="251" y="20" width="100" height="52" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="301" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">sintaxe.rs</text>
+  <text x="301" y="57" text-anchor="middle" font-size="8" fill="#0f766e">RD + Pratt · AST</text>
+
+  <line x1="351" y1="46" x2="372" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="374" y="20" width="102" height="52" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="425" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">semantica.rs</text>
+  <text x="425" y="57" text-anchor="middle" font-size="8" fill="#0f766e">Scopes &amp; Types</text>
+
+  <line x1="476" y1="46" x2="497" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="499" y="20" width="110" height="52" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="554" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">gerador_js.rs</text>
+  <text x="554" y="57" text-anchor="middle" font-size="8" fill="#166534">.mjs + ECMA-426</text>
+
+  <line x1="609" y1="46" x2="630" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="632" y="14" width="120" height="64" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="692" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">gerado/&lt;dest&gt;/</text>
+  <text x="692" y="50" text-anchor="middle" font-size="8" fill="#92400e">backend: Node.js</text>
+  <text x="692" y="63" text-anchor="middle" font-size="8" fill="#92400e">web: index.html</text>
+
+  <!-- Secondary branches -->
+  <line x1="177" y1="72" x2="177" y2="108" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <rect x="108" y="110" width="138" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="177" y="129" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">traducao.rs</text>
+  <text x="177" y="143" text-anchor="middle" font-size="7.8" fill="#475569">PT ↔ EN ↔ ES (byte spans)</text>
+
+  <line x1="362" y1="72" x2="362" y2="108" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <rect x="275" y="110" width="195" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="372" y="129" text-anchor="middle" font-size="9.2" font-weight="700" fill="#7f1d1d">diagnostico.rs (PTG-XXXX)</text>
+  <text x="372" y="143" text-anchor="middle" font-size="7.8" fill="#991b1b">Text (PT/EN/ES) &amp; LSP JSON</text>
+
+  <line x1="554" y1="72" x2="554" y2="108" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <rect x="498" y="110" width="142" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="569" y="129" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e3a8a">mapa_fonte.rs</text>
+  <text x="569" y="143" text-anchor="middle" font-size="7.8" fill="#1d4ed8">Base64-VLQ Source Map v3</text>
+</svg>
+</div>
+
+
+<h2>Module responsibilities</h2>
+<table>
+  <thead><tr><th>Module</th><th>Responsibility</th><th>Key guarantee</th></tr></thead>
+  <tbody>
+    <tr><td><code>idioma.rs</code></td><td><code>Idioma</code> enum, keywords, types, builtins, NFC, accent folding</td><td>Single source for PT/EN/ES vocabulary</td></tr>
+    <tr><td><code>diagnostico.rs</code></td><td><code>Posicao</code>, <code>Faixa</code>, <code>Severidade</code> (LSP 1–4), text &amp; JSON renderers</td><td>Short, accessible, structured messages</td></tr>
+    <tr><td><code>lexico.rs</code></td><td>UTF-8 scanning, file directive, interpolation, UTS #39 checks</td><td>Zero panics on arbitrary UTF-8 input</td></tr>
+    <tr><td><code>ast.rs</code></td><td>Language-independent canonical AST + origin metadata</td><td>Shared representation for PT, EN, and ES</td></tr>
+    <tr><td><code>sintaxe.rs</code></td><td>Recursive descent + Pratt parser + statement sync recovery</td><td>Hard nesting cap (128) against overflow</td></tr>
+    <tr><td><code>semantica.rs</code></td><td>Lexical scopes, immutability, inference, return-path checking</td><td>Blocks invalid JS generation</td></tr>
+    <tr><td><code>mapa_fonte.rs</code></td><td>ECMA-426 Source Map v3 with self-contained Base64-VLQ</td><td>Maps generated lines back to <code>.ptg</code></td></tr>
+    <tr><td><code>gerador_js.rs</code></td><td>Emits <code>.mjs</code>, <code>ptg_runtime.mjs</code>, and <code>index.html</code> (web)</td><td>Byte-for-byte determinism &amp; <code>$</code> escaping</td></tr>
+    <tr><td><code>traducao.rs</code></td><td>Re-lex + reverse UTF-8 byte-span replacements</td><td>Preserves comments, whitespace, strings</td></tr>
+  </tbody>
+</table>
+
+<h2>Continuous target sync (<code>backend</code> and <code>web</code>)</h2>
+<p>Target selection order: (1) CLI <code>--target</code> flag; (2) <code>[destinos]</code> override in <code>portugues.toml</code>; (3) filename suffix (<code>*.web.ptg</code> → <code>gerado/web/</code>; <code>*.backend.ptg</code> or <code>*.ptg</code> → <code>gerado/backend/</code>). Data flow is strictly one-way (<code>.ptg</code> → <code>gerado/</code>): editing source under <code>ptg watch</code> rebuilds only the affected target.</p>
+
+<div class="callout">
+  <strong>Compilation never executes user code:</strong> only <code>ptg run</code> invokes Node.js explicitly. The <code>web</code> runtime writes output via <code>textContent</code> (never <code>innerHTML</code>), preventing HTML injection.
+</div>
+
+<div class="page-break"></div>
+
+<h1 class="section">4. Multilingual Lexical Reference (PT / EN / ES)</h1>
+<h2>4.1 Per-file language directive</h2>
+<p>The first significant line may declare the surface language. Without a directive, <strong>Portuguese</strong> is the default.</p>
+<ul>
+  <li>Portuguese: <code>idioma português</code> (or <code>idioma portugues</code>) — entry point <code>principal()</code></li>
+  <li>English: <code>language english</code> — entry point <code>main()</code></li>
+  <li>Spanish: <code>idioma español</code> (or <code>idioma espanol</code>) — entry point <code>principal()</code></li>
+</ul>
+<p class="small">Why per file? Accepting all three simultaneously would reserve short words like <code>e</code>, <code>o</code>, <code>y</code>, <code>en</code>, <code>si</code>, and <code>no</code>, preventing common user identifiers such as <code>y</code> in Portuguese.</p>
+
+<h2>4.2 Identifiers, accents, and Unicode security</h2>
+<ul>
+  <li><strong>UAX #31:</strong> start with <code>XID_Start</code> or <code>_</code>; continue with <code>XID_Continue</code> (<code>unicode-ident</code>).</li>
+  <li><strong>NFC:</strong> identifiers are normalized to Normalization Form C (composed <code>média</code> == decomposed <code>me&#x0301;dia</code>). Accents remain significant in user identifiers.</li>
+  <li><strong>Accent-insensitive keywords:</strong> <code>função</code>/<code>funcao</code>, <code>senão</code>/<code>senao</code>, and <code>función</code>/<code>funcion</code> resolve identically.</li>
+  <li><strong>UTS #39:</strong> emits <code>PTG-0007</code> for confusable identifiers sharing a <code>skeleton</code> (e.g., Latin <code>a</code> vs Cyrillic <code>а</code>) and <code>PTG-0008</code> for mixed scripts.</li>
+</ul>
+
+<h2>4.3 Official reserved keyword dictionary</h2>
+<table><thead><tr><th>Canonical</th><th>Portuguese</th><th>English</th><th>Spanish</th></tr></thead><tbody><tr><td><code>Func</code></td><td><code>função, funcao</code></td><td><code>function</code></td><td><code>función, funcion</code></td></tr><tr><td><code>Var</code></td><td><code>variável, variavel</code></td><td><code>variable</code></td><td><code>variable</code></td></tr><tr><td><code>Const</code></td><td><code>constante</code></td><td><code>constant</code></td><td><code>constante</code></td></tr><tr><td><code>Return</code></td><td><code>retorne</code></td><td><code>return</code></td><td><code>retorna</code></td></tr><tr><td><code>If</code></td><td><code>se</code></td><td><code>if</code></td><td><code>si</code></td></tr><tr><td><code>Else</code></td><td><code>senão, senao</code></td><td><code>else</code></td><td><code>sino</code></td></tr><tr><td><code>While</code></td><td><code>enquanto</code></td><td><code>while</code></td><td><code>mientras</code></td></tr><tr><td><code>For</code></td><td><code>para</code></td><td><code>for</code></td><td><code>para</code></td></tr><tr><td><code>In</code></td><td><code>em</code></td><td><code>in</code></td><td><code>en</code></td></tr><tr><td><code>Break</code></td><td><code>pare</code></td><td><code>break</code></td><td><code>rompe</code></td></tr><tr><td><code>Continue</code></td><td><code>continue</code></td><td><code>continue</code></td><td><code>continúa, continua</code></td></tr><tr><td><code>True</code></td><td><code>verdadeiro</code></td><td><code>true</code></td><td><code>verdadero</code></td></tr><tr><td><code>False</code></td><td><code>falso</code></td><td><code>false</code></td><td><code>falso</code></td></tr><tr><td><code>And</code></td><td><code>e</code></td><td><code>and</code></td><td><code>y</code></td></tr><tr><td><code>Or</code></td><td><code>ou</code></td><td><code>or</code></td><td><code>o</code></td></tr><tr><td><code>Not</code></td><td><code>não, nao</code></td><td><code>not</code></td><td><code>no</code></td></tr></tbody></table>
+
+<h2>4.4 Built-in types and functions</h2>
+<table><thead><tr><th>Category</th><th>Portuguese</th><th>English</th><th>Spanish</th></tr></thead><tbody><tr><td>Type / Integer</td><td><code>Inteiro</code></td><td><code>Integer</code></td><td><code>Entero</code></td></tr><tr><td>Type / Real</td><td><code>Real</code></td><td><code>Real</code></td><td><code>Real</code></td></tr><tr><td>Type / Text</td><td><code>Texto</code></td><td><code>Text</code></td><td><code>Texto</code></td></tr><tr><td>Type / Boolean</td><td><code>Lógico, Logico</code></td><td><code>Boolean</code></td><td><code>Lógico, Logico</code></td></tr><tr><td>Type / List</td><td><code>Lista&lt;T&gt;</code></td><td><code>List&lt;T&gt;</code></td><td><code>Lista&lt;T&gt;</code></td></tr><tr><td>Type / Void</td><td><code>Vazio</code></td><td><code>Void</code></td><td><code>Vacío, Vacio</code></td></tr><tr><td>Builtin / print</td><td><code>escreva(v)</code></td><td><code>print(v)</code></td><td><code>escribe(v)</code></td></tr><tr><td>Builtin / length</td><td><code>tamanho(x)</code></td><td><code>length(x)</code></td><td><code>longitud(x)</code></td></tr><tr><td>Builtin / append</td><td><code>adicione(l, v)</code></td><td><code>add(l, v)</code></td><td><code>agrega(l, v)</code></td></tr></tbody></table>
+
+<h2>4.5 Literals, escapes, interpolation, and comments</h2>
+<ul>
+  <li><strong>Integer:</strong> decimal digits up to <code>9007199254740991</code> (<code>2⁵³ - 1</code>). Higher values emit <code>PTG-0005</code>.</li>
+  <li><strong>Real:</strong> decimal point followed by a digit (<code>3.14</code>). In <code>1..=5</code>, <code>..</code> is never consumed as a float dot.</li>
+  <li><strong>Text:</strong> double quotes <code>"..."</code>. Escapes: <code>\n</code>, <code>\t</code>, <code>\r</code>, <code>\"</code>, <code>\\</code>, <code>\{</code>. Simple interpolation: <code>{identifier}</code>.</li>
+  <li><strong>Comments:</strong> line <code>// ...</code> and non-nested block <code>/* ... */</code>.</li>
+  <li><strong>Newlines:</strong> terminate statements outside <code>()</code>/<code>[]</code> unless the previous token requires continuation. <code>;</code> is optional.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h1 class="section">5. Formal EBNF Grammar and Pratt Precedence</h1>
+<p>Blocks are brace-delimited (<code>{ }</code>). The parser combines recursive descent for declarations/statements with <strong>Pratt parsing</strong> for expressions, enforcing a hard nesting cap of 128 and statement-level error recovery.</p>
+<pre><code>programa       = [ diretiva_idioma ] { NEWLINE } { declaracao { separador } } EOF ;
+diretiva_idioma = ( &quot;idioma&quot; ( &quot;português&quot; | &quot;portugues&quot; | &quot;español&quot; | &quot;espanol&quot; )
+                  | &quot;language&quot; &quot;english&quot; ) NEWLINE ;
+separador      = &quot;;&quot; | NEWLINE ;
+declaracao     = funcao | instrucao ;
+funcao         = FUNC IDENT &quot;(&quot; [ parametros ] &quot;)&quot; [ &quot;-&gt;&quot; tipo ] bloco ;
+parametros     = parametro { &quot;,&quot; parametro } [ &quot;,&quot; ] ;
+parametro      = IDENT &quot;:&quot; tipo ;
+bloco          = &quot;{&quot; { separador } { instrucao { separador } } &quot;}&quot; ;
+instrucao      = decl_var | retorno | BREAK | CONTINUE
+               | condicional | enquanto | para | atribuicao_ou_expr ;
+decl_var       = ( VAR | CONST ) IDENT [ &quot;:&quot; tipo ] &quot;=&quot; expr ;
+retorno        = RETURN [ expr ] ;
+condicional    = IF expr bloco { ELSE IF expr bloco } [ ELSE bloco ] ;
+enquanto       = WHILE expr bloco ;
+para           = FOR IDENT IN expr bloco ;
+atribuicao_ou_expr = expr [ &quot;=&quot; expr ] ;
+tipo           = IDENT [ &quot;&lt;&quot; tipo &quot;&gt;&quot; ] ;
+
+(* Pratt expression precedence — lowest to highest *)
+expr           = ou_logico ;
+ou_logico      = e_logico { OR e_logico } ;             (* bp 1/2  *)
+e_logico       = igualdade { AND igualdade } ;          (* bp 3/4  *)
+igualdade      = comparacao { (&quot;==&quot; | &quot;!=&quot;) comparacao } ; (* bp 5/6 *)
+comparacao     = intervalo { (&quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;&gt;=&quot;) intervalo } ; (* bp 7/8 *)
+intervalo      = aditivo [ (&quot;..&quot; | &quot;..=&quot;) aditivo ] ;   (* bp 9/10 *)
+aditivo        = multiplicativo { (&quot;+&quot; | &quot;-&quot;) multiplicativo } ; (* bp 11/12 *)
+multiplicativo = unario { (&quot;*&quot; | &quot;/&quot; | &quot;%&quot;) unario } ;  (* bp 13/14 *)
+unario         = (&quot;-&quot; | NOT) unario | posfixo ;         (* right bp 15 *)
+posfixo        = primario { &quot;(&quot; [ argumentos ] &quot;)&quot; | &quot;[&quot; expr &quot;]&quot; } ; (* bp 17 *)
+argumentos     = expr { &quot;,&quot; expr } [ &quot;,&quot; ] ;
+primario       = INTEIRO | REAL | TEXTO_SIMPLES | TEXTO_INTERPOLADO
+               | TRUE | FALSE | IDENT | &quot;[&quot; [ argumentos ] &quot;]&quot; | &quot;(&quot; expr &quot;)&quot; ;</code></pre>
+
+<h2>Precedence and associativity notes</h2>
+<ul>
+  <li>Binary arithmetic, comparison, and logical operators are left-associative.</li>
+  <li>Unary operators (<code>-</code>, <code>not</code>/<code>não</code>/<code>no</code>) use right binding power <code>15</code>, above <code>* / %</code> and below call/index (<code>17</code>).</li>
+  <li>Ranges <code>..</code> (exclusive) and <code>..=</code> (inclusive) sit between comparison and addition, enabling <code>for i in 0..n - 1</code>.</li>
+  <li>Assignments accept only simple identifiers (<code>x = ...</code>) or indexed list elements (<code>list[i] = ...</code>); otherwise <code>PTG-0108</code>.</li>
+</ul>
+
+<h1 class="section">6. Type System and Execution Semantics</h1>
+<ul>
+  <li><strong>Static, strong, inferred:</strong> every variable, call, list, and return is type-checked before emitting JavaScript.</li>
+  <li><strong>Single implicit widening:</strong> <code>Integer → Real</code>. Never <code>Real → Integer</code> and never <code>Text ↔ Integer</code>.</li>
+  <li><strong>Division <code>/</code>:</strong> always returns <code>Real</code> (e.g. <code>7 / 2 == 3.5</code>, like Python 3).</li>
+  <li><strong>Concatenation <code>+</code>:</strong> allows <code>Text + Text → Text</code>; mixing <code>Text</code> and <code>Integer</code> emits <code>PTG-0203</code> (use <code>"Value: {x}"</code>).</li>
+  <li><strong>Lists:</strong> <strong>0-based</strong> indexing. Empty lists require type annotations (<code>constant a: List&lt;Integer&gt; = []</code>). Out-of-bounds access throws a localized <code>RangeError</code> at runtime instead of returning <code>undefined</code>.</li>
+  <li><strong>Immutable by default:</strong> reassigning a <code>constant</code> emits <code>PTG-0302</code>. Loop bindings in <code>for</code> are immutable and block-scoped.</li>
+  <li><strong>Entry point:</strong> top-level functions support mutual recursion in any order. <code>main()</code> (EN) / <code>principal()</code> (PT/ES) is invoked automatically at module end.</li>
+  <li><strong>JS reserved-word escaping:</strong> user identifiers matching ECMA-262 §12.7.2 reserved words (or strict-mode words like <code>let</code>/<code>private</code>/<code>eval</code>) receive a <code>$</code> suffix in emitted JS (<code>class</code> → <code>class$</code>). Because <code>$</code> is outside <code>XID_Continue</code>, collisions are impossible.</li>
+  <li><strong>Localized booleans:</strong> prints <code>verdadeiro</code> (PT), <code>true</code> (EN), or <code>verdadero</code> (ES).</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h1 class="section">7. Practical Guide, Web/Backend Targets, and Translation</h1>
+<h2>7.1 Same program across languages</h2>
+<div class="grid-2">
+  <div class="card"><h3>Portuguese (<code>ola.ptg</code>)</h3><pre><code>idioma português
+função principal() {
+    constante nome = "Matheus"
+    escreva("Olá, {nome}!")
+    para número em 1..=5 {
+        escreva(número)
+    }
+}</code></pre></div>
+  <div class="card"><h3>Spanish (<code>hola.ptg</code>)</h3><pre><code>idioma español
+función principal() {
+    constante nombre = "Matheus"
+    escribe("¡Hola, {nombre}!")
+    para número en 1..=5 {
+        escribe(número)
+    }
+}</code></pre></div>
+</div>
+
+<h2>7.2 Functions, lists, and types (<code>media.ptg</code>)</h2>
+<pre><code>language english
+function calculate_average(grades: List&lt;Real&gt;) -&gt; Real {
+    variable total: Real = 0.0
+    for grade in grades {
+        total = total + grade
+    }
+    return total / length(grades)
+}
+
+function main() {
+    constant grades = [8.0, 9.0, 10.0]
+    print(calculate_average(grades))  // 9
+    print(true)                       // true
+}</code></pre>
+
+<h2>7.3 Generated JavaScript (origin comments + ECMA-426)</h2>
+<pre><code>// GERADO AUTOMATICAMENTE por ptg 0.3.0 — edite hello.ptg, não este arquivo.
+// GENERATED — edit hello.ptg, not this file.
+import { __ptg_escreva, __ptg_texto, __ptg_tamanho, __ptg_adicione, __ptg_indice, __ptg_definir_indice } from "./ptg_runtime.mjs";
+
+function principal() {
+  // hello.ptg:3 │ constant name = "Matheus"
+  const name = "Matheus";
+  // hello.ptg:4 │ print("Hello, {name}!")
+  __ptg_escreva(`Hello, ${__ptg_texto(name)}!`);
+  // hello.ptg:5 │ for number in 1..=5 {
+  const __ptg_fim_1 = 5;
+  for (let number = 1; number &lt;= __ptg_fim_1; number++) {
+    // hello.ptg:6 │ print(number)
+    __ptg_escreva(number);
+  }
+}
+
+// Ponto de entrada / Entry point
+principal();
+//# sourceMappingURL=hello.mjs.map</code></pre>
+
+<h2>7.4 Multi-target project and <code>portugues.toml</code></h2>
+<pre><code>[projeto]
+nome = "sample-project"
+idioma = "en"
+
+[destinos]
+# app.ptg = "web"   # overrides filename suffix</code></pre>
+<p>With <code>api.backend.ptg</code> and <code>loja.web.ptg</code> in one folder, <code>ptg build .</code> emits <code>gerado/backend/api.backend.mjs</code> and <code>gerado/web/index.html</code> + <code>loja.web.mjs</code>. Under <code>ptg watch .</code>, saving only <code>loja.web.ptg</code> rebuilds only the <code>web</code> target.</p>
+
+<h2>7.5 Byte-preserving translation (<code>ptg translate</code>)</h2>
+<p><code>traducao.rs</code> applies edits from the end of the UTF-8 buffer backwards: <strong>comments, blank lines, indentation, and string literals stay byte-identical</strong>. If a user identifier collides with a keyword in the target language (e.g. <code>y</code> from PT to ES), translation stops with <code>PTG-0401</code>.</p>
+
+<div class="page-break"></div>
+
+<h1 class="section">8. Complete Diagnostics Catalog (<code>PTG-XXXX</code>)</h1>
+<p>Sample output in accessible plain text and LSP-compatible JSON (<code>--format json</code>; JSON positions are 0-based per LSP, text display is 1-based):</p>
+<div class="grid-2">
+  <div class="card"><h3>Plain-text output</h3><pre><code>ERROR PTG-0201 — Incompatible types
+  --&gt; erro_tipo.ptg:2:28
+  |
+2 | constant age: Integer = "23"
+  |                         ^^^^
+Expected a value of type Integer, but found Text.
+Expected: Integer
+Received: Text
+Suggested fix: Use a number without quotes, for example: 23</code></pre></div>
+  <div class="card"><h3>JSON output (LSP)</h3><pre><code>[{
+  "file": "erro_tipo.ptg",
+  "range": {"start":{"line":1,"character":24},"end":{"line":1,"character":28}},
+  "severity": 1,
+  "code": "PTG-0201",
+  "source": "ptg",
+  "message": "Expected a value of type Integer, but found Text."
+}]</code></pre></div>
+</div>
+<table><thead><tr><th>Code</th><th>Severity (LSP)</th><th>Description</th></tr></thead><tbody><tr><td><code>PTG-0001</code></td><td>Error (1)</td><td>Invalid or unexpected character in source code.</td></tr><tr><td><code>PTG-0002</code></td><td>Error (1)</td><td>Unterminated text literal (&quot;...&quot;).</td></tr><tr><td><code>PTG-0003</code></td><td>Error (1)</td><td>Invalid escape sequence (allowed: \n \t \r \&quot; \\ \{).</td></tr><tr><td><code>PTG-0004</code></td><td>Error (1)</td><td>Unterminated block comment /* without */.</td></tr><tr><td><code>PTG-0005</code></td><td>Error (1)</td><td>Invalid number or Integer exceeding safe 53-bit range.</td></tr><tr><td><code>PTG-0006</code></td><td>Error (1)</td><td>Invalid or unterminated {...} interpolation.</td></tr><tr><td><code>PTG-0007</code></td><td>Warning (2)</td><td>Identifier visually confusable with another (UTS #39 skeleton).</td></tr><tr><td><code>PTG-0008</code></td><td>Warning (2)</td><td>Identifier mixes different Unicode scripts (UTS #39).</td></tr><tr><td><code>PTG-0009</code></td><td>Error (1)</td><td>Unknown language directive or placed after code.</td></tr><tr><td><code>PTG-0101</code></td><td>Error (1)</td><td>Unexpected token or general syntax error.</td></tr><tr><td><code>PTG-0102</code></td><td>Error (1)</td><td>Missing closing delimiter (}, ) or ]).</td></tr><tr><td><code>PTG-0103</code></td><td>Error (1)</td><td>Missing name (identifier).</td></tr><tr><td><code>PTG-0104</code></td><td>Error (1)</td><td>Missing valid type.</td></tr><tr><td><code>PTG-0105</code></td><td>Error (1)</td><td>Missing expression.</td></tr><tr><td><code>PTG-0106</code></td><td>Error (1)</td><td>break/continue used outside a loop.</td></tr><tr><td><code>PTG-0107</code></td><td>Error (1)</td><td>return used outside a function.</td></tr><tr><td><code>PTG-0108</code></td><td>Error (1)</td><td>Invalid assignment target (use variable or list[i]).</td></tr><tr><td><code>PTG-0201</code></td><td>Error (1)</td><td>Incompatible types.</td></tr><tr><td><code>PTG-0202</code></td><td>Error (1)</td><td>Condition for if/while must be Boolean.</td></tr><tr><td><code>PTG-0203</code></td><td>Error (1)</td><td>Operator incompatible with given types.</td></tr><tr><td><code>PTG-0204</code></td><td>Error (1)</td><td>Wrong number of arguments in function call.</td></tr><tr><td><code>PTG-0205</code></td><td>Error (1)</td><td>Incompatible return type or missing return path.</td></tr><tr><td><code>PTG-0206</code></td><td>Error (1)</td><td>Non-iterable value in for loop (expected range or List).</td></tr><tr><td><code>PTG-0207</code></td><td>Error (1)</td><td>Value is not indexable or index is not Integer.</td></tr><tr><td><code>PTG-0208</code></td><td>Error (1)</td><td>Empty list requires explicit annotation (: List&lt;Type&gt;).</td></tr><tr><td><code>PTG-0209</code></td><td>Error (1)</td><td>List with mixed element types.</td></tr><tr><td><code>PTG-0210</code></td><td>Error (1)</td><td>Range a..b requires two Integer bounds.</td></tr><tr><td><code>PTG-0211</code></td><td>Error (1)</td><td>Called expression is not a function.</td></tr><tr><td><code>PTG-0301</code></td><td>Error (1)</td><td>Name used before declaration.</td></tr><tr><td><code>PTG-0302</code></td><td>Error (1)</td><td>Attempt to reassign a constant.</td></tr><tr><td><code>PTG-0303</code></td><td>Error (1)</td><td>Name already declared in this scope.</td></tr><tr><td><code>PTG-0304</code></td><td>Error (1)</td><td>main()/principal() cannot take parameters or return a value.</td></tr><tr><td><code>PTG-0401</code></td><td>Error (1)</td><td>Identifier collision when translating to target language.</td></tr><tr><td><code>PTG-0402</code></td><td>Error (1)</td><td>Lexical errors prevent translating the file.</td></tr><tr><td><code>PTG-0901</code></td><td>Error (1)</td><td>Node.js not found on PATH.</td></tr><tr><td><code>PTG-0902</code></td><td>Error (1)</td><td>File or directory read/write error.</td></tr><tr><td><code>PTG-0903</code></td><td>Error (1)</td><td>Invalid portugues.toml configuration.</td></tr><tr><td><code>PTG-0904</code></td><td>Error (1)</td><td>Invalid CLI argument or destination.</td></tr></tbody></table>
+
+<div class="page-break"></div>
+
+<h1 class="section">9. Cognitive Accessibility</h1>
+<p>Designed to lower cognitive load and support developers with ADHD, autism, dyslexia, or intellectual disabilities:</p>
+<ul>
+  <li><strong>One idea per line:</strong> semicolons are optional, making code easier to scan.</li>
+  <li><strong>Full predictability:</strong> the same phrase always yields the same behavior without hidden coercions.</li>
+  <li><strong>Readable words over cryptic symbols:</strong> <code>and</code>, <code>or</code>, <code>not</code>, <code>for</code>, <code>in</code> instead of <code>&&</code>, <code>||</code>, <code>!</code>.</li>
+  <li><strong>Accent-insensitive keywords:</strong> prevents friction when switching keyboards or typing quickly.</li>
+  <li><strong>Plain-language diagnostics:</strong> at most 3 short sentences, exact <code>^</code> marker, actionable fix suggestion, neutral tone.</li>
+  <li><strong>Accessible <code>web</code> output:</strong> respects <code>prefers-color-scheme</code>, clean spacing, and <code>role="log" aria-live="polite"</code>.</li>
+</ul>
+
+<h1 class="section">10. Custom IDE Strategy: Monaco, Monarch, and Code - OSS</h1>
+<p>Building a custom IDE for Português follows a <strong>3-stage roadmap</strong>:</p>
+<table>
+  <thead><tr><th>Stage</th><th>Technology stack</th><th>Trade-offs &amp; requirements</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Lightweight Web Studio</strong></td><td><strong>Monaco Editor</strong> (MIT) + <strong>Monarch</strong> grammar + JSON diagnostics</td><td>Runs on any modest PC/browser; zero giant fork; same core editor powering VS Code.</td></tr>
+    <tr><td><strong>2. Extension + LSP</strong></td><td>VS Code / <strong>VSCodium</strong> (MIT, Open VSX) + Rust LSP server</td><td>Autocomplete, go-to-definition, hover, live diagnostics; optional MCP server (<code>rmcp</code>).</td></tr>
+    <tr><td><strong>3. Full Code - OSS fork</strong></td><td><strong>Code - OSS</strong> (<code>microsoft/vscode</code>, MIT license)</td><td>Requires Node matching <code>.nvmrc</code>, Python 3.11, Git Bash, C++ Build Tools + Windows SDK; must strip Microsoft trademarks/logos and use Open VSX.</td></tr>
+  </tbody>
+</table>
+<div class="callout warn">
+  <strong>About <code>github.com/code-oss-dev/code</code>:</strong> provenance and maintenance status of that repository could not be confirmed (marked <strong>UNCONFIRMED</strong>). The official open-source Code - OSS repo is <code>github.com/microsoft/vscode</code> (MIT); Microsoft's official VS Code binaries use proprietary terms and trademarks.
+</div>
+
+<h2>Monarch grammar snippet for <code>.ptg</code></h2>
+<p class="small">Verified API note: register grammars with <code>monaco.languages.setMonarchTokensProvider(id, def)</code>.</p>
+<pre><code>// Monaco Editor + Monarch (https://microsoft.github.io/monaco-editor/monarch.html)
+monaco.languages.register({ id: &#x27;portugues&#x27;, extensions: [&#x27;.ptg&#x27;] });
+
+monaco.languages.setMonarchTokensProvider(&#x27;portugues&#x27;, {
+  defaultToken: &#x27;&#x27;,
+  keywords: [
+    // PT
+    &#x27;função&#x27;, &#x27;funcao&#x27;, &#x27;variável&#x27;, &#x27;variavel&#x27;, &#x27;constante&#x27;, &#x27;retorne&#x27;,
+    &#x27;se&#x27;, &#x27;senão&#x27;, &#x27;senao&#x27;, &#x27;enquanto&#x27;, &#x27;para&#x27;, &#x27;em&#x27;, &#x27;pare&#x27;, &#x27;continue&#x27;,
+    &#x27;verdadeiro&#x27;, &#x27;falso&#x27;, &#x27;e&#x27;, &#x27;ou&#x27;, &#x27;não&#x27;, &#x27;nao&#x27;,
+    // EN
+    &#x27;function&#x27;, &#x27;variable&#x27;, &#x27;constant&#x27;, &#x27;return&#x27;, &#x27;if&#x27;, &#x27;else&#x27;, &#x27;while&#x27;,
+    &#x27;for&#x27;, &#x27;in&#x27;, &#x27;break&#x27;, &#x27;true&#x27;, &#x27;false&#x27;, &#x27;and&#x27;, &#x27;or&#x27;, &#x27;not&#x27;,
+    // ES
+    &#x27;función&#x27;, &#x27;funcion&#x27;, &#x27;retorna&#x27;, &#x27;si&#x27;, &#x27;sino&#x27;, &#x27;mientras&#x27;, &#x27;en&#x27;,
+    &#x27;rompe&#x27;, &#x27;continúa&#x27;, &#x27;continua&#x27;, &#x27;verdadero&#x27;, &#x27;y&#x27;, &#x27;o&#x27;, &#x27;no&#x27;
+  ],
+  typeKeywords: [
+    &#x27;Inteiro&#x27;, &#x27;Integer&#x27;, &#x27;Entero&#x27;, &#x27;Real&#x27;, &#x27;Texto&#x27;, &#x27;Text&#x27;,
+    &#x27;Lógico&#x27;, &#x27;Logico&#x27;, &#x27;Boolean&#x27;, &#x27;Lista&#x27;, &#x27;List&#x27;, &#x27;Vazio&#x27;, &#x27;Void&#x27;, &#x27;Vacío&#x27;, &#x27;Vacio&#x27;
+  ],
+  tokenizer: {
+    root: [
+      [/^\s*(idioma\s+(portugu[eê]s|espa[nñ]ol)|language\s+english)\b/, &#x27;metatag&#x27;],
+      [/\/\/.*/, &#x27;comment&#x27;],
+      [/\/\*/, &#x27;comment&#x27;, &#x27;@comment&#x27;],
+      [/&quot;/, { token: &#x27;string.quote&#x27;, next: &#x27;@string&#x27; }],
+      [/\d+\.\d+/, &#x27;number.float&#x27;],
+      [/\d+/, &#x27;number&#x27;],
+      [/\.\.=?|-&gt;|==|!=|&lt;=|&gt;=|[+\-*/%=&lt;&gt;]/, &#x27;operator&#x27;],
+      [/[a-zA-Z_\u00C0-\u024F][\w\u00C0-\u024F]*/, {
+        cases: {
+          &#x27;@keywords&#x27;: &#x27;keyword&#x27;,
+          &#x27;@typeKeywords&#x27;: &#x27;type&#x27;,
+          &#x27;@default&#x27;: &#x27;identifier&#x27;
+        }
+      }],
+      [/[{}()\[\],:;]/, &#x27;delimiter&#x27;]
+    ],
+    comment: [
+      [/[^/*]+/, &#x27;comment&#x27;],
+      [/\*\//, &#x27;comment&#x27;, &#x27;@pop&#x27;],
+      [/[/*]/, &#x27;comment&#x27;]
+    ],
+    string: [
+      [/[^\\&quot;{]+/, &#x27;string&#x27;],
+      [/\{/, { token: &#x27;delimiter.bracket&#x27;, next: &#x27;@interpolation&#x27; }],
+      [/\\[ntr&quot;\\{]/, &#x27;string.escape&#x27;],
+      [/\\./, &#x27;string.escape.invalid&#x27;],
+      [/&quot;/, { token: &#x27;string.quote&#x27;, next: &#x27;@pop&#x27; }]
+    ],
+    interpolation: [
+      [/[a-zA-Z_\u00C0-\u024F][\w\u00C0-\u024F]*/, &#x27;variable&#x27;],
+      [/\}/, { token: &#x27;delimiter.bracket&#x27;, next: &#x27;@pop&#x27; }]
+    ]
+  }
+});</code></pre>
+
+<div class="page-break"></div>
+
+<h1 class="section">11. Ecosystem, Local AI, and Roadmap (v0.4 → v3.x)</h1>
+<h2>Optional local AI layer and knowledge base (v0.6+)</h2>
+<ul>
+  <li><strong>No GPU required to code:</strong> the <code>ptg</code> compiler runs entirely on CPU.</li>
+  <li><strong>On-demand local LLM via RAG</strong> (not fine-tuning): compact quantized GGUF models (<code>Qwen2.5-Coder</code> 0.5B/1.5B, <code>SmolLM2</code> via Ollama or <code>llama.cpp</code>) paired with MIT multilingual embeddings (<code>intfloat/multilingual-e5-small</code> or <code>BAAI/bge-m3</code>). Actual VRAM/RAM usage: <strong>❌ UNCONFIRMED</strong> until benchmarked on target hardware.</li>
+  <li><strong>Curated <code>conhecimento/</code> layout:</strong> separates official docs (primary), test-verified best practices, domain business rules, and secondary GitHub/Stack Overflow snippets (requiring URL, date, CC BY-SA attribution, and tests).</li>
+</ul>
+
+<h2>Cataloged MCPs, APIs, and Webhooks (<code>conhecimento/catalogo-ecossistema.md</code>)</h2>
+<ul>
+  <li><strong>MCP:</strong> <code>modelcontextprotocol/servers</code> (filesystem, fetch; note: <code>server-postgres</code> archived/transitioning) and official Rust SDK <code>modelcontextprotocol/rust-sdk</code> (<code>rmcp</code>).</li>
+  <li><strong>Webhooks &amp; APIs:</strong> <strong>Standard Webhooks</strong> (<code>webhook-id</code>, <code>webhook-timestamp</code>, <code>webhook-signature</code> HMAC-SHA256), OpenAPI 3.1, GitHub Webhooks/REST API (<code>@octokit/webhooks</code>), and Stack Exchange API (CC BY-SA).</li>
+  <li><strong>Rust tooling references:</strong> <code>tower-lsp</code> / <code>lsp-server</code>, <code>logos</code>, <code>chumsky</code>, <code>tree-sitter</code>, <code>oxc</code>, <code>swc</code>.</li>
+</ul>
+
+<h2>Consolidated roadmap</h2>
+<table>
+  <thead><tr><th>Version</th><th>Status</th><th>Deliverables</th></tr></thead>
+  <tbody>
+    <tr><td>v0.0.1</td><td class="ok">Done</td><td>Formal EBNF, PT/EN/ES lexicon, types, diagnostics, accessibility guide</td></tr>
+    <tr><td>v0.1–v0.3</td><td class="ok">Implemented</td><td>Rust compiler, <code>.mjs</code> + ECMA-426, <code>backend</code>/<code>web</code> targets, <code>watch</code>, <code>translate</code></td></tr>
+    <tr><td>v0.4</td><td>Planned</td><td>Standard library, 64-bit <code>Integer</code> (<code>BigInt</code>), expression interpolation</td></tr>
+    <tr><td>v0.5</td><td>Planned</td><td>Modules, <code>Result</code>/<code>match</code>, HTTP, <code>ptg pacote adicionar</code>, Standard Webhooks, PostgreSQL table DSL</td></tr>
+    <tr><td>v0.6</td><td>Planned</td><td>LSP + VS Code/VSCodium ext + Monaco/Monarch Studio + MCP (<code>rmcp</code>) + RAG/local LLM</td></tr>
+    <tr><td>v0.7</td><td>Planned</td><td><code>ptg ambiente</code> (<code>rustup</code>-style explicit-consent toolchain manager)</td></tr>
+    <tr><td>v0.8</td><td>Planned</td><td>Port the 9 legacy ML scripts from <code>prototipo-v0.5/ia/</code> (PyTorch, scikit-learn, NumPy)</td></tr>
+    <tr><td>v0.9</td><td>Planned</td><td>Declarative React components and full PostgreSQL driver</td></tr>
+    <tr><td>v1.x</td><td>Planned</td><td>WebAssembly backend; Python and R adapters</td></tr>
+    <tr><td>v2.x</td><td>Planned</td><td>Native LLVM backend; NVIDIA GPU via LLVM NVPTX (<code>nvptx64-nvidia-cuda</code>, <code>ptx_kernel</code>)</td></tr>
+    <tr><td>v3.x</td><td>Planned</td><td>COBOL via GnuCOBOL (❌ unconfirmed) and mainframe via REST / IBM z/OS Connect (⚠️ re-verify)</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h1 class="section">12. Verified Official Sources, Licenses, and Legacy v0.5</h1>
+<p>Every external technical claim carries an explicit verification status. Pages gated by anti-bot checks (e.g. GnuCOBOL) are never bypassed and remain marked as unconfirmed.</p>
+<table><thead><tr><th>Technical fact</th><th>Official source</th><th>Status</th></tr></thead><tbody><tr><td>UAX #31: XID_Start / XID_Continue (Unicode 18.0.0)</td><td><code>unicode.org/reports/tr31/</code></td><td class="ok">✅ verified</td></tr><tr><td>UTS #39: skeleton / MixedScript (18.0.0)</td><td><code>unicode.org/reports/tr39/</code></td><td class="ok">✅ verified</td></tr><tr><td>ECMA-262: ID_Start &amp; 38 ReservedWord (§12.7.2)</td><td><code>tc39.es/ecma262/</code></td><td class="ok">✅ verified</td></tr><tr><td>Node.js ESM: .mjs always ES module</td><td><code>nodejs.org/api/esm.html</code></td><td class="ok">✅ verified</td></tr><tr><td>ECMA-426: Source Map v3 &amp; sourceMappingURL</td><td><code>tc39.es/ecma426/</code></td><td class="ok">✅ verified</td></tr><tr><td>Crates: unicode-ident 1.0.27, unicode-normalization 0.1.26, unicode-security 0.1.3</td><td><code>crates.io / docs.rs</code></td><td class="ok">✅ verified</td></tr><tr><td>Monaco Editor (MIT) &amp; Monarch setMonarchTokensProvider</td><td><code>microsoft.github.io/monaco-editor/</code></td><td class="ok">✅ verified</td></tr><tr><td>Code - OSS (microsoft/vscode, MIT vs MS binary license)</td><td><code>github.com/microsoft/vscode</code></td><td class="ok">✅ verified</td></tr><tr><td>LLVM NVPTX (nvptx64-nvidia-cuda, ptx_kernel)</td><td><code>llvm.org/docs/NVPTXUsage.html</code></td><td class="ok">✅ verified</td></tr><tr><td>CUDA __global__ kernel specifier</td><td><code>docs.nvidia.com/cuda/</code></td><td class="ok">✅ verified</td></tr><tr><td>rustup toolchain manager model</td><td><code>rust-lang.github.io/rustup/</code></td><td class="ok">✅ verified</td></tr><tr><td>MCP servers &amp; rust-sdk (rmcp)</td><td><code>github.com/modelcontextprotocol/</code></td><td class="ok">✅ verified</td></tr><tr><td>Standard Webhooks (Svix) &amp; GitHub Webhooks</td><td><code>standardwebhooks.com / docs.github.com</code></td><td class="ok">✅ verified</td></tr><tr><td>Stack Exchange API (CC BY-SA attribution)</td><td><code>api.stackexchange.com/docs</code></td><td class="ok">✅ verified</td></tr><tr><td>HF embeddings: multilingual-e5-small / bge-m3 (MIT)</td><td><code>huggingface.co</code></td><td class="ok">✅ verified</td></tr><tr><td>Rust Reference NFC / Pratt / LSP 3.17 / IBM z/OS Connect</td><td><code>doc.rust-lang.org / microsoft.github.io / ibm.com</code></td><td class="recheck">⚠️ re-verify</td></tr><tr><td>code-oss-dev/code fork</td><td><code>github.com/code-oss-dev/code</code></td><td class="unconf">❌ UNCONFIRMED</td></tr><tr><td>GnuCOBOL COBOL → C (anti-bot HTTP 403)</td><td><code>gnucobol.sourceforge.io</code></td><td class="unconf">❌ UNCONFIRMED</td></tr><tr><td>VRAM/RAM for Qwen2.5-Coder / SmolLM2 on modest GPU</td><td><code>prototipo-v0.5/FONTES.md</code></td><td class="unconf">❌ UNCONFIRMED</td></tr></tbody></table>
+
+<h2>Legacy <code>prototipo-v0.5/</code> note</h2>
+<p><code>Portugues-0.5.zip</code> is archived under <code>prototipo-v0.5/</code> (118 files) for historical reference only. The legacy <code>motor.js</code> is a regex template generator without a lexer, parser, AST, or type system. <code>referencias/Portugol-Studio/</code> was <strong>excluded</strong> due to LGPL v3 / GPL licensing notices (so matching entries in <code>SHA256SUMS.txt</code> no longer verify).</p>
+
+<h2>License</h2>
+<p>The Rust compiler, specification, and documentation are dual-licensed under <strong>MIT OR Apache-2.0</strong> (<code>LICENSE-MIT</code> and <code>LICENSE-APACHE</code>).</p>
+</body></html>

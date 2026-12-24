@@ -1,0 +1,767 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Português — Documentação Completa (v0.3)</title><style>
+@page {
+  size: A4;
+  margin: 15mm 14mm 17mm 14mm;
+  @bottom-left {
+    content: "Português Programming Language — v0.3 / Spec v0.0.1";
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 7.5pt;
+    color: #64748b;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 7.5pt;
+    color: #475569;
+  }
+}
+@page :first {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 8.4pt;
+  line-height: 1.42;
+  color: #1e293b;
+  background: #ffffff;
+}
+.cover {
+  height: 297mm;
+  padding: 28mm 22mm 22mm 22mm;
+  background: linear-gradient(155deg, #0b192c 0%, #102a43 55%, #0f4c5c 100%);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+}
+.cover-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  border-radius: 999px;
+  font-size: 8.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 18mm;
+}
+.cover h1 {
+  font-size: 40pt;
+  line-height: 1.08;
+  margin: 0 0 8mm 0;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.cover .subtitle {
+  font-size: 14pt;
+  line-height: 1.45;
+  color: #cbd5e1;
+  max-width: 145mm;
+  margin: 0 0 14mm 0;
+}
+.cover-code {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-left: 4px solid #22c55e;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  font-size: 9.2pt;
+  line-height: 1.55;
+  color: #e2e8f0;
+  white-space: pre;
+}
+.cover-meta {
+  border-top: 1px solid rgba(148, 163, 184, 0.35);
+  padding-top: 6mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8mm;
+  font-size: 8.5pt;
+  color: #cbd5e1;
+}
+.cover-meta strong {
+  display: block;
+  color: #ffffff;
+  font-size: 9.2pt;
+  margin-top: 2px;
+}
+h1.section {
+  font-size: 14.5pt;
+  color: #0f172a;
+  border-bottom: 2.5px solid #0f766e;
+  padding-bottom: 3px;
+  margin: 12px 0 8px 0;
+  page-break-after: avoid;
+}
+h2 {
+  font-size: 11.5pt;
+  color: #0f4c5c;
+  margin: 14px 0 6px 0;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 10pt;
+  color: #1e293b;
+  margin: 10px 0 4px 0;
+  page-break-after: avoid;
+}
+p { margin: 0 0 7px 0; }
+ul, ol { margin: 0 0 8px 0; padding-left: 18px; }
+li { margin-bottom: 3px; }
+.toc {
+  columns: 1;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px 0;
+}
+.toc li {
+  padding: 4px 0;
+  border-bottom: 1px dotted #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5pt;
+}
+.toc li span.num {
+  color: #0f766e;
+  font-weight: 700;
+  min-width: 28px;
+  display: inline-block;
+}
+.toc-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.page-break { page-break-before: auto; margin-top: 16px; }
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  font-size: 7.7pt;
+  line-height: 1.42;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 6px 0 10px 0;
+  page-break-inside: avoid;
+}
+code {
+  font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  font-size: 8.3pt;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 10px 0;
+  font-size: 7.9pt;
+  page-break-inside: auto;
+}
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th {
+  background: #0f4c5c;
+  color: #ffffff;
+  text-align: left;
+  padding: 5px 6px;
+  font-weight: 600;
+}
+td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 3px 5px;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f8fafc; }
+.callout {
+  border-left: 4px solid #0f766e;
+  background: #f0fdfa;
+  padding: 8px 11px;
+  border-radius: 0 6px 6px 0;
+  margin: 8px 0;
+  font-size: 8.6pt;
+  page-break-inside: avoid;
+}
+.callout.warn {
+  border-left-color: #d97706;
+  background: #fffbeb;
+}
+.callout.info {
+  border-left-color: #0284c7;
+  background: #f0f9ff;
+}
+.callout strong { color: #0f172a; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 6px 0 8px 0;
+}
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  page-break-inside: avoid;
+}
+.card h3 { margin: 0 0 4px 0; color: #0f4c5c; font-size: 9.2pt; }
+.svg-wrap {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+  background: #f8fafc;
+  margin: 8px 0 10px 0;
+  page-break-inside: avoid;
+}
+.ok { color: #15803d; font-weight: 600; }
+.recheck { color: #b45309; font-weight: 600; }
+.unconf { color: #b91c1c; font-weight: 600; }
+.small { font-size: 7.8pt; color: #475569; }
+</style></head><body>
+<div class="cover">
+  <div>
+    <div class="cover-badge">Documentação Oficial · v0.3 · Especificação v0.0.1</div>
+    <h1>Português</h1>
+    <p class="subtitle">Linguagem de programação multiparadigma com superfície de linguagem natural controlada (Português, English e Español), núcleo compilador em Rust e geração determinística de JavaScript ES Modules.</p>
+    <div class="cover-code">idioma português
+// Primeiro programa oficial
+função principal() {
+    constante nome = "Matheus"
+    escreva("Olá, {nome}!")
+    para número em 1..=5 {
+        escreva(número)
+    }
+    escreva("Bem-vindo à linguagem Português!")
+}</div>
+  </div>
+  <div class="cover-meta">
+    <div>Edição<strong>Português (BR)</strong></div>
+    <div>Data<strong>24 de dezembro de 2026</strong></div>
+    <div>Licença<strong>MIT OR Apache-2.0</strong></div>
+    <div>Compilador<strong>Rust (sem I/O no núcleo)</strong></div>
+    <div>Destino MVP<strong>JavaScript (.mjs) + ECMA-426</strong></div>
+    <div>Legado<strong>prototipo-v0.5 (regex/ML)</strong></div>
+  </div>
+</div>
+
+<h1 class="section">Sumário</h1>
+<div class="toc-box">
+  <ul class="toc">
+    <li><span><span class="num">01</span> Visão, DNA e Princípios Fundamentais</span></li>
+    <li><span><span class="num">02</span> Instalação, CLI <code>ptg</code> e Status do Ambiente</span></li>
+    <li><span><span class="num">03</span> Arquitetura do Compilador e Pipeline</span></li>
+    <li><span><span class="num">04</span> Referência Léxica Multilíngue (PT / EN / ES)</span></li>
+    <li><span><span class="num">05</span> Gramática Formal EBNF e Precedência Pratt</span></li>
+    <li><span><span class="num">06</span> Sistema de Tipos e Semântica de Execução</span></li>
+    <li><span><span class="num">07</span> Guia Prático, Destinos Web/Backend e Tradução</span></li>
+    <li><span><span class="num">08</span> Catálogo Completo de Diagnósticos (PTG-XXXX)</span></li>
+    <li><span><span class="num">09</span> Acessibilidade Cognitiva</span></li>
+    <li><span><span class="num">10</span> Estratégia de IDE Própria: Monaco, Monarch e Code - OSS</span></li>
+    <li><span><span class="num">11</span> Ecossistema, IA Local e Roadmap (v0.4 → v3.x)</span></li>
+    <li><span><span class="num">12</span> Fontes Oficiais Verificadas, Licenças e Legado v0.5</span></li>
+  </ul>
+</div>
+
+<div class="callout info">
+  <strong>Transparência de engenharia:</strong> Este manual separa claramente o que <strong>já está implementado</strong> no MVP em Rust (v0.1–v0.3) do que pertence ao <strong>roadmap planejado</strong> (v0.4–v3.x) e ao protótipo legado <code>prototipo-v0.5/</code>.
+</div>
+
+<h1 class="section">1. Visão, DNA e Princípios Fundamentais</h1>
+<p>A linguagem <strong>Português</strong> (extensão <code>.ptg</code>, CLI <code>ptg</code>) nasceu para reduzir a barreira entre o pensamento humano e o desenvolvimento de software real. Em vez de depender de uma IA que gera código opaco, a pessoa escreve em <strong>linguagem natural controlada</strong> (Português, English ou Español), e o compilador gera código real determinístico, comentado linha a linha com a origem.</p>
+
+<div class="grid-2">
+  <div class="card"><h3>Única fonte da verdade</h3><p>O arquivo <code>.ptg</code> é sempre a origem. O código em <code>gerado/&lt;destino&gt;/</code> nunca é editado à mão e é recriado a cada compilação.</p></div>
+  <div class="card"><h3>Acessibilidade desde o dia 1</h3><p>Projetada para apoiar pessoas com TDAH, autismo, dislexia ou deficiência intelectual: uma ideia por linha, chaves <code>{}</code> explícitas e erros simples.</p></div>
+  <div class="card"><h3>Compilador 100% CPU e offline</h3><p>Compilar e verificar <code>.ptg</code> não exige GPU nem LLM. Qualquer assistente de IA local será opcional e sob demanda (RAG, v0.6+).</p></div>
+  <div class="card"><h3>Segurança básica sem travar o MVP</h3><p>Sem <code>eval</code>, escape seguro de palavras reservadas JS, zero instalação silenciosa e consultas SQL parametrizadas quando entrar PostgreSQL.</p></div>
+</div>
+
+<h2>DNA tecnológico planejado</h2>
+<table>
+  <thead><tr><th>Referência</th><th>O que incorpora</th><th>Status no repositório</th></tr></thead>
+  <tbody>
+    <tr><td>Python</td><td>Simplicidade, legibilidade, divisão <code>/</code> sempre real</td><td>Parcial no MVP v0.3</td></tr>
+    <tr><td>TypeScript</td><td>Tipagem estática, forte e inferida antes de gerar JS</td><td>Implementado no MVP v0.3</td></tr>
+    <tr><td>JavaScript / Node.js</td><td>Saída <code>.mjs</code> determinística, execução local e web</td><td>Implementado no MVP v0.3</td></tr>
+    <tr><td>Rust</td><td>Compilador seguro (<code>unsafe_code = "forbid"</code>), imutabilidade padrão</td><td>Implementado no MVP v0.3</td></tr>
+    <tr><td>R / PyTorch / scikit-learn</td><td>Estatística, vetores, ML e redes neurais</td><td>Scripts legados em <code>prototipo-v0.5/ia/</code> (v0.8)</td></tr>
+    <tr><td>React / PostgreSQL</td><td>Interfaces declarativas e tabelas/SQL parametrizado</td><td>Roadmap v0.5 / v0.9</td></tr>
+    <tr><td>WebAssembly / LLVM / CUDA</td><td>Execução multiplataforma, nativo e GPU via NVPTX</td><td>Roadmap v1.x / v2.x</td></tr>
+    <tr><td>COBOL / Mainframe</td><td>GnuCOBOL (❌ não confirmado) e REST via IBM z/OS Connect (⚠️)</td><td>Roadmap v3.x</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h1 class="section">2. Instalação, CLI <code>ptg</code> e Status do Ambiente</h1>
+<h2>Pré-requisitos para compilar o compilador</h2>
+<ul>
+  <li><strong>Rust / Cargo</strong> (testado com Cargo <code>1.100.1</code>, edição 2021, <code>rust-version = "1.75"</code>).</li>
+  <li><strong>Node.js</strong> no <code>PATH</code> para executar arquivos <code>.mjs</code> e testes golden (testado com Node <code>v24.14.0</code>).</li>
+  <li><strong>Windows (MSVC):</strong> Build Tools com C++ <strong>e</strong> <em>Windows 10/11 SDK</em> (fornece <code>kernel32.lib</code>).</li>
+</ul>
+
+<div class="callout warn">
+  <strong>Status verificado nesta máquina (24/12/2026):</strong> <code>cargo fmt --check</code>, <code>cargo check --workspace --all-targets</code>, <code>cargo clippy --workspace --all-targets -- -D warnings</code> e <code>cargo doc</code> passaram com <code>exit=0</code>. A etapa de linkagem de <code>cargo test</code> e do binário <code>ptg</code> está <strong>bloqueada</strong> porque o VS 2026 BuildTools local não possui o Windows SDK (<code>LNK1181: kernel32.lib</code>). Nada foi instalado automaticamente sem consentimento.
+</div>
+
+<h2>Comandos da CLI <code>ptg</code></h2>
+<table>
+  <thead><tr><th>Comando (PT)</th><th>Aliases (EN / ES)</th><th>Função</th></tr></thead>
+  <tbody>
+    <tr><td><code>ptg novo &lt;pasta&gt; [--idioma pt|en|es]</code></td><td><code>new</code> / <code>nuevo</code></td><td>Cria <code>portugues.toml</code>, <code>api.backend.ptg</code> e <code>loja.web.ptg</code></td></tr>
+    <tr><td><code>ptg executar &lt;arquivo.ptg&gt; [--verboso]</code></td><td><code>run</code> / <code>ejecutar</code></td><td>Compila para <code>gerado/&lt;destino&gt;/</code> e executa via <code>ExecutorNode</code></td></tr>
+    <tr><td><code>ptg compilar &lt;arquivo|pasta&gt; [--destino web|backend] [--saida dir]</code></td><td><code>build</code> / <code>compila</code></td><td>Gera <code>.mjs</code>, <code>.mjs.map</code>, <code>ptg_runtime.mjs</code> e <code>index.html</code> (web)</td></tr>
+    <tr><td><code>ptg verificar &lt;arquivo|pasta&gt; [--formato texto|json]</code></td><td><code>check</code> / <code>verifica</code></td><td>Valida sem gerar arquivos; saída texto ou JSON compatível com LSP</td></tr>
+    <tr><td><code>ptg observar &lt;pasta|arquivo.ptg&gt;</code></td><td><code>watch</code></td><td>Vigia datas de modificação (300 ms) e recompila só o destino alterado</td></tr>
+    <tr><td><code>ptg traduzir &lt;arquivo.ptg&gt; --para pt|en|es [--escrever]</code></td><td><code>translate</code> / <code>traduce</code></td><td>Converte palavras-chave, tipos, nativas e diretiva preservando comentários</td></tr>
+    <tr><td><code>ptg versao</code> / <code>ptg ajuda</code></td><td><code>version</code> / <code>help</code> / <code>ayuda</code></td><td>Exibe versão ou ajuda</td></tr>
+  </tbody>
+</table>
+
+<h2>Códigos de saída e observabilidade</h2>
+<ul>
+  <li><code>0</code> — sucesso · <code>1</code> — erro de compilação/tradução · <code>2</code> — uso inválido da CLI · <code>3</code> — erro de execução ou ambiente (ex.: <code>PTG-0901</code> Node ausente).</li>
+  <li><code>--verboso</code> ou variável <code>PTG_LOG=debug</code> emite métricas estruturadas no <code>stderr</code>: <code>[ptg] fase=compilar arquivo=... destino=... idioma=... tokens=... itens=... ms=...</code>.</li>
+</ul>
+
+<h2>Estrutura do workspace</h2>
+<pre><code>portugues/
+├── Cargo.toml                  # workspace (unsafe_code = "forbid", missing_docs = "warn")
+├── compilador/src/             # núcleo puro SEM I/O (idioma, diagnostico, lexico, ast, sintaxe, semantica, mapa_fonte, gerador_js, traducao)
+├── terminal/src/               # binário ptg + Adapters (executor, projeto, observador, observabilidade)
+├── especificacao/              # especificação v0.0.1 em PT + OVERVIEW.en.md
+├── conhecimento/               # catálogo de ecossistema (MCP, HF, webhooks, APIs, GitHub, SO)
+├── exemplos/ e testes/casos/   # programas oficiais e casos golden
+├── documentacao/               # roadmap, scripts e manuais PDF (PT/EN/ES)
+├── .agents/skills/portugues-lang/SKILL.md
+└── prototipo-v0.5/             # legado regex + 9 scripts ML (sem Portugol-Studio)</code></pre>
+
+<div class="page-break"></div>
+
+<h1 class="section">3. Arquitetura do Compilador e Pipeline</h1>
+<p>A arquitetura separa estritamente o <strong>núcleo puro</strong> (<code>compilador/</code>, sem acesso a disco nem subprocessos) dos <strong>efeitos externos</strong> (<code>terminal/</code>, isolados atrás dos traits <code>Executor</code>, <code>SistemaArquivos</code> e <code>Relogio</code>). Apenas três crates externos são usados no compilador: <code>unicode-ident 1.0.27</code>, <code>unicode-normalization 0.1.26</code> e <code>unicode-security 0.1.3</code>.</p>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 760 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c5c"/>
+    </marker>
+  </defs>
+  <rect x="8" y="20" width="95" height="52" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="55" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">arquivo.ptg</text>
+  <text x="55" y="57" text-anchor="middle" font-size="8.5" fill="#0369a1">PT / EN / ES</text>
+
+  <line x1="103" y1="46" x2="124" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="126" y="20" width="102" height="52" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="177" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">lexico.rs</text>
+  <text x="177" y="57" text-anchor="middle" font-size="8" fill="#0f766e">NFC · XID · UTS #39</text>
+
+  <line x1="228" y1="46" x2="249" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="251" y="20" width="100" height="52" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="301" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">sintaxe.rs</text>
+  <text x="301" y="57" text-anchor="middle" font-size="8" fill="#0f766e">RD + Pratt · AST</text>
+
+  <line x1="351" y1="46" x2="372" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="374" y="20" width="102" height="52" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="425" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">semantica.rs</text>
+  <text x="425" y="57" text-anchor="middle" font-size="8" fill="#0f766e">Scopes &amp; Types</text>
+
+  <line x1="476" y1="46" x2="497" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="499" y="20" width="110" height="52" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="554" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">gerador_js.rs</text>
+  <text x="554" y="57" text-anchor="middle" font-size="8" fill="#166534">.mjs + ECMA-426</text>
+
+  <line x1="609" y1="46" x2="630" y2="46" stroke="#0f4c5c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="632" y="14" width="120" height="64" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="692" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">gerado/&lt;dest&gt;/</text>
+  <text x="692" y="50" text-anchor="middle" font-size="8" fill="#92400e">backend: Node.js</text>
+  <text x="692" y="63" text-anchor="middle" font-size="8" fill="#92400e">web: index.html</text>
+
+  <!-- Secondary branches -->
+  <line x1="177" y1="72" x2="177" y2="108" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <rect x="108" y="110" width="138" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="177" y="129" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">traducao.rs</text>
+  <text x="177" y="143" text-anchor="middle" font-size="7.8" fill="#475569">PT ↔ EN ↔ ES (byte spans)</text>
+
+  <line x1="362" y1="72" x2="362" y2="108" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <rect x="275" y="110" width="195" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="372" y="129" text-anchor="middle" font-size="9.2" font-weight="700" fill="#7f1d1d">diagnostico.rs (PTG-XXXX)</text>
+  <text x="372" y="143" text-anchor="middle" font-size="7.8" fill="#991b1b">Text (PT/EN/ES) &amp; LSP JSON</text>
+
+  <line x1="554" y1="72" x2="554" y2="108" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <rect x="498" y="110" width="142" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="569" y="129" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e3a8a">mapa_fonte.rs</text>
+  <text x="569" y="143" text-anchor="middle" font-size="7.8" fill="#1d4ed8">Base64-VLQ Source Map v3</text>
+</svg>
+</div>
+
+
+<h2>Responsabilidade de cada módulo</h2>
+<table>
+  <thead><tr><th>Módulo</th><th>Papel</th><th>Garantia principal</th></tr></thead>
+  <tbody>
+    <tr><td><code>idioma.rs</code></td><td>Enum <code>Idioma</code>, palavras-chave, tipos, nativas, NFC e dobramento de acentos</td><td>Fonte única do vocabulário PT/EN/ES</td></tr>
+    <tr><td><code>diagnostico.rs</code></td><td><code>Posicao</code>, <code>Faixa</code>, <code>Severidade</code> (LSP 1–4), render texto e JSON</td><td>Mensagens curtas, acessíveis e estruturadas</td></tr>
+    <tr><td><code>lexico.rs</code></td><td>Tokenização UTF-8, diretiva de idioma, interpolação, UTS #39</td><td>Zero pânico em entrada arbitrária</td></tr>
+    <tr><td><code>ast.rs</code></td><td>AST canônica independente do idioma + metadados de origem</td><td>Mesma representação para PT, EN e ES</td></tr>
+    <tr><td><code>sintaxe.rs</code></td><td>Descida recursiva + Pratt parsing + recuperação por instrução</td><td>Limite de recursão (128) contra stack overflow</td></tr>
+    <tr><td><code>semantica.rs</code></td><td>Escopos léxicos, imutabilidade, inferência e checagem de retorno</td><td>Impede gerar JS com erros de tipo</td></tr>
+    <tr><td><code>mapa_fonte.rs</code></td><td>Source Map v3 (ECMA-426) com Base64-VLQ próprio</td><td>Mapeia linhas geradas de volta ao <code>.ptg</code></td></tr>
+    <tr><td><code>gerador_js.rs</code></td><td>Emite <code>.mjs</code>, <code>ptg_runtime.mjs</code> e <code>index.html</code> (web)</td><td>Determinismo byte a byte e escape <code>$</code></td></tr>
+    <tr><td><code>traducao.rs</code></td><td>Re-lex + substituições reversas por offset de byte</td><td>Preserva comentários, espaços e literais</td></tr>
+  </tbody>
+</table>
+
+<h2>Sincronização contínua de destinos (<code>backend</code> e <code>web</code>)</h2>
+<p>A escolha do destino segue esta prioridade: (1) flag <code>--destino</code> na CLI; (2) seção <code>[destinos]</code> do <code>portugues.toml</code>; (3) sufixo do arquivo (<code>*.web.ptg</code> → <code>gerado/web/</code>; <code>*.backend.ptg</code> ou <code>*.ptg</code> → <code>gerado/backend/</code>). O fluxo é sempre de mão única (<code>.ptg</code> → <code>gerado/</code>): alterar o código fonte e rodar <code>ptg observar</code> regenera apenas o destino afetado.</p>
+
+<div class="callout">
+  <strong>Compilar nunca executa código do usuário:</strong> apenas <code>ptg executar</code> chama o Node.js explicitamente. No destino <code>web</code>, o runtime usa <code>textContent</code> (nunca <code>innerHTML</code>), evitando injeção de HTML.
+</div>
+
+<div class="page-break"></div>
+
+<h1 class="section">4. Referência Léxica Multilíngue (PT / EN / ES)</h1>
+<h2>4.1 Diretiva de idioma por arquivo</h2>
+<p>A primeira linha significativa pode declarar o idioma de superfície. Sem diretiva, o padrão é <strong>Português</strong>.</p>
+<ul>
+  <li>Português: <code>idioma português</code> (ou <code>idioma portugues</code>) — entrada <code>principal()</code></li>
+  <li>English: <code>language english</code> — entrada <code>main()</code></li>
+  <li>Español: <code>idioma español</code> (ou <code>idioma espanol</code>) — entrada <code>principal()</code></li>
+</ul>
+<p class="small">Por que por arquivo? Misturar os três idiomas no mesmo arquivo reservaria palavras curtas como <code>e</code>, <code>o</code>, <code>y</code>, <code>en</code>, <code>si</code> e <code>no</code>, impedindo nomes úteis (ex.: coordenada <code>y</code> em Português).</p>
+
+<h2>4.2 Identificadores, acentos e segurança Unicode</h2>
+<ul>
+  <li><strong>UAX #31:</strong> início com <code>XID_Start</code> ou <code>_</code>; continuação com <code>XID_Continue</code> (<code>unicode-ident</code>).</li>
+  <li><strong>NFC:</strong> identificadores são normalizados em Normalization Form C (<code>média</code> composto == <code>me&#x0301;dia</code> decomposto). Acentos são significativos nos nomes escolhidos pela pessoa.</li>
+  <li><strong>Acento flexível em palavras-chave:</strong> <code>função</code> e <code>funcao</code>, <code>senão</code> e <code>senao</code>, <code>función</code> e <code>funcion</code> são equivalentes.</li>
+  <li><strong>UTS #39:</strong> o compilador emite <code>PTG-0007</code> se dois identificadores tiverem o mesmo <code>skeleton</code> (confusáveis visuais, ex.: <code>a</code> latino vs <code>а</code> cirílico) e <code>PTG-0008</code> para alfabetos misturados.</li>
+</ul>
+
+<h2>4.3 Dicionário oficial de palavras reservadas</h2>
+<table><thead><tr><th>Canônico</th><th>Português</th><th>English</th><th>Español</th></tr></thead><tbody><tr><td><code>Func</code></td><td><code>função, funcao</code></td><td><code>function</code></td><td><code>función, funcion</code></td></tr><tr><td><code>Var</code></td><td><code>variável, variavel</code></td><td><code>variable</code></td><td><code>variable</code></td></tr><tr><td><code>Const</code></td><td><code>constante</code></td><td><code>constant</code></td><td><code>constante</code></td></tr><tr><td><code>Return</code></td><td><code>retorne</code></td><td><code>return</code></td><td><code>retorna</code></td></tr><tr><td><code>If</code></td><td><code>se</code></td><td><code>if</code></td><td><code>si</code></td></tr><tr><td><code>Else</code></td><td><code>senão, senao</code></td><td><code>else</code></td><td><code>sino</code></td></tr><tr><td><code>While</code></td><td><code>enquanto</code></td><td><code>while</code></td><td><code>mientras</code></td></tr><tr><td><code>For</code></td><td><code>para</code></td><td><code>for</code></td><td><code>para</code></td></tr><tr><td><code>In</code></td><td><code>em</code></td><td><code>in</code></td><td><code>en</code></td></tr><tr><td><code>Break</code></td><td><code>pare</code></td><td><code>break</code></td><td><code>rompe</code></td></tr><tr><td><code>Continue</code></td><td><code>continue</code></td><td><code>continue</code></td><td><code>continúa, continua</code></td></tr><tr><td><code>True</code></td><td><code>verdadeiro</code></td><td><code>true</code></td><td><code>verdadero</code></td></tr><tr><td><code>False</code></td><td><code>falso</code></td><td><code>false</code></td><td><code>falso</code></td></tr><tr><td><code>And</code></td><td><code>e</code></td><td><code>and</code></td><td><code>y</code></td></tr><tr><td><code>Or</code></td><td><code>ou</code></td><td><code>or</code></td><td><code>o</code></td></tr><tr><td><code>Not</code></td><td><code>não, nao</code></td><td><code>not</code></td><td><code>no</code></td></tr></tbody></table>
+
+<h2>4.4 Tipos nativos e funções nativas</h2>
+<table><thead><tr><th>Categoria</th><th>Português</th><th>English</th><th>Español</th></tr></thead><tbody><tr><td>Type / Integer</td><td><code>Inteiro</code></td><td><code>Integer</code></td><td><code>Entero</code></td></tr><tr><td>Type / Real</td><td><code>Real</code></td><td><code>Real</code></td><td><code>Real</code></td></tr><tr><td>Type / Text</td><td><code>Texto</code></td><td><code>Text</code></td><td><code>Texto</code></td></tr><tr><td>Type / Boolean</td><td><code>Lógico, Logico</code></td><td><code>Boolean</code></td><td><code>Lógico, Logico</code></td></tr><tr><td>Type / List</td><td><code>Lista&lt;T&gt;</code></td><td><code>List&lt;T&gt;</code></td><td><code>Lista&lt;T&gt;</code></td></tr><tr><td>Type / Void</td><td><code>Vazio</code></td><td><code>Void</code></td><td><code>Vacío, Vacio</code></td></tr><tr><td>Builtin / print</td><td><code>escreva(v)</code></td><td><code>print(v)</code></td><td><code>escribe(v)</code></td></tr><tr><td>Builtin / length</td><td><code>tamanho(x)</code></td><td><code>length(x)</code></td><td><code>longitud(x)</code></td></tr><tr><td>Builtin / append</td><td><code>adicione(l, v)</code></td><td><code>add(l, v)</code></td><td><code>agrega(l, v)</code></td></tr></tbody></table>
+
+<h2>4.5 Literais, escapes, interpolação e comentários</h2>
+<ul>
+  <li><strong>Inteiro:</strong> dígitos decimais até <code>9007199254740991</code> (<code>2⁵³ - 1</code>). Acima disso → <code>PTG-0005</code>.</li>
+  <li><strong>Real:</strong> ponto decimal seguido de dígito (<code>3.14</code>). Em <code>1..=5</code>, o <code>..</code> não é lido como ponto decimal.</li>
+  <li><strong>Texto:</strong> aspas duplas <code>"..."</code>. Escapes: <code>\n</code>, <code>\t</code>, <code>\r</code>, <code>\"</code>, <code>\\</code>, <code>\{</code>. Interpolação simples: <code>{identificador}</code>.</li>
+  <li><strong>Comentários:</strong> linha <code>// ...</code> e bloco <code>/* ... */</code> (não aninhado).</li>
+  <li><strong>Quebra de linha:</strong> encerra instruções fora de <code>()</code>/<code>[]</code> e quando o token anterior não exige continuação. <code>;</code> é opcional.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h1 class="section">5. Gramática Formal EBNF e Precedência Pratt</h1>
+<p>Os blocos são delimitados por chaves <code>{ }</code>. O analisador combina descida recursiva para declarações/instruções e <strong>Pratt parsing</strong> (precedência por poder de ligação) para expressões, com limite rígido de 128 níveis de recursão e recuperação de erro por sincronização de instrução.</p>
+<pre><code>programa       = [ diretiva_idioma ] { NEWLINE } { declaracao { separador } } EOF ;
+diretiva_idioma = ( &quot;idioma&quot; ( &quot;português&quot; | &quot;portugues&quot; | &quot;español&quot; | &quot;espanol&quot; )
+                  | &quot;language&quot; &quot;english&quot; ) NEWLINE ;
+separador      = &quot;;&quot; | NEWLINE ;
+declaracao     = funcao | instrucao ;
+funcao         = FUNC IDENT &quot;(&quot; [ parametros ] &quot;)&quot; [ &quot;-&gt;&quot; tipo ] bloco ;
+parametros     = parametro { &quot;,&quot; parametro } [ &quot;,&quot; ] ;
+parametro      = IDENT &quot;:&quot; tipo ;
+bloco          = &quot;{&quot; { separador } { instrucao { separador } } &quot;}&quot; ;
+instrucao      = decl_var | retorno | BREAK | CONTINUE
+               | condicional | enquanto | para | atribuicao_ou_expr ;
+decl_var       = ( VAR | CONST ) IDENT [ &quot;:&quot; tipo ] &quot;=&quot; expr ;
+retorno        = RETURN [ expr ] ;
+condicional    = IF expr bloco { ELSE IF expr bloco } [ ELSE bloco ] ;
+enquanto       = WHILE expr bloco ;
+para           = FOR IDENT IN expr bloco ;
+atribuicao_ou_expr = expr [ &quot;=&quot; expr ] ;
+tipo           = IDENT [ &quot;&lt;&quot; tipo &quot;&gt;&quot; ] ;
+
+(* Pratt expression precedence — lowest to highest *)
+expr           = ou_logico ;
+ou_logico      = e_logico { OR e_logico } ;             (* bp 1/2  *)
+e_logico       = igualdade { AND igualdade } ;          (* bp 3/4  *)
+igualdade      = comparacao { (&quot;==&quot; | &quot;!=&quot;) comparacao } ; (* bp 5/6 *)
+comparacao     = intervalo { (&quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;&gt;=&quot;) intervalo } ; (* bp 7/8 *)
+intervalo      = aditivo [ (&quot;..&quot; | &quot;..=&quot;) aditivo ] ;   (* bp 9/10 *)
+aditivo        = multiplicativo { (&quot;+&quot; | &quot;-&quot;) multiplicativo } ; (* bp 11/12 *)
+multiplicativo = unario { (&quot;*&quot; | &quot;/&quot; | &quot;%&quot;) unario } ;  (* bp 13/14 *)
+unario         = (&quot;-&quot; | NOT) unario | posfixo ;         (* right bp 15 *)
+posfixo        = primario { &quot;(&quot; [ argumentos ] &quot;)&quot; | &quot;[&quot; expr &quot;]&quot; } ; (* bp 17 *)
+argumentos     = expr { &quot;,&quot; expr } [ &quot;,&quot; ] ;
+primario       = INTEIRO | REAL | TEXTO_SIMPLES | TEXTO_INTERPOLADO
+               | TRUE | FALSE | IDENT | &quot;[&quot; [ argumentos ] &quot;]&quot; | &quot;(&quot; expr &quot;)&quot; ;</code></pre>
+
+<h2>Notas sobre precedência e associatividade</h2>
+<ul>
+  <li>Operadores binários de aritmética, comparação e lógica são associativos à esquerda.</li>
+  <li>Operadores unários (<code>-</code>, <code>não</code>/<code>not</code>/<code>no</code>) têm poder de ligação direito <code>15</code>, acima de <code>* / %</code> e abaixo de chamada/índice (<code>17</code>).</li>
+  <li>Intervalos <code>..</code> (exclusivo) e <code>..=</code> (inclusivo) têm precedência entre comparação e soma, permitindo <code>para i em 0..n - 1</code>.</li>
+  <li>Atribuição só aceita variável simples (<code>x = ...</code>) ou elemento de lista (<code>lista[i] = ...</code>); outros alvos produzem <code>PTG-0108</code>.</li>
+</ul>
+
+<h1 class="section">6. Sistema de Tipos e Semântica de Execução</h1>
+<ul>
+  <li><strong>Tipagem estática, forte e inferida:</strong> toda variável, chamada, lista e retorno é verificada antes de gerar JavaScript.</li>
+  <li><strong>Promoção implícita única:</strong> <code>Inteiro → Real</code>. Nunca ocorre <code>Real → Inteiro</code> nem <code>Texto ↔ Inteiro</code>.</li>
+  <li><strong>Divisão <code>/</code>:</strong> sempre retorna <code>Real</code> (ex.: <code>7 / 2 == 3.5</code>, como Python 3).</li>
+  <li><strong>Concatenação <code>+</code>:</strong> aceita <code>Texto + Texto → Texto</code>; misturar <code>Texto</code> com <code>Inteiro</code> gera <code>PTG-0203</code> (use interpolação <code>"Valor: {x}"</code>).</li>
+  <li><strong>Listas:</strong> base <strong>0</strong>. Lista vazia exige anotação (<code>constante a: Lista&lt;Inteiro&gt; = []</code>). Acesso fora dos limites lança <code>RangeError</code> localizado no runtime em vez de retornar <code>undefined</code>.</li>
+  <li><strong>Imutabilidade padrão:</strong> prefira <code>constante</code>; reatribuir uma constante gera <code>PTG-0302</code>. A variável do laço <code>para</code> é imutável e restrita ao bloco.</li>
+  <li><strong>Funções e ponto de entrada:</strong> funções de topo podem chamar umas às outras em qualquer ordem. Se existir <code>principal()</code> (PT/ES) ou <code>main()</code> (EN), é chamada automaticamente ao final do módulo.</li>
+  <li><strong>Escape de palavras reservadas JS:</strong> identificadores iguais às 38 <code>ReservedWord</code> da ECMA-262 §12.7.2 (ou palavras estritas como <code>let</code>/<code>private</code>/<code>eval</code>) recebem sufixo <code>$</code> no JS gerado (ex.: <code>class</code> → <code>class$</code>). Como <code>$</code> não faz parte de <code>XID_Continue</code>, nunca há colisão.</li>
+  <li><strong>Booleanos localizados:</strong> <code>escreva(verdadeiro)</code> imprime <code>verdadeiro</code> (PT), <code>true</code> (EN) ou <code>verdadero</code> (ES).</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h1 class="section">7. Guia Prático, Destinos Web/Backend e Tradução</h1>
+<h2>7.1 Mesmo programa nos três idiomas</h2>
+<div class="grid-2">
+  <div class="card"><h3>English (<code>hello.ptg</code>)</h3><pre><code>language english
+function main() {
+    constant name = "Matheus"
+    print("Hello, {name}!")
+    for number in 1..=5 {
+        print(number)
+    }
+}</code></pre></div>
+  <div class="card"><h3>Español (<code>hola.ptg</code>)</h3><pre><code>idioma español
+función principal() {
+    constante nombre = "Matheus"
+    escribe("¡Hola, {nombre}!")
+    para número en 1..=5 {
+        escribe(número)
+    }
+}</code></pre></div>
+</div>
+
+<h2>7.2 Funções, listas e tipos (<code>media.ptg</code>)</h2>
+<pre><code>idioma português
+função calcular_media(notas: Lista&lt;Real&gt;) -&gt; Real {
+    variável soma: Real = 0.0
+    para nota em notas {
+        soma = soma + nota
+    }
+    retorne soma / tamanho(notas)
+}
+
+função principal() {
+    constante notas = [8.0, 9.0, 10.0]
+    escreva(calcular_media(notas))  // 9
+    escreva(verdadeiro)             // verdadeiro
+}</code></pre>
+
+<h2>7.3 Exemplo do JavaScript gerado (com origem e ECMA-426)</h2>
+<pre><code>// GERADO AUTOMATICAMENTE por ptg 0.3.0 — edite ola.ptg, não este arquivo.
+// GENERATED — edit ola.ptg, not this file.
+import { __ptg_escreva, __ptg_texto, __ptg_tamanho, __ptg_adicione, __ptg_indice, __ptg_definir_indice } from "./ptg_runtime.mjs";
+
+function principal() {
+  // ola.ptg:3 │ constante nome = "Matheus"
+  const nome = "Matheus";
+  // ola.ptg:4 │ escreva("Olá, {nome}!")
+  __ptg_escreva(`Olá, ${__ptg_texto(nome)}!`);
+  // ola.ptg:5 │ para número em 1..=5 {
+  const __ptg_fim_1 = 5;
+  for (let número = 1; número &lt;= __ptg_fim_1; número++) {
+    // ola.ptg:6 │ escreva(número)
+    __ptg_escreva(número);
+  }
+}
+
+// Ponto de entrada / Entry point
+principal();
+//# sourceMappingURL=ola.mjs.map</code></pre>
+
+<h2>7.4 Projeto multi-destino e <code>portugues.toml</code></h2>
+<pre><code>[projeto]
+nome = "projeto-exemplo"
+idioma = "pt"
+
+[destinos]
+# meu_arquivo.ptg = "web"   # sobrescreve o sufixo padrão</code></pre>
+<p>Com <code>api.backend.ptg</code> e <code>loja.web.ptg</code> na mesma pasta, <code>ptg compilar .</code> grava <code>gerado/backend/api.backend.mjs</code> e <code>gerado/web/index.html</code> + <code>loja.web.mjs</code>. Com <code>ptg observar .</code>, salvar apenas <code>loja.web.ptg</code> recompila somente o destino <code>web</code>.</p>
+
+<h2>7.5 Tradução preservando bytes (<code>ptg traduzir</code>)</h2>
+<p><code>traducao.rs</code> aplica substituições de trás para frente por offset UTF-8: <strong>comentários, linhas em branco, indentação e literais de texto permanecem intactos</strong>. Se um identificador do usuário coincidir com palavra reservada do idioma de destino (ex.: <code>y</code> de PT para ES), o compilador bloqueia com <code>PTG-0401</code> em vez de gerar código inválido.</p>
+
+<div class="page-break"></div>
+
+<h1 class="section">8. Catálogo Completo de Diagnósticos (<code>PTG-XXXX</code>)</h1>
+<p>Exemplo de saída em texto acessível e em JSON compatível com LSP (<code>--formato json</code>; posições JSON são 0-based como exige o protocolo LSP, enquanto texto é 1-based):</p>
+<div class="grid-2">
+  <div class="card"><h3>Saída em texto</h3><pre><code>ERRO PTG-0201 — Tipos incompatíveis
+  --&gt; erro_tipo.ptg:2:28
+  |
+2 | constante idade: Inteiro = "23"
+  |                            ^^^^
+Esperávamos um valor do tipo Inteiro, mas encontramos Texto.
+Esperado: Inteiro
+Recebido: Texto
+Correção sugerida: Use um número sem aspas, por exemplo: 23</code></pre></div>
+  <div class="card"><h3>Saída JSON (LSP)</h3><pre><code>[{
+  "file": "erro_tipo.ptg",
+  "range": {"start":{"line":1,"character":27},"end":{"line":1,"character":31}},
+  "severity": 1,
+  "code": "PTG-0201",
+  "source": "ptg",
+  "message": "Esperávamos um valor do tipo Inteiro..."
+}]</code></pre></div>
+</div>
+<table><thead><tr><th>Código</th><th>Severidade (LSP)</th><th>Descrição</th></tr></thead><tbody><tr><td><code>PTG-0001</code></td><td>Erro (1)</td><td>Caractere inválido ou inesperado no código.</td></tr><tr><td><code>PTG-0002</code></td><td>Erro (1)</td><td>Texto (&quot;...&quot;) sem aspas de fechamento.</td></tr><tr><td><code>PTG-0003</code></td><td>Erro (1)</td><td>Sequência de escape inválida (aceitas: \n \t \r \&quot; \\ \{).</td></tr><tr><td><code>PTG-0004</code></td><td>Erro (1)</td><td>Comentário de bloco /* sem fechamento */.</td></tr><tr><td><code>PTG-0005</code></td><td>Erro (1)</td><td>Número inválido ou Inteiro fora do limite seguro de 53 bits.</td></tr><tr><td><code>PTG-0006</code></td><td>Erro (1)</td><td>Interpolação {...} inválida ou sem fechamento.</td></tr><tr><td><code>PTG-0007</code></td><td>Aviso (2)</td><td>Identificador visualmente confundível com outro (UTS #39 skeleton).</td></tr><tr><td><code>PTG-0008</code></td><td>Aviso (2)</td><td>Identificador mistura alfabetos Unicode diferentes (UTS #39).</td></tr><tr><td><code>PTG-0009</code></td><td>Erro (1)</td><td>Diretiva de idioma desconhecida ou fora da primeira linha.</td></tr><tr><td><code>PTG-0101</code></td><td>Erro (1)</td><td>Token inesperado ou erro de sintaxe geral.</td></tr><tr><td><code>PTG-0102</code></td><td>Erro (1)</td><td>Falta delimitador de fechamento (}, ) ou ]).</td></tr><tr><td><code>PTG-0103</code></td><td>Erro (1)</td><td>Falta um nome (identificador).</td></tr><tr><td><code>PTG-0104</code></td><td>Erro (1)</td><td>Falta um tipo válido.</td></tr><tr><td><code>PTG-0105</code></td><td>Erro (1)</td><td>Falta uma expressão.</td></tr><tr><td><code>PTG-0106</code></td><td>Erro (1)</td><td>pare/continue usado fora de um laço.</td></tr><tr><td><code>PTG-0107</code></td><td>Erro (1)</td><td>retorne usado fora de uma função.</td></tr><tr><td><code>PTG-0108</code></td><td>Erro (1)</td><td>Alvo de atribuição inválido (use variável ou lista[i]).</td></tr><tr><td><code>PTG-0201</code></td><td>Erro (1)</td><td>Tipos incompatíveis.</td></tr><tr><td><code>PTG-0202</code></td><td>Erro (1)</td><td>Condição de se/enquanto precisa ser Lógico.</td></tr><tr><td><code>PTG-0203</code></td><td>Erro (1)</td><td>Operador incompatível com os tipos informados.</td></tr><tr><td><code>PTG-0204</code></td><td>Erro (1)</td><td>Quantidade incorreta de argumentos na chamada.</td></tr><tr><td><code>PTG-0205</code></td><td>Erro (1)</td><td>Tipo de retorno incompatível ou caminho sem retorne.</td></tr><tr><td><code>PTG-0206</code></td><td>Erro (1)</td><td>Valor não iterável no para (esperado intervalo ou Lista).</td></tr><tr><td><code>PTG-0207</code></td><td>Erro (1)</td><td>Valor não indexável ou índice não é Inteiro.</td></tr><tr><td><code>PTG-0208</code></td><td>Erro (1)</td><td>Lista vazia exige anotação explícita (: Lista&lt;Tipo&gt;).</td></tr><tr><td><code>PTG-0209</code></td><td>Erro (1)</td><td>Lista com tipos de elementos misturados.</td></tr><tr><td><code>PTG-0210</code></td><td>Erro (1)</td><td>Intervalo a..b exige dois limites Inteiro.</td></tr><tr><td><code>PTG-0211</code></td><td>Erro (1)</td><td>Expressão chamada não é uma função.</td></tr><tr><td><code>PTG-0301</code></td><td>Erro (1)</td><td>Nome usado antes de ser declarado.</td></tr><tr><td><code>PTG-0302</code></td><td>Erro (1)</td><td>Tentativa de alterar uma constante.</td></tr><tr><td><code>PTG-0303</code></td><td>Erro (1)</td><td>Nome já declarado no mesmo escopo.</td></tr><tr><td><code>PTG-0304</code></td><td>Erro (1)</td><td>principal()/main() não pode ter parâmetros nem retorno.</td></tr><tr><td><code>PTG-0401</code></td><td>Erro (1)</td><td>Colisão de identificador ao traduzir para outro idioma.</td></tr><tr><td><code>PTG-0402</code></td><td>Erro (1)</td><td>Erros léxicos impedem a tradução do arquivo.</td></tr><tr><td><code>PTG-0901</code></td><td>Erro (1)</td><td>Node.js não encontrado no PATH.</td></tr><tr><td><code>PTG-0902</code></td><td>Erro (1)</td><td>Erro de leitura ou escrita em arquivo/pasta.</td></tr><tr><td><code>PTG-0903</code></td><td>Erro (1)</td><td>Configuração portugues.toml inválida.</td></tr><tr><td><code>PTG-0904</code></td><td>Erro (1)</td><td>Argumento ou destino de CLI inválido.</td></tr></tbody></table>
+
+<div class="page-break"></div>
+
+<h1 class="section">9. Acessibilidade Cognitiva</h1>
+<p>Projetada para reduzir carga cognitiva e apoiar pessoas com TDAH, autismo, dislexia ou deficiência intelectual:</p>
+<ul>
+  <li><strong>Uma ideia por linha:</strong> sem obrigação de <code>;</code>, facilitando leitura visual e pausas.</li>
+  <li><strong>Previsibilidade total:</strong> a mesma frase gera sempre o mesmo resultado (sem coerções escondidas).</li>
+  <li><strong>Palavras em vez de símbolos obscuros:</strong> <code>e</code>, <code>ou</code>, <code>não</code>, <code>para</code>, <code>em</code> em vez de <code>&&</code>, <code>||</code>, <code>!</code>.</li>
+  <li><strong>Acentos flexíveis nas palavras-chave:</strong> evita interrupção por erro de acentuação.</li>
+  <li><strong>Diagnósticos humanos:</strong> máximo de 3 frases diretas, indicador <code>^</code> exato, sugestão prática e tom neutro.</li>
+  <li><strong>Página <code>web</code> acessível:</strong> contraste adaptativo (<code>prefers-color-scheme</code>), tipografia limpa e contêiner <code>role="log" aria-live="polite"</code>.</li>
+</ul>
+
+<h1 class="section">10. Estratégia de IDE Própria: Monaco, Monarch e Code - OSS</h1>
+<p>A criação de uma IDE própria para a linguagem Português segue uma evolução em <strong>3 etapas realistas</strong>:</p>
+<table>
+  <thead><tr><th>Etapa</th><th>Base tecnológica</th><th>Vantagens e requisitos</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Estúdio Web/Leve</strong></td><td><strong>Monaco Editor</strong> (MIT) + gramática <strong>Monarch</strong> + diagnósticos JSON</td><td>Roda em qualquer navegador/PC leve; sem fork pesado; o mesmo editor base do VS Code.</td></tr>
+    <tr><td><strong>2. Extensão + LSP</strong></td><td>VS Code / <strong>VSCodium</strong> (MIT, Open VSX) + servidor LSP em Rust</td><td>Autocomplete, go-to-definition, hover e erros em tempo real; opcional servidor MCP (<code>rmcp</code>).</td></tr>
+    <tr><td><strong>3. Fork próprio</strong></td><td><strong>Code - OSS</strong> (<code>microsoft/vscode</code>, licença MIT)</td><td>Requer Node do <code>.nvmrc</code>, Python 3.11, Git Bash, C++ Build Tools + Windows SDK; obrigatório remover marca/logo Microsoft e usar Open VSX.</td></tr>
+  </tbody>
+</table>
+<div class="callout warn">
+  <strong>Sobre <code>github.com/code-oss-dev/code</code>:</strong> não foi possível confirmar a origem/manutenção desse repositório específico (marcado como <strong>NÃO CONFIRMADO</strong>). A base oficial aberta do Code - OSS é <code>github.com/microsoft/vscode</code> (MIT); binários oficiais do "Visual Studio Code" usam licença proprietária da Microsoft e marcas registradas.
+</div>
+
+<h2>Exemplo real de gramática Monarch para <code>.ptg</code></h2>
+<p class="small">Nota de API verificada: o método oficial é <code>monaco.languages.setMonarchTokensProvider(id, def)</code>.</p>
+<pre><code>// Monaco Editor + Monarch (https://microsoft.github.io/monaco-editor/monarch.html)
+monaco.languages.register({ id: &#x27;portugues&#x27;, extensions: [&#x27;.ptg&#x27;] });
+
+monaco.languages.setMonarchTokensProvider(&#x27;portugues&#x27;, {
+  defaultToken: &#x27;&#x27;,
+  keywords: [
+    // PT
+    &#x27;função&#x27;, &#x27;funcao&#x27;, &#x27;variável&#x27;, &#x27;variavel&#x27;, &#x27;constante&#x27;, &#x27;retorne&#x27;,
+    &#x27;se&#x27;, &#x27;senão&#x27;, &#x27;senao&#x27;, &#x27;enquanto&#x27;, &#x27;para&#x27;, &#x27;em&#x27;, &#x27;pare&#x27;, &#x27;continue&#x27;,
+    &#x27;verdadeiro&#x27;, &#x27;falso&#x27;, &#x27;e&#x27;, &#x27;ou&#x27;, &#x27;não&#x27;, &#x27;nao&#x27;,
+    // EN
+    &#x27;function&#x27;, &#x27;variable&#x27;, &#x27;constant&#x27;, &#x27;return&#x27;, &#x27;if&#x27;, &#x27;else&#x27;, &#x27;while&#x27;,
+    &#x27;for&#x27;, &#x27;in&#x27;, &#x27;break&#x27;, &#x27;true&#x27;, &#x27;false&#x27;, &#x27;and&#x27;, &#x27;or&#x27;, &#x27;not&#x27;,
+    // ES
+    &#x27;función&#x27;, &#x27;funcion&#x27;, &#x27;retorna&#x27;, &#x27;si&#x27;, &#x27;sino&#x27;, &#x27;mientras&#x27;, &#x27;en&#x27;,
+    &#x27;rompe&#x27;, &#x27;continúa&#x27;, &#x27;continua&#x27;, &#x27;verdadero&#x27;, &#x27;y&#x27;, &#x27;o&#x27;, &#x27;no&#x27;
+  ],
+  typeKeywords: [
+    &#x27;Inteiro&#x27;, &#x27;Integer&#x27;, &#x27;Entero&#x27;, &#x27;Real&#x27;, &#x27;Texto&#x27;, &#x27;Text&#x27;,
+    &#x27;Lógico&#x27;, &#x27;Logico&#x27;, &#x27;Boolean&#x27;, &#x27;Lista&#x27;, &#x27;List&#x27;, &#x27;Vazio&#x27;, &#x27;Void&#x27;, &#x27;Vacío&#x27;, &#x27;Vacio&#x27;
+  ],
+  tokenizer: {
+    root: [
+      [/^\s*(idioma\s+(portugu[eê]s|espa[nñ]ol)|language\s+english)\b/, &#x27;metatag&#x27;],
+      [/\/\/.*/, &#x27;comment&#x27;],
+      [/\/\*/, &#x27;comment&#x27;, &#x27;@comment&#x27;],
+      [/&quot;/, { token: &#x27;string.quote&#x27;, next: &#x27;@string&#x27; }],
+      [/\d+\.\d+/, &#x27;number.float&#x27;],
+      [/\d+/, &#x27;number&#x27;],
+      [/\.\.=?|-&gt;|==|!=|&lt;=|&gt;=|[+\-*/%=&lt;&gt;]/, &#x27;operator&#x27;],
+      [/[a-zA-Z_\u00C0-\u024F][\w\u00C0-\u024F]*/, {
+        cases: {
+          &#x27;@keywords&#x27;: &#x27;keyword&#x27;,
+          &#x27;@typeKeywords&#x27;: &#x27;type&#x27;,
+          &#x27;@default&#x27;: &#x27;identifier&#x27;
+        }
+      }],
+      [/[{}()\[\],:;]/, &#x27;delimiter&#x27;]
+    ],
+    comment: [
+      [/[^/*]+/, &#x27;comment&#x27;],
+      [/\*\//, &#x27;comment&#x27;, &#x27;@pop&#x27;],
+      [/[/*]/, &#x27;comment&#x27;]
+    ],
+    string: [
+      [/[^\\&quot;{]+/, &#x27;string&#x27;],
+      [/\{/, { token: &#x27;delimiter.bracket&#x27;, next: &#x27;@interpolation&#x27; }],
+      [/\\[ntr&quot;\\{]/, &#x27;string.escape&#x27;],
+      [/\\./, &#x27;string.escape.invalid&#x27;],
+      [/&quot;/, { token: &#x27;string.quote&#x27;, next: &#x27;@pop&#x27; }]
+    ],
+    interpolation: [
+      [/[a-zA-Z_\u00C0-\u024F][\w\u00C0-\u024F]*/, &#x27;variable&#x27;],
+      [/\}/, { token: &#x27;delimiter.bracket&#x27;, next: &#x27;@pop&#x27; }]
+    ]
+  }
+});</code></pre>
+
+<div class="page-break"></div>
+
+<h1 class="section">11. Ecossistema, IA Local e Roadmap (v0.4 → v3.x)</h1>
+<h2>Camada opcional de IA local e base de conhecimento (v0.6+)</h2>
+<ul>
+  <li><strong>Sem exigir GPU para programar:</strong> o compilador roda 100% em CPU.</li>
+  <li><strong>LLM local sob demanda via RAG</strong> (não <em>fine-tuning</em>): modelos compactos quantizados GGUF (<code>Qwen2.5-Coder</code> 0.5B/1.5B, <code>SmolLM2</code> via Ollama ou <code>llama.cpp</code>) com embeddings multilíngues MIT (<code>intfloat/multilingual-e5-small</code> ou <code>BAAI/bge-m3</code>). Consumo real de VRAM/RAM: <strong>❌ NÃO CONFIRMADO</strong> até medir no hardware alvo.</li>
+  <li><strong>Base curada <code>conhecimento/</code>:</strong> separa docs oficiais (primárias), boas práticas (validadas por teste), regras de negócio por domínio e trechos secundários de GitHub/Stack Overflow (exigindo URL, data e atribuição CC BY-SA).</li>
+</ul>
+
+<h2>MCPs, APIs e Webhooks catalogados (<code>conhecimento/catalogo-ecossistema.md</code>)</h2>
+<ul>
+  <li><strong>MCP:</strong> <code>modelcontextprotocol/servers</code> (filesystem, fetch; nota: <code>server-postgres</code> em transição/arquivado) e SDK oficial Rust <code>modelcontextprotocol/rust-sdk</code> (<code>rmcp</code>).</li>
+  <li><strong>Webhooks &amp; APIs:</strong> <strong>Standard Webhooks</strong> (<code>webhook-id</code>, <code>webhook-timestamp</code>, <code>webhook-signature</code> HMAC-SHA256), OpenAPI 3.1, GitHub Webhooks/REST API (<code>@octokit/webhooks</code>) e Stack Exchange API (CC BY-SA).</li>
+  <li><strong>Ecossistema Rust (futuro LSP/IDE):</strong> <code>tower-lsp</code> / <code>lsp-server</code>, <code>logos</code>, <code>chumsky</code>, <code>tree-sitter</code>, <code>oxc</code>, <code>swc</code>.</li>
+</ul>
+
+<h2>Roadmap consolidado</h2>
+<table>
+  <thead><tr><th>Versão</th><th>Status</th><th>Entregas principais</th></tr></thead>
+  <tbody>
+    <tr><td>v0.0.1</td><td class="ok">Concluído</td><td>Especificação formal EBNF, léxico PT/EN/ES, tipos, diagnósticos, acessibilidade</td></tr>
+    <tr><td>v0.1–v0.3</td><td class="ok">Implementado</td><td>Compilador Rust, JS <code>.mjs</code> + ECMA-426, destinos <code>backend</code>/<code>web</code>, <code>observar</code>, <code>traduzir</code></td></tr>
+    <tr><td>v0.4</td><td>Planejado</td><td>Biblioteca padrão, <code>Inteiro</code> 64 bits (<code>BigInt</code>), interpolação com expressões</td></tr>
+    <tr><td>v0.5</td><td>Planejado</td><td>Módulos, <code>Resultado</code>/<code>escolha</code>, HTTP, <code>ptg pacote adicionar</code>, Standard Webhooks, DSL de tabelas PostgreSQL</td></tr>
+    <tr><td>v0.6</td><td>Planejado</td><td>LSP + extensão VS Code/VSCodium + Estúdio Monaco/Monarch + MCP (<code>rmcp</code>) + RAG/LLM local</td></tr>
+    <tr><td>v0.7</td><td>Planejado</td><td><code>ptg ambiente</code> estilo <code>rustup</code> (instalação somente com confirmação explícita)</td></tr>
+    <tr><td>v0.8</td><td>Planejado</td><td>Porta dos 9 algoritmos ML do legado <code>prototipo-v0.5/ia/</code> (PyTorch, scikit-learn, NumPy)</td></tr>
+    <tr><td>v0.9</td><td>Planejado</td><td>Componentes declarativos React e driver PostgreSQL completo</td></tr>
+    <tr><td>v1.x</td><td>Planejado</td><td>Backend WebAssembly; adaptadores Python e R</td></tr>
+    <tr><td>v2.x</td><td>Planejado</td><td>LLVM nativo; GPU NVIDIA via LLVM NVPTX (<code>nvptx64-nvidia-cuda</code>, <code>ptx_kernel</code>)</td></tr>
+    <tr><td>v3.x</td><td>Planejado</td><td>COBOL via GnuCOBOL (❌ não confirmado) e mainframe via REST / IBM z/OS Connect (⚠️ reverificar)</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h1 class="section">12. Fontes Oficiais Verificadas, Licenças e Legado v0.5</h1>
+<p>Seguindo a regra anti-alucinação do projeto, toda afirmação técnica externa tem status explícito. Páginas bloqueadas por proteção anti-bot (ex.: GnuCOBOL) não são contornadas.</p>
+<table><thead><tr><th>Fato técnico</th><th>Fonte oficial</th><th>Status</th></tr></thead><tbody><tr><td>UAX #31: XID_Start / XID_Continue (Unicode 18.0.0)</td><td><code>unicode.org/reports/tr31/</code></td><td class="ok">✅ verificado</td></tr><tr><td>UTS #39: skeleton / MixedScript (18.0.0)</td><td><code>unicode.org/reports/tr39/</code></td><td class="ok">✅ verificado</td></tr><tr><td>ECMA-262: ID_Start &amp; 38 ReservedWord (§12.7.2)</td><td><code>tc39.es/ecma262/</code></td><td class="ok">✅ verificado</td></tr><tr><td>Node.js ESM: .mjs always ES module</td><td><code>nodejs.org/api/esm.html</code></td><td class="ok">✅ verificado</td></tr><tr><td>ECMA-426: Source Map v3 &amp; sourceMappingURL</td><td><code>tc39.es/ecma426/</code></td><td class="ok">✅ verificado</td></tr><tr><td>Crates: unicode-ident 1.0.27, unicode-normalization 0.1.26, unicode-security 0.1.3</td><td><code>crates.io / docs.rs</code></td><td class="ok">✅ verificado</td></tr><tr><td>Monaco Editor (MIT) &amp; Monarch setMonarchTokensProvider</td><td><code>microsoft.github.io/monaco-editor/</code></td><td class="ok">✅ verificado</td></tr><tr><td>Code - OSS (microsoft/vscode, MIT vs MS binary license)</td><td><code>github.com/microsoft/vscode</code></td><td class="ok">✅ verificado</td></tr><tr><td>LLVM NVPTX (nvptx64-nvidia-cuda, ptx_kernel)</td><td><code>llvm.org/docs/NVPTXUsage.html</code></td><td class="ok">✅ verificado</td></tr><tr><td>CUDA __global__ kernel specifier</td><td><code>docs.nvidia.com/cuda/</code></td><td class="ok">✅ verificado</td></tr><tr><td>rustup toolchain manager model</td><td><code>rust-lang.github.io/rustup/</code></td><td class="ok">✅ verificado</td></tr><tr><td>MCP servers &amp; rust-sdk (rmcp)</td><td><code>github.com/modelcontextprotocol/</code></td><td class="ok">✅ verificado</td></tr><tr><td>Standard Webhooks (Svix) &amp; GitHub Webhooks</td><td><code>standardwebhooks.com / docs.github.com</code></td><td class="ok">✅ verificado</td></tr><tr><td>Stack Exchange API (CC BY-SA attribution)</td><td><code>api.stackexchange.com/docs</code></td><td class="ok">✅ verificado</td></tr><tr><td>HF embeddings: multilingual-e5-small / bge-m3 (MIT)</td><td><code>huggingface.co</code></td><td class="ok">✅ verificado</td></tr><tr><td>Rust Reference NFC / Pratt / LSP 3.17 / IBM z/OS Connect</td><td><code>doc.rust-lang.org / microsoft.github.io / ibm.com</code></td><td class="recheck">⚠️ reverificar</td></tr><tr><td>code-oss-dev/code fork</td><td><code>github.com/code-oss-dev/code</code></td><td class="unconf">❌ NÃO CONFIRMADO</td></tr><tr><td>GnuCOBOL COBOL → C (anti-bot HTTP 403)</td><td><code>gnucobol.sourceforge.io</code></td><td class="unconf">❌ NÃO CONFIRMADO</td></tr><tr><td>VRAM/RAM for Qwen2.5-Coder / SmolLM2 on modest GPU</td><td><code>prototipo-v0.5/FONTES.md</code></td><td class="unconf">❌ NÃO CONFIRMADO</td></tr></tbody></table>
+
+<h2>Nota sobre o legado <code>prototipo-v0.5/</code></h2>
+<p>O pacote <code>Portugues-0.5.zip</code> foi preservado em <code>prototipo-v0.5/</code> (118 arquivos) apenas para consulta histórica. O antigo <code>motor.js</code> é um gerador baseado em expressões regulares, sem lexer, parser, AST ou sistema de tipos. A pasta <code>referencias/Portugol-Studio/</code> foi <strong>excluída</strong> por conter <code>LICENSE.md</code> em LGPL v3 e selo GPL no README (hashes correspondentes em <code>SHA256SUMS.txt</code> não conferem mais).</p>
+
+<h2>Licença deste projeto</h2>
+<p>O compilador Rust, a especificação e esta documentação são distribuídos sob dupla licença <strong>MIT OR Apache-2.0</strong> (<code>LICENSE-MIT</code> e <code>LICENSE-APACHE</code>).</p>
+</body></html>

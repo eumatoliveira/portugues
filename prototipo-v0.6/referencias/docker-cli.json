@@ -1,0 +1,14 @@
+{
+  "full_name": "docker/cli",
+  "html_url": "https://github.com/docker/cli",
+  "license": {
+    "key": "apache-2.0",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://api.github.com/licenses/apache-2.0",
+    "node_id": "MDc6TGljZW5zZTI="
+  },
+  "archived": false,
+  "default_branch": "master",
+  "description": "The Docker CLI"
+}

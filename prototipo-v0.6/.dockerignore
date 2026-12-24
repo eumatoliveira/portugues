@@ -1,0 +1,9 @@
+*
+!*.html
+!*.js
+!ia/
+!ia/modelos.js
+!scripts/
+!scripts/site.cjs
+!documentos/
+!documentos/*.pdf

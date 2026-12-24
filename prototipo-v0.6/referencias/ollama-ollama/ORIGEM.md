@@ -1,0 +1,3 @@
+- [LICENSE](https://raw.githubusercontent.com/ollama/ollama/e26e8ad74e547a85e3c723c7410cee2ffe87cedf/LICENSE) 5934ed2ce0d15154bcdb9c85203210abac0da4314af34081e36df4599f90b226
+- [README.md](https://raw.githubusercontent.com/ollama/ollama/e26e8ad74e547a85e3c723c7410cee2ffe87cedf/README.md) 02904cdfc8865b25f7f9946af07e45acb3d257a11ec2730d75c3e4f3b5c793f5
+- [docs/api.md](https://raw.githubusercontent.com/ollama/ollama/e26e8ad74e547a85e3c723c7410cee2ffe87cedf/docs/api.md) ff5b0825397597bc07dc6c8e3ba3b23a0b658afa61e4f415d246694b6825eff2

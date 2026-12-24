@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Português 0.6 • comece aqui</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="português-06--comece-aqui">Português 0.6 • comece aqui</h1>
+<p>Extraia o ZIP. Abra inicio.html para consultar o manual ou o editor.
+O núcleo usa Node 22+ e npm. As dependências grandes são instaladas sob
+demanda. Nenhum comando publica ou compra recursos por conta
+própria.</p>
+<ul>
+<li><p>Windows: execute INSTALAR.cmd. Depois use npm.cmd start.</p></li>
+<li><p>WSL ou Linux Ubuntu: bash scripts/linux.sh base e depois source
+scripts/ativar.sh e npm start.</p></li>
+<li><p>Google Colab: envie colab/Portugues.ipynb ao Colab.</p></li>
+<li><p>Para estudar o código abra docs/03-CODIGO.md. Para compilar use
+docs/04-NATIVOS.md.</p></li>
+<li><p>O pacote .tgz está ao lado da pasta Portugues no ZIP. Instalação
+local descrita no primeiro guia.</p>
+<p>npm test npm run executar npm run novo -- meu-app npm run compilar --
+inteiros.ptg c</p></li>
+</ul>
+<p>O menu inclui manuais, projetos de exemplo e referências. A versão
+0.6 é experimental. Os guias 01 a 18 na pasta documentos descrevem a
+base anterior. Para recursos novos consulte os guias em docs e o manual
+0.6.</p>
+<p>Extraia o ZIP inteiro. Para testar sem instalação, abra index.html no
+navegador. Para programar com autocomplete, abra a pasta que contém
+package.json no VS Code e pressione F5. Consulte INSTALACAO.md.</p>
+<h2 id="primeira-experiência">Primeira experiência</h2>
+<p>Digite no arquivo exemplo.ptg</p>
+<pre><code>1+1
+repita 3 vezes
+imprimir resultado</code></pre>
+<p>A prévia calcula três vezes o valor 2. A impressão acontece uma vez.
+Se quiser imprimir três vezes, escreva apenas “repita 3 vezes imprimir 1
+mais 1”. A repetição indica quantidade total, não soma acumulada.</p>
+<p>Em inglês, experimente english.ptg. A primeira linha language english
+escolhe as sugestões em inglês para contas simbólicas. As palavras nos
+dois idiomas são aceitas sem configurar o sistema. A interface e os
+erros permanecem em português.</p>
+<h2 id="mapa">Mapa</h2>
+<ul>
+<li>INSTALACAO.md contém pré-requisitos e comandos para Windows.</li>
+<li>LINGUAGEM.md define regras, exemplos e limites.</li>
+<li>ARQUITETURA.md descreve a geração e o papel dos documentos.</li>
+<li>SEGURANCA.md registra riscos e controles.</li>
+<li>FONTES.md separa referências, código e licenças.</li>
+<li>TESTES.md e ROADMAP.md registram validação e trabalho pendente.</li>
+<li>documentos contém 18 guias em PDF. referencias contém materiais
+externos.</li>
+<li>amostra contém uma saída desktop pronta para inspeção.</li>
+</ul>
+<p>O laboratório HTML gera arquivos individuais. O gerador de pasta e o
+comando de janela estão disponíveis pela extensão ou terminal. Nenhum
+modelo, SDK ou instalador binário foi embutido.</p>
+</main>

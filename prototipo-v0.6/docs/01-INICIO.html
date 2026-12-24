@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Primeiro programa em cinco minutos</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="primeiro-programa-em-cinco-minutos">Primeiro programa em cinco
+minutos</h1>
+<h2 id="1-escolha-onde-trabalhar">1. Escolha onde trabalhar</h2>
+<p>Extraia todo o ZIP. Abra a pasta Portugues. Para explorar sem
+instalação, abra inicio.html. Para trabalhar pelo terminal no Windows,
+execute INSTALAR.cmd. Ele busca Node.js e npm no PATH e oferece a
+instalação via WinGet se necessário. Com Node 22 ou superior, o núcleo
+roda sem downloads adicionais. Recomendamos Node 24 LTS. Na raiz, use
+npm.cmd no PowerShell se a execução de npm.ps1 estiver bloqueada.</p>
+<pre><code>npm ci --ignore-scripts --offline
+npm test
+npm start</code></pre>
+<p>Abra o endereço 127.0.0.1 mostrado no terminal. A porta muda a cada
+início. Use Ctrl+C para encerrar. O servidor permite apenas leitura dos
+arquivos cadastrados. Edite os fontes no VS Code. O laboratório salva
+alterações em downloads, sem alterar o arquivo original.</p>
+<h2 id="2-modifique-a-fonte">2. Modifique a fonte</h2>
+<p>Em principal.ptg, escreva estas duas linhas e salve em UTF-8.</p>
+<pre><code>1 mais 1
+imprimir resultado</code></pre>
+<p>Execute npm run executar. A saída é 2. Troque a primeira linha por 12
+vezes 3, salve e confira 36. A prévia do terminal mostra valores
+calculados se não houver impressão. No código exportado, somente
+imprimir gera saída. Para reproduzir em inglês, use 12 times 3 e print
+result.</p>
+<h2 id="3-crie-uma-cópia-de-trabalho">3. Crie uma cópia de trabalho</h2>
+<pre><code>npm run novo -- meu-app
+cd meu-app
+npm run verificar
+npm run gerar
+npm start</code></pre>
+<p>O comando novo cria uma pasta autocontida com documentação, exemplos
+e motor. Ele recusa destinos existentes. A pasta gerados recebe uma
+versão nova a cada geração. Edite principal.ptg e regenere para manter
+os destinos coerentes. A cópia inicial não inclui os arquivos externos
+volumosos do diretório referencias.</p>
+<h2 id="4-instale-o-pacote-local-em-outro-projeto">4. Instale o pacote
+local em outro projeto</h2>
+<p>Na pasta com o arquivo .tgz, dentro de um projeto npm seu, instale o
+arquivo transportado no ZIP. Não há publicação no registro npm.</p>
+<pre><code>npm install --offline --ignore-scripts ./portugues-local-0.6.0.tgz
+npm exec --offline -- ptg novo meu-app
+npm exec --offline -- ptg executar meu-app/principal.ptg</code></pre>
+<p>O módulo também expõe compile, evaluate, generate e normalize via
+require('portugues-local'). O caminho portugues-local/projeto expõe
+build e save. A extensão do VS Code usa extension.js no modo F5, na
+pasta de fontes.</p>
+</main>

@@ -1,0 +1,2 @@
+- [LICENSE](https://raw.githubusercontent.com/SAP/cloud-sdk-js/935b7042d7159c1aa005cad120d294b87899b6db/LICENSE) 3d027dcf2bcd2e55cffa3102140f7340bd93ce85016027c169082a7d3870edce
+- [README.md](https://raw.githubusercontent.com/SAP/cloud-sdk-js/935b7042d7159c1aa005cad120d294b87899b6db/README.md) 01cc85ade211834c07a7d280c31ca7274090c0d0cd5df0783d8470adae9126eb

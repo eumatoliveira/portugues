@@ -1,0 +1,15 @@
+[package]
+name = "compilador"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Core pure compiler for the Português language (PT/EN/ES -> JavaScript ES Modules)"
+
+[lints]
+workspace = true
+
+[dependencies]
+unicode-ident = "1.0.27"
+unicode-normalization = "0.1.26"
+unicode-security = "0.1.3"

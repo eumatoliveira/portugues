@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Git, CI e publicação opcional</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="git-ci-e-publicação-opcional">Git, CI e publicação opcional</h1>
+<h2 id="controle-de-versão">Controle de versão</h2>
+<p>O ZIP inclui .gitignore, um fluxo GitHub Actions e um arquivo GitLab
+CI para testes e build. Em um diretório novo use git init, git status e
+git add com caminhos explícitos. Confira git diff --cached antes de
+criar o commit. Mantenha fora do repositório senhas, tokens, diretórios
+gerados e dados reais. Os fluxos não publicam o site. Configure
+permissões e minutos de CI antes do primeiro push.</p>
+<p>Para autenticar no seu computador, use gh auth login para GitHub ou
+glab auth login para GitLab. Confirme com gh auth status ou glab auth
+status. São alternativas. Os comandos de login são manuais.</p>
+<h2 id="gere-um-artefato-estático">Gere um artefato estático</h2>
+<p>Rode npm run build na raiz. Confira os arquivos de site antes de
+compartilhar. O build copia o editor, o motor e os PDFs para essa pasta.
+Quaisquer arquivos antigos dela permanecem. Comece com uma pasta limpa e
+use documentos públicos. A distribuição não executa compiladores nativos
+nem treina modelos no servidor.</p>
+<h2 id="contêiner-local">Contêiner local</h2>
+<pre><code>docker build -t portugues-lab:0.6 .
+docker run --rm -p 127.0.0.1:8080:8080 portugues-lab:0.6</code></pre>
+<p>Acesse <a href="http://127.0.0.1:8080">http://127.0.0.1:8080</a>. O
+Dockerfile da raiz serve o editor. Já o Dockerfile de um projeto gerado
+executa o programa Node.</p>
+<h2 id="ferramentas-por-provedor">Ferramentas por provedor</h2>
+<p>Os perfis do Windows são chamados com .\scripts\instalar.ps1 -Perfil
+seguido do nome. Instale um por vez. A versão das ferramentas web é
+resolvida no momento da instalação e gravada em cloud/package-lock.json.
+Revise o lockfile antes de reutilizá-lo.</p>
+<ul>
+<li>azure instala Azure CLI. Use az version e, depois de autenticar, az
+account show. Em Azure Static Web Apps indique a raiz do repositório,
+comando npm run build e pasta de saída site.</li>
+<li>aws instala AWS CLI. Verifique aws --version. Para AWS Amplify
+Hosting use npm ci e npm run build com baseDirectory site e padrão **/*.
+Evite expor um bucket S3 diretamente.</li>
+<li>gcp instala Google Cloud CLI. Confira gcloud version e gcloud config
+list. Para Cloud Run construa a imagem do Dockerfile da raiz e configure
+porta 8080. Revise identidade e acesso antes de publicar.</li>
+<li>web instala Wrangler, Vercel CLI, Netlify CLI e Supabase CLI no
+diretório cloud. No Linux execute npm install --prefix cloud
+--save-exact wrangler vercel netlify-cli supabase. Use Node 24 para este
+perfil.</li>
+<li>Cloudflare Pages pode usar npm run build e site como saída. Teste
+localmente com npm --prefix cloud run cloudflare -- pages dev
+../site.</li>
+<li>Vercel e Netlify podem usar a raiz, npm run build e site como
+diretório publicado. Confira as CLIs locais com npm --prefix cloud run
+vercel -- --version e npm --prefix cloud run netlify -- --version.</li>
+<li>Supabase é separado da hospedagem estática. Consulte o guia de
+dados.</li>
+</ul>
+<h2 id="revisão-antes-de-publicar">Revisão antes de publicar</h2>
+<p>Escolha somente um destino. Revise licença dos PDFs, domínio, acesso,
+retenção, limites e orçamento. Teste uma prévia protegida. Guarde o
+artefato anterior com a revisão Git. Se a publicação falhar, restaure a
+revisão anterior no provedor e valide novamente o editor. Não há
+provisionamento, autenticação ou deploy automático.</p>
+<h2 id="referências">Referências</h2>
+<p><a
+href="https://learn.microsoft.com/cli/azure/install-azure-cli-windows">https://learn.microsoft.com/cli/azure/install-azure-cli-windows</a></p>
+<p><a
+href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html</a></p>
+<p><a
+href="https://cloud.google.com/sdk/docs/install">https://cloud.google.com/sdk/docs/install</a></p>
+<p><a
+href="https://developers.cloudflare.com/workers/wrangler/install-and-update/">https://developers.cloudflare.com/workers/wrangler/install-and-update/</a></p>
+<p><a
+href="https://vercel.com/docs/cli">https://vercel.com/docs/cli</a></p>
+<p><a
+href="https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/">https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/</a></p>
+<p><a
+href="https://supabase.com/docs/guides/local-development/cli/getting-started">https://supabase.com/docs/guides/local-development/cli/getting-started</a></p>
+</main>

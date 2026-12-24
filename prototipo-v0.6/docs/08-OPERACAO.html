@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diagnóstico e recuperação</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="diagnóstico-e-recuperação">Diagnóstico e recuperação</h1>
+<h2 id="antes-de-abrir-um-incidente">Antes de abrir um incidente</h2>
+<p>Rode npm run diagnostico e npm test. Guarde o sistema operacional, a
+versão do Node, um .ptg com dados fictícios e o erro completo sem
+caminhos pessoais nem credenciais. O diagnóstico verifica o PATH e
+alguns executáveis locais, sem conferir permissões de contas.</p>
+<h2 id="falhas-frequentes">Falhas frequentes</h2>
+<ul>
+<li>npm não encontrado. Feche e abra o terminal. Confira node --version
+e npm.cmd --version. No Linux, carregue source scripts/ativar.sh.</li>
+<li>A pasta já existe. Troque o nome usado com npm run novo. O programa
+evita sobrescrever arquivos existentes.</li>
+<li>O navegador não abriu. Copie o endereço completo mostrado pelo
+terminal ou abra inicio.html após extrair o ZIP. Não abra arquivos
+dentro da visualização compactada.</li>
+<li>A prévia funciona e o binário não imprime. Use imprimir ou print
+explicitamente. O valor calculado é diferente de uma instrução de
+saída.</li>
+<li>Um compilador está ausente. Confira gcc --version, g++ --version,
+gfortran --version, cobc -V, java -version ou dotnet --list-sdks,
+conforme o alvo.</li>
+<li>Porta Docker ocupada. Confira docker ps. Altere somente a porta do
+host, mantendo o endereço 127.0.0.1. Pare os serviços com npm run
+servicos -- parar.</li>
+<li>IA muito lenta. Use um exemplo linear antes de tentar a CNN.
+Confirme o Python da .venv e o espaço em disco. Não armazene chaves no
+notebook.</li>
+</ul>
+<h2 id="testes-e-reversão">Testes e reversão</h2>
+<p>Crie uma ramificação Git por mudança. Registre um caso mínimo que
+falha. Corrija a regra de origem, rode npm test, confira os destinos
+afetados e gere uma nova cópia. Reverter uma mudança de linguagem requer
+restaurar a versão anterior do motor e regenerar. Não altere bancos ou
+arquivos de usuários como parte desse procedimento.</p>
+<p>SHA256SUMS.txt registra os arquivos da entrega, exceto o próprio
+manifesto. No Linux, na raiz original, use sha256sum -c SHA256SUMS.txt.
+Mudanças locais invalidam os hashes. O manifesto detecta corrupção
+acidental e não é uma assinatura digital.</p>
+</main>

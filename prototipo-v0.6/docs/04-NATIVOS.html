@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Da frase ao executável</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="da-frase-ao-executável">Da frase ao executável</h1>
+<h2 id="três-etapas-diferentes">Três etapas diferentes</h2>
+<p>Escrever em português ou inglês determina a entrada. Gerar cria a
+fonte técnica. Compilar usa o SDK de destino. O comando npm run executar
+usa o interpretador local e não aciona um compilador externo. Os
+identificadores internos podem permanecer em português, mas palavras
+reservadas e tipos seguem as regras da linguagem de saída.</p>
+<h2 id="exemplo-portátil">Exemplo portátil</h2>
+<pre><code>npm run executar -- inteiros.ptg
+npm run gerar -- inteiros.ptg
+npm run compilar -- inteiros.ptg c
+npm run compilar -- inteiros.ptg cpp
+npm run compilar -- inteiros.ptg java
+npm run compilar -- inteiros.ptg fortran
+npm run compilar -- inteiros.ptg cobol
+npm run compilar -- inteiros.ptg asm
+npm run compilar -- inteiros.ptg dotnet</code></pre>
+<p>Cada compilação gera uma pasta própria e informa o destino. Abra o
+terminal nessa pasta. Para C, C++, Fortran, COBOL e Assembly rode
+./programa no Linux ou .\programa.exe no Windows, quando compatível.
+Para Java rode java Programa. Para C# rode dotnet
+bin/Release/net10.0/Programa.dll. A saída numérica esperada é 2, 42, 42,
+-5, 3, 2, 1, 1.</p>
+<h2 id="ferramentas-usadas">Ferramentas usadas</h2>
+<ul>
+<li>c gera programa.c com GCC em C17. cpp gera backend.cpp com G++ em
+C++17.</li>
+<li>java gera Programa.java. Use JDK 21 ou compatível. O compilador
+aceita javac ou o módulo jdk.compiler.</li>
+<li>fortran gera programa.f90 em formato livre para GNU Fortran.</li>
+<li>cobol gera programa.cob para GnuCOBOL em formato livre. Não produz
+JCL ou binários de mainframe.</li>
+<li>asm gera programa.s em sintaxe Intel do GNU Assembler, vinculado
+pelo GCC com libc. A arquitetura é Linux x86-64. Não rode em ARM ou
+Windows nativo.</li>
+<li>dotnet gera Program.cs e Programa.csproj para .NET SDK 10. C# é a
+linguagem e .NET fornece SDK e runtime.</li>
+</ul>
+<p>Os cinco destinos inteiros aceitam somente número, soma, subtração,
+multiplicação, contagem, resultado e repetições. Divisão, média, texto e
+IA não entram nesse subconjunto. Quando necessário, projeto.js omite
+esses destinos e gera LIMITES.md. Use Python ou JavaScript para os
+recursos gerais e Python para treino.</p>
+<h2 id="prova-de-equivalência">Prova de equivalência</h2>
+<pre><code>node scripts/confere.cjs c cpp java fortran cobol asm dotnet</code></pre>
+<p>Liste apenas os destinos instalados. O teste compila e executa o
+exemplo em diretório temporário e compara os oito valores numéricos.
+Essa validação não garante a equivalência de todos os programas
+possíveis.</p>
+</main>

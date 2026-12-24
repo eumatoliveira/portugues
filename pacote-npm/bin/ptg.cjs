@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+/**
+ * Cross-platform npm CLI wrapper for the Português compiler (`ptg`).
+ * Wrapper npm multiplataforma para o compilador `ptg` da linguagem Português.
+ *
+ * Resolution order:
+ * 1. Bundled native binary in `native/<platform>-<arch>/ptg(.exe)`
+ * 2. Local workspace build in `../target/{release,debug}/ptg(.exe)`
+ * 3. On Windows (`win32`), bundled Linux binary `native/linux-x64/ptg` executed via WSL
+ */
+
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const pkgRoot = path.resolve(__dirname, '..');
+const args = process.argv.slice(2);
+
+function findDirectBinary() {
+  const exe = process.platform === 'win32' ? 'ptg.exe' : 'ptg';
+  const candidates = [
+    path.join(pkgRoot, 'native', `${process.platform}-${process.arch}`, exe),
+    path.join(pkgRoot, '..', 'target', 'release', exe),
+    path.join(pkgRoot, '..', 'target', 'debug', exe),
+  ];
+  return candidates.find((p) => fs.existsSync(p)) || null;
+}
+
+function toWslPath(winPath) {
+  const abs = path.resolve(winPath);
+  const drive = abs.slice(0, 1).toLowerCase();
+  const rest = abs.slice(2).replace(/\\/g, '/');
+  return `/mnt/${drive}${rest}`;
+}
+
+function quotePosix(s) {
+  return "'" + String(s).replace(/'/g, "'\\''") + "'";
+}
+
+function runDirect(binPath) {
+  const res = spawnSync(binPath, args, { stdio: 'inherit' });
+  if (res.error) {
+    console.error(`ERRO PTG-0902 — Falha ao executar ${binPath}: ${res.error.message}`);
+    process.exit(3);
+  }
+  process.exit(res.status ?? 0);
+}
+
+function runViaWsl(linuxBin) {
+  const wslBin = toWslPath(linuxBin);
+  const wslCwd = toWslPath(process.cwd());
+  const normalizedArgs = args.map((a) => (/^[A-Za-z]:[\\/]/.test(a) ? toWslPath(a) : a));
+  const escapedArgs = normalizedArgs.map(quotePosix).join(' ');
+  const cmd = `cd ${quotePosix(wslCwd)} && ${quotePosix(wslBin)} ${escapedArgs}`;
+  const res = spawnSync('wsl', ['-e', 'bash', '-lc', cmd], { stdio: 'inherit' });
+  if (res.error) {
+    console.error(`ERRO PTG-0901 — WSL indisponível para executar o binário Linux: ${res.error.message}`);
+    process.exit(3);
+  }
+  process.exit(res.status ?? 0);
+}
+
+const direct = findDirectBinary();
+if (direct) {
+  runDirect(direct);
+} else if (process.platform === 'win32') {
+  const wslBin = path.join(pkgRoot, 'native', 'linux-x64', 'ptg');
+  if (fs.existsSync(wslBin)) {
+    runViaWsl(wslBin);
+  }
+}
+
+console.error('ERRO PTG-0901 — Binário `ptg` não encontrado para esta plataforma.');
+console.error('Compile com `cargo build --release -p terminal --bin ptg` ou instale o WSL.');
+process.exit(3);

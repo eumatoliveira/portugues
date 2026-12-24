@@ -1,0 +1,140 @@
+[
+  {
+    "modelo": "arvore",
+    "treino": 1437,
+    "teste": 360,
+    "semente": 42,
+    "acuracia": 0.8027777777777778,
+    "f1_macro": 0.8016685976013175,
+    "amostra": [
+      5,
+      2,
+      8,
+      1,
+      7
+    ]
+  },
+  {
+    "modelo": "cnn",
+    "treino": 1437,
+    "teste": 360,
+    "semente": 42,
+    "epocas": 12,
+    "torch": "2.8.0+cpu",
+    "acuracia": 0.975,
+    "f1_macro": 0.9748276263831885,
+    "amostra": [
+      5,
+      2,
+      8,
+      1,
+      7
+    ]
+  },
+  {
+    "modelo": "floresta",
+    "treino": 1437,
+    "teste": 360,
+    "semente": 42,
+    "acuracia": 0.9611111111111111,
+    "f1_macro": 0.960721968766882,
+    "amostra": [
+      5,
+      2,
+      8,
+      1,
+      7
+    ]
+  },
+  {
+    "modelo": "kmeans",
+    "treino": 480,
+    "teste": 120,
+    "semente": 42,
+    "silhueta": 0.8007067046982357,
+    "amostra": [
+      3,
+      0,
+      3,
+      3,
+      1
+    ]
+  },
+  {
+    "modelo": "knn",
+    "treino": 1437,
+    "teste": 360,
+    "semente": 42,
+    "acuracia": 0.9638888888888889,
+    "f1_macro": 0.9634399725952825,
+    "amostra": [
+      5,
+      2,
+      8,
+      1,
+      7
+    ]
+  },
+  {
+    "modelo": "linear",
+    "treino": 480,
+    "teste": 120,
+    "semente": 42,
+    "mae": 8.755264978495234,
+    "r2": 0.9911728972288786,
+    "amostra": [
+      157.60765490123114,
+      311.3613262582903,
+      145.46257845648503,
+      207.7296287854685,
+      -194.02316240127632
+    ]
+  },
+  {
+    "modelo": "logistica",
+    "treino": 1437,
+    "teste": 360,
+    "semente": 42,
+    "acuracia": 0.9722222222222222,
+    "f1_macro": 0.9719402197048348,
+    "amostra": [
+      5,
+      2,
+      8,
+      8,
+      7
+    ]
+  },
+  {
+    "modelo": "mlp",
+    "treino": 1437,
+    "teste": 360,
+    "semente": 42,
+    "epocas": 12,
+    "torch": "2.8.0+cpu",
+    "acuracia": 0.9638888888888889,
+    "f1_macro": 0.9632531336696879,
+    "amostra": [
+      5,
+      2,
+      8,
+      8,
+      7
+    ]
+  },
+  {
+    "modelo": "svm",
+    "treino": 1437,
+    "teste": 360,
+    "semente": 42,
+    "acuracia": 0.975,
+    "f1_macro": 0.9748467821381158,
+    "amostra": [
+      5,
+      2,
+      8,
+      1,
+      7
+    ]
+  }
+]

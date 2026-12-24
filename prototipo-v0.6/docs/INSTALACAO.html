@@ -1,0 +1,124 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Instalação local • Windows e PowerShell</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><p>Consulte docs/01-INICIO.md e docs/02-AMBIENTES.md para a versão
+0.6.</p>
+<h1 id="instalação-local--windows-e-powershell">Instalação local •
+Windows e PowerShell</h1>
+<ol type="1">
+<li>Extraia tudo em uma pasta curta, por exemplo C:\PTG. Abra a pasta
+com package.json. Abra o terminal nessa pasta.</li>
+<li>Para a linha de comando instale Node.js LTS, preferencialmente 24,
+de <a
+href="https://nodejs.org/en/download">https://nodejs.org/en/download</a>
+. Reinicie o terminal. O núcleo não exige npm install.</li>
+<li>Para autocomplete use Visual Studio Code desktop 1.95 ou posterior
+de <a
+href="https://code.visualstudio.com/download">https://code.visualstudio.com/download</a>
+. Visual Studio completo não carrega esta extensão.</li>
+<li>Verifique e gere o projeto.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>node <span class="op">--</span>version</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>node testes<span class="op">.</span><span class="fu">js</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>node projeto<span class="op">.</span><span class="fu">js</span> exemplo<span class="op">.</span><span class="fu">ptg</span></span></code></pre></div>
+<p>O último comando mostra uma nova pasta gerados/ptg-XXXXXX. Abra um
+terminal nessa pasta e rode</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>node testes<span class="op">/</span>programa<span class="op">.</span><span class="fu">test</span><span class="op">.</span><span class="fu">cjs</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>node src<span class="op">/</span>logica<span class="op">/</span>programa<span class="op">.</span><span class="fu">cjs</span></span></code></pre></div>
+<p>A saída esperada é 2 e 9 em linhas separadas. Volte à pasta inicial
+para os exemplos seguintes.</p>
+<h2 id="editor">Editor</h2>
+<p>Use Arquivo &gt; Abrir Pasta, selecione a raiz do projeto, revise o
+código e pressione F5. Na janela de desenvolvimento da extensão, abra
+exemplo.ptg. Digite 1+1 em uma linha nova e espere 450 ms. Ctrl+Espaço
+solicita as sugestões manualmente. Escape continua sem inserir nada.
+Pressione Ctrl+Shift+P e procure Português. Inspecionar arquivos em
+memória mostra a prévia. Gerar projeto em nova pasta salva uma cópia
+separada. Gerar arquivo exporta um destino. Abrir guia da linha abre um
+PDF local. Não é necessário publicar a extensão. Feche a segunda janela
+para encerrar.</p>
+<h2 id="ia-opcional">IA opcional</h2>
+<p>Instale <a
+href="https://ollama.com/download/windows">https://ollama.com/download/windows</a>
+e abra o Ollama. Verifique a licença do modelo antes do uso. Para
+instalar o modelo uma vez, rode</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ollama pull qwen2<span class="op">.</span><span class="dv">5</span><span class="op">-</span>coder<span class="op">:</span><span class="dv">0.</span>5b</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ollama list</span></code></pre></div>
+<p>Em um arquivo .ptg com apenas a linha 1 maiss 1, use Português &gt;
+Sugerir correção com Ollama. Revise antes de aplicar. Se a API local não
+responder, confira o aplicativo e a porta 11434. Não há envio para
+provedor externo pelo motor. O download inicial depende da internet. O
+modelo pode errar.</p>
+<h2 id="desktop-opcional">Desktop opcional</h2>
+<p>Na raiz rode node projeto.js desktop.ptg. Entre na subpasta desktop
+da pasta recém-gerada. Abra index.html para ver a página estática. Para
+iniciar a janela real, revise a versão disponível no npm e rode apenas
+nessa subpasta</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>npm<span class="op">.</span><span class="fu">cmd</span> install <span class="op">--</span>save-dev <span class="op">--</span>save-exact electron</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>npm<span class="op">.</span><span class="fu">cmd</span> <span class="fu">start</span></span></code></pre></div>
+<p>A instalação baixa binários. Guarde o package-lock.json. A tela é uma
+fotografia da saída na geração. Para atualizar, gere outra pasta.</p>
+<h2 id="destinos-opcionais">Destinos opcionais</h2>
+<p>Use os comandos abaixo na pasta gerada. Instale apenas os ambientes
+necessários pelos links oficiais. Verifique a versão após instalar.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Destino</th>
+<th>Instalação</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>JavaScript</td>
+<td><a
+href="https://nodejs.org/en/download">https://nodejs.org/en/download</a></td>
+<td>node destinos/backend.js se exportado individualmente, ou node
+src/logica/programa.cjs</td>
+</tr>
+<tr class="even">
+<td>TypeScript</td>
+<td>Node 24 para o subconjunto emitido</td>
+<td>node destinos/backend.ts</td>
+</tr>
+<tr class="odd">
+<td>Python 3</td>
+<td><a
+href="https://www.python.org/downloads/windows/">https://www.python.org/downloads/windows/</a></td>
+<td>py destinos/backend.py</td>
+</tr>
+<tr class="even">
+<td>Java JDK 21</td>
+<td><a
+href="https://adoptium.net/temurin/releases/">https://adoptium.net/temurin/releases/</a></td>
+<td>java destinos/Programa.java</td>
+</tr>
+<tr class="odd">
+<td>R</td>
+<td><a
+href="https://cran.r-project.org/bin/windows/base/">https://cran.r-project.org/bin/windows/base/</a></td>
+<td>Rscript destinos/backend.R</td>
+</tr>
+<tr class="even">
+<td>C++17</td>
+<td><a
+href="https://code.visualstudio.com/docs/cpp/config-mingw">https://code.visualstudio.com/docs/cpp/config-mingw</a></td>
+<td>g++ -std=c++17 destinos/backend.cpp -o programa.exe e depois
+.\programa.exe</td>
+</tr>
+<tr class="odd">
+<td>Docker</td>
+<td><a
+href="https://docs.docker.com/desktop/setup/install/windows-install/">https://docs.docker.com/desktop/setup/install/windows-install/</a></td>
+<td>docker build -t ptg-local . e depois docker run --rm --network none
+ptg-local</td>
+</tr>
+</tbody>
+</table>
+<p>Para conferir tipos instale TypeScript em ambiente de desenvolvimento
+dedicado e execute tsc --noEmit destinos/backend.ts. Execução pelo Node
+não substitui a verificação de tipos. Docker Desktop é opcional e tem
+termos próprios.</p>
+</main>

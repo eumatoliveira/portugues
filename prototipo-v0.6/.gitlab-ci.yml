@@ -1,0 +1,6 @@
+testes:
+  image: node:24-bookworm-slim
+  script:
+    - npm ci --ignore-scripts
+    - npm test
+    - npm run build

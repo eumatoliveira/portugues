@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arquitetura</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="arquitetura">Arquitetura</h1>
+<ol type="1">
+<li>extension.js observa o documento .ptg. Após uma pausa de 450 ms,
+monta uma representação dos arquivos em memória. O comando de inspeção
+mostra uma cópia. O gerador grava somente em pasta nova escolhida pelo
+usuário.</li>
+<li>motor.js normaliza vocabulário PT/EN, interpreta instruções, rejeita
+operações inválidas e gera uma lista de objetos. Cada objeto contém op,
+n, print e os operandos necessários. O YAML é uma exportação da lista.
+Não é carregado nem executado.</li>
+<li>evaluate calcula a prévia. generate emite destinos independentes.
+projeto.js cria executar em Node, arquivos alternativos, teste,
+documentação, Dockerfile e, quando solicitado, uma janela. Não há
+execução automática de código externo.</li>
+<li>indice.js contém texto e hash dos PDFs. busca.js ranqueia por
+palavras e dá prioridade a algumas operações. A consulta orienta a
+leitura e a sugestão local. Alterar o PDF não muda as regras
+executáveis. fontes.js cataloga os arquivos do Portugol. O HTML aponta
+para exemplos de tópicos oficiais. A extensão consulta os guias
+PDF.</li>
+<li>O laboratório HTML carrega motor.js e nativos.js diretamente.
+Mantenha sincronismo com o notebook e rode testes antes de publicar. A
+versão atual não usa servidor de rede para o editor.</li>
+</ol>
+<h2 id="ampliar-o-acervo">Ampliar o acervo</h2>
+<p>Guarde uma cópia anterior de indice.js. Use PDFs de texto confiáveis
+na pasta documentos. Na raiz, com Python instalado, rode py -m venv
+.venv, depois ..venv\Scripts\python.exe -m pip install PyMuPDF e
+..venv\Scripts\python.exe indexar.py. Verifique a licença do PyMuPDF
+para distribuição. Reabra o editor. Arquivos digitalizados sem texto
+exigem OCR prévio. Mantenha o acervo pequeno pois todo o índice é
+carregado em memória.</p>
+<h2 id="decisões">Decisões</h2>
+<p>Gerar Node primeiro facilita a comparação com a prévia. Os demais
+destinos não são servidores independentes. A IA sugere apenas reparos e
+nunca define permissões. A documentação fica fora da área executada.
+Geração em pasta nova evita destruir personalizações. A reversão
+consiste em voltar ao .ptg e à pasta anterior.</p>
+</main>

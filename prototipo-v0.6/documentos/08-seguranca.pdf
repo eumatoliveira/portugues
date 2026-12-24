@@ -1,0 +1,82 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)
+>> /Border [ 0 0 0 ] /Rect [ 40 65 550 85 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/Annots [ 4 0 R ] /Contents 9 0 R /MediaBox [ 0 0 595 842 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author (anonymous) /CreationDate (D:20261224091957-03'00') /Creator (anonymous) /Keywords () /ModDate (D:20261224091957-03'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Seguran\347a inspirada em Rust) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 1 /Kids [ 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1007
+>>
+stream
+Gatm99lldX&A@7.m'5s-Z39/3]d5,LA1!:!2TbULM[Hbl((cTrS"JT'+H=iA3^";scj8n'mX)Pr"r(tkhGjr&?GcW'!K3W+!onr$GlpK\6>/iP49lM<V\)Sl95tMofq!5p25:kKdfamQP_AFZ'?%[*Ig<mt(^l-SM'bW\B9R=q!4]RUiSAOZ.dsP.2DL-@i3.EN?eo"[_<1kP(:X%WC;#I<]R^$mBKfk/oKAGrU&6Utp-(q#q\8-;J))In#G9Rf2]0qZ@\*m&SaD[S[/emsC9[++QI%aRZ31G/paM2Q`"<Ih8YCWff-s6h)U&q'M_E8C`=(I"cBot$T.&aA1U0Jk*&&%h^5a,p!ED<ac(GJ)?#'iC(qESr)/YEN!$)0O^+G8nE`J?:W)FJ=3`7Y'2?pKE]%>L>W$V)Ifu-JA<$_g?2u6sE_LV,jD;mC7()PXrGC*Jl>$(iAfaEF*)Q=_Al7m7/;%E>m]hFSVduuhmF40\M]#b#7[7;';!F$eMKPm;IMj<r&8^f/)a%:1djJ/d\LD+LT#]_cq'<F[li)R$C54=]@.uBBmff>kS%[FD%"0uPJINJAU<CgSW^EnGXC"*nU5q0frSH^Uh:K;0tTElMCo-W9U+/>f3_mi`/DZGVa&1fojIT,)1.'":aHa6jh<3'8#)cOA7+2Q(-p[5GpocQ^EO_i<gE"AGcp#Ykcd0]!"Qj]"`EZ.MkK4pisCWmp[X&taE62e_&nun$?1,-Uaa(9UiA$Ek@l^S<-Y((TBfY-QI%Jr'XF:8ZF`i75cQ:?,@Q_,qY&CP>]o`_M'0-g?r"5YjaN9Ui80U>loO2lI7VSOQp/700.IhJ:/XY7t[`-+8BBb)/r_;>0sH:+9"g&.@>@hSX>f70DHm,(*?:IV[V#$Y3Z<D#r!0#F<iGHSEIk4;bX`4L[#U>$8sG4TWUs-Ql7b%Hs`IdMiY.6IF%0%mkFq1lUmT,>pYcjCEo2D!#OMHW/e22[1h1f*_r`(_NfE8fk:045ok~>endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000511 00000 n 
+0000000722 00000 n 
+0000000790 00000 n 
+0000001073 00000 n 
+0000001132 00000 n 
+trailer
+<<
+/ID 
+[<81592588ada5a5b266bddf4212777f44><81592588ada5a5b266bddf4212777f44>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 10
+>>
+startxref
+2230
+%%EOF

@@ -1,0 +1,82 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.postgresql.org/docs/current/sql-prepare.html)
+>> /Border [ 0 0 0 ] /Rect [ 40 65 550 85 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/Annots [ 4 0 R ] /Contents 9 0 R /MediaBox [ 0 0 595 842 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author (anonymous) /CreationDate (D:20261224091957-03'00') /Creator (anonymous) /Keywords () /ModDate (D:20261224091957-03'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (PostgreSQL e persist\352ncia) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 1 /Kids [ 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 985
+>>
+stream
+Gatm9?#SFN'Rf.GgkS%/PoAY0_PB=kRPLZS=:!Y&O=$/.l7%Rh*Rec<Ib0E,kgWX[+@2%Xa1:r9F+$cu`L!rK?3+;Bd(^_h4NOrr![iNb(6Yc^\?Qt_#2jb*cm'-O?0leYGJ+p(`i]^.0Z4tk`*dr>6O\?^\jc7AO;?5f4H#$U`#9-t!&nO*HsFnECc,@tIGuip4T2^ZXJR5P:1-2VI8A;Qg3<KUr6OEC(5##I+SuW$KsbcFncIj82fJu)q\8gr:I6p#ad1h%J\dpL`Ds8<6a+cq4TT]\60-!.3'eAi>n7q4_p0\7DG.h3"@SC,)G>N+GDk5O$f#/ULnPl>?6"Vg>*3:/`=/=$F]<k;U2I?\WJ%qFXDXC,g@0_k:f+*8I8>DoHcabTUN*nZVR%gF(MT%l:pRTrm7`XrE>R:pMEU5l@B1>!W<4SJU-(+9[AYcWX_:uGckYUU<=;>HG/C1[nV.jsJbc1Z`KgLo.-\oC3ONQY;G8Nmnc_kG+JCoq"^7MNZ%=&+WQuV"$lZ]C>QmG]/kTDJjd_=q&5T!>C6GCU-eZX%@FA\IW0Jutl91E>@ZBGu0Q)g^'U&bI;`_-VDNf(k7LhBAr9fqm5JAIYng:c\TSp\Pn;A+P"[3J7c*"Zh21Ibg$eQ,q.8`E:Vt>H*7j/!$RcZoBMOom_+:)/KYiJJrVW5#3)d)@-2<KXQ>Tq@WboFIHPUi]E]\89q<F@SoTEQBC>u>ZnKl0T<-Vo-1-*i,fM&a$nHCJ`[MsEZ-9O:+s5e!gL@PX_LQHP/[dF]@,\WQTue6UXtO'k20>">efgs)1_^gF40j3a:YorWT\>3Ebc[dRu,Z1CfGdg<HP.U!n_e&KR,8g^_=pBDf07i-B)-Y6L/TC30+`H"o+p/8J?R_ARQmls!"3_+Z>+a<lOjJnhf.FEA^#;7el:^?.<2c][6Yha<LBF%7pOL,-mP8GshUu4a3?+eeV\/Se`r1%.]mk7Fu'=n~>endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000506 00000 n 
+0000000717 00000 n 
+0000000785 00000 n 
+0000001066 00000 n 
+0000001125 00000 n 
+trailer
+<<
+/ID 
+[<7cb5ba7f29c5696e1b6d532037fe7ba2><7cb5ba7f29c5696e1b6d532037fe7ba2>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 10
+>>
+startxref
+2200
+%%EOF

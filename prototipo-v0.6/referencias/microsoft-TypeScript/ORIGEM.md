@@ -1,0 +1,2 @@
+- [LICENSE.txt](https://raw.githubusercontent.com/microsoft/TypeScript/89f33179f4362995cc4a9d523e49493f52127b31/LICENSE.txt) a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61
+- [README.md](https://raw.githubusercontent.com/microsoft/TypeScript/89f33179f4362995cc4a9d523e49493f52127b31/README.md) 2b0c6b9a289d72ce11bce498cc7b21c9dad32e8f7d3a28211225d433f2686d89

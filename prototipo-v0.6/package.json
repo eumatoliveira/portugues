@@ -1,0 +1,97 @@
+{
+  "name": "portugues-local",
+  "displayName": "Português Local",
+  "description": "Frases, prévia e geração local",
+  "version": "0.6.0",
+  "publisher": "laboratorio-ptg",
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=22"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:ptg"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ptg",
+        "extensions": [
+          ".ptg"
+        ],
+        "aliases": [
+          "Português"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "ptg.gerar",
+        "title": "Português: Gerar arquivo"
+      },
+      {
+        "command": "ptg.corrigir",
+        "title": "Português: Sugerir correção com Ollama"
+      },
+      {
+        "command": "ptg.guia",
+        "title": "Português: Abrir guia da linha"
+      },
+      {
+        "command": "ptg.projeto",
+        "title": "Português: Gerar projeto em nova pasta"
+      },
+      {
+        "command": "ptg.previa",
+        "title": "Português: Inspecionar arquivos em memória"
+      }
+    ]
+  },
+  "private": true,
+  "bin": {
+    "ptg": "bin/ptg.cjs"
+  },
+  "exports": {
+    ".": "./motor.js",
+    "./projeto": "./projeto.js"
+  },
+  "scripts": {
+    "test": "node testes.js && node scripts/contrato.cjs",
+    "build": "node scripts/site.cjs",
+    "servicos": "node scripts/servicos.cjs",
+    "start": "node bin/ptg.cjs inicio",
+    "novo": "node bin/ptg.cjs novo",
+    "verificar": "node bin/ptg.cjs verificar",
+    "gerar": "node bin/ptg.cjs gerar",
+    "executar": "node bin/ptg.cjs executar",
+    "diagnostico": "node bin/ptg.cjs diagnostico",
+    "docs": "node bin/ptg.cjs docs",
+    "compilar": "node scripts/compilar.cjs"
+  },
+  "files": [
+    "*.md",
+    "*.js",
+    "*.html",
+    "*.py",
+    "*.ptg",
+    "bin",
+    "scripts",
+    "docs",
+    "colab",
+    "documentos",
+    "ia",
+    "cloud/*.json",
+    "cloud/*.yaml",
+    "cloud/*.cypher",
+    "cloud/*.sql",
+    ".vscode/launch.json",
+    ".gitignore",
+    "referencias",
+    "amostra",
+    "*.cmd",
+    "Dockerfile",
+    ".dockerignore",
+    ".github/workflows/testes.yml",
+    ".gitlab-ci.yml"
+  ]
+}

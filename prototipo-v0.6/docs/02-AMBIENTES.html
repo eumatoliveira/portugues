@@ -1,0 +1,58 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Windows, WSL e Linux</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="windows-wsl-e-linux">Windows, WSL e Linux</h1>
+<h2 id="windows-10-ou-11">Windows 10 ou 11</h2>
+<p>Abra o terminal na raiz, após INSTALAR.cmd. Cada perfil é
+independente. O instalador não entra nas contas nem configura
+faturamento. WinGet pode exigir aceite de licença, elevação ou reinício.
+Se indisponível, instale o App Installer da Microsoft. Não desative
+políticas de execução da empresa.</p>
+<pre><code>.\scripts\instalar.ps1 -Perfil dev
+.\scripts\instalar.ps1 -Perfil git
+.\scripts\instalar.ps1 -Perfil ia
+.\scripts\instalar.ps1 -Perfil docker</code></pre>
+<p>Dev instala Git e VS Code. Git instala gh e glab. IA instala Python
+3.12, ambiente .venv, NumPy, scikit-learn, PyTorch CPU e PyMuPDF. Docker
+instala Docker Desktop. Azure, aws, gcp e web são os perfis de nuvem.
+Completo combina os perfis, pode ocupar vários GB e não instala os
+compiladores Linux. Se o launcher py não aparecer após a instalação,
+reabra o terminal e repita o perfil ia. Para saber quais comandos estão
+no PATH, rode npm run diagnostico.</p>
+<h2 id="wsl-2-com-ubuntu-2404">WSL 2 com Ubuntu 24.04</h2>
+<p>Se já houver Ubuntu com WSL 2, use a distribuição existente.
+Verifique no PowerShell com wsl --list --verbose. Para uma instalação
+nova, execute WSL.cmd como administrador ou rode o comando abaixo.
+Reinicie quando solicitado e crie o usuário Linux na primeira
+abertura.</p>
+<pre><code>wsl --install -d Ubuntu-24.04</code></pre>
+<p>Dentro do Ubuntu, copie a pasta que extraiu em C:/PTG/Portugues para
+um diretório novo no seu usuário. Altere o caminho se necessário. Evite
+compartilhar .venv ou node_modules entre Windows e Linux. Prefira uma
+extração limpa.</p>
+<pre><code>cp -r /mnt/c/PTG/Portugues ~/portugues-dev
+cd ~/portugues-dev
+bash scripts/linux.sh base
+source scripts/ativar.sh
+npm test
+npm start</code></pre>
+<p>Se a porta não abrir no Windows, confira o encaminhamento localhost
+do WSL ou abra inicio.html diretamente. Não exponha o servidor para a
+rede externa.</p>
+<h2 id="compiladores-e-ferramentas-adicionais">Compiladores e
+ferramentas adicionais</h2>
+<pre><code>bash scripts/linux.sh nativos
+bash scripts/linux.sh dotnet
+bash scripts/linux.sh ia</code></pre>
+<p>O script usa apt e sudo para pacotes do sistema. Quando necessário,
+baixa Node 24 para ~/.local/ptg-node e verifica o SHA-256 do arquivo
+pelo manifesto oficial. Em cada terminal novo, use source
+scripts/ativar.sh. A instalação de .NET depende da distribuição
+disponibilizar dotnet-sdk-10.0. Confira <a
+href="https://learn.microsoft.com/dotnet/core/install/linux-ubuntu">https://learn.microsoft.com/dotnet/core/install/linux-ubuntu</a>
+se necessário. Para WSL, habilite a integração do Docker Desktop com a
+distribuição ou use um daemon Linux, evitando conflitos.</p>
+<h2 id="remoção">Remoção</h2>
+<p>A linguagem não altera automaticamente seu perfil de shell. Encerre
+servidores, salve seus projetos e retire o diretório da linguagem quando
+não precisar dele. Sistemas e ferramentas instalados via WinGet ou apt
+permanecem disponíveis e devem ser removidos individualmente se não
+forem compartilhados por outros projetos.</p>
+</main>

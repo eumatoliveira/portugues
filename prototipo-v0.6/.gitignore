@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+.env
+.env.*
+!.env.example
+gerados/
+*.log
+__pycache__/
+*.tgz
+.vercel/
+.netlify/
+.wrangler/
+*.pem
+*.key
+site/

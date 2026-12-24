@@ -1,0 +1,9 @@
+idioma português
+função principal() {
+    constante nome = "Matheus"
+    escreva("Olá, {nome}!")
+    para número em 1..=5 {
+        escreva(número)
+    }
+    escreva("Bem-vindo à linguagem Português!")
+}

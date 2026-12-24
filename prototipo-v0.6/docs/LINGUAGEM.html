@@ -1,0 +1,81 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contrato de linguagem</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="contrato-de-linguagem">Contrato de linguagem</h1>
+<table>
+<thead>
+<tr class="header">
+<th>PT</th>
+<th>EN</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 mais 1 igual</td>
+<td>1 plus 1 equals</td>
+<td>prévia 2</td>
+</tr>
+<tr class="even">
+<td>1 mais e 1</td>
+<td>1+1</td>
+<td>prévia 2</td>
+</tr>
+<tr class="odd">
+<td>7 menos 2</td>
+<td>7 minus 2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>3 vezes 4</td>
+<td>3 times 4</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>7 dividido por 2</td>
+<td>7 divided by 2</td>
+<td>3.5</td>
+</tr>
+<tr class="even">
+<td>imprimir média de 8 9 e 10</td>
+<td>print average of 8 9 and 10</td>
+<td>imprime 9</td>
+</tr>
+<tr class="odd">
+<td>conte de 3 até 1</td>
+<td>count from 3 to 1</td>
+<td>inclui extremos</td>
+</tr>
+<tr class="even">
+<td>repita 2 vezes imprimir oi</td>
+<td>repeat 2 times print hi</td>
+<td>duas mensagens</td>
+</tr>
+<tr class="odd">
+<td>imprimir resultado</td>
+<td>print result</td>
+<td>exige valor anterior</td>
+</tr>
+<tr class="even">
+<td>imprimir texto 1 mais 1</td>
+<td>print text 1 plus 1</td>
+<td>mensagem literal</td>
+</tr>
+<tr class="odd">
+<td>crie uma janela Título</td>
+<td>create a window Title</td>
+<td>projeto desktop</td>
+</tr>
+</tbody>
+</table>
+<p>Uma linha por instrução. São aceitos inteiro isolado ou uma operação
+por linha. Inteiros de entrada não negativos até 999999. Espaços
+repetidos são normalizados inclusive em texto. O sinal + também é
+aceito. Igual ou = no fim é opcional. Escreva é sinônimo de imprimir. O
+vocabulário é restrito. Texto livre depois de imprimir pode virar
+mensagem mesmo que contenha erro de digitação. Não há ditado por
+voz.</p>
+<p>Repita em uma linha separada altera a instrução anterior simples.
+Para contagem use conte diretamente. Limites de 5000 caracteres no
+núcleo e 1000 valores por execução. Média simples exige dois ou mais
+números. O primeiro protótipo não aceita variáveis nomeadas, decimais de
+entrada, blocos aninhados ou funções arbitrárias. Nenhum .por é
+executado.</p>
+</main>

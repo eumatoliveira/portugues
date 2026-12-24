@@ -1,0 +1,65 @@
+(* Português v0.0.1 — Gramática formal EBNF do subconjunto MVP (v0.1–v0.3) *)
+(* Blocos delimitados por chaves { }. Palavras em MAIÚSCULAS são tokens canônicos. *)
+
+programa       = [ diretiva_idioma ] { NEWLINE } { declaracao { separador } } EOF ;
+
+diretiva_idioma = ( "idioma" ( "português" | "portugues" | "español" | "espanol" )
+                  | "language" "english" ) NEWLINE ;
+
+separador      = ";" | NEWLINE ;
+
+declaracao     = funcao | instrucao ;
+
+funcao         = FUNC IDENT "(" [ parametros ] ")" [ "->" tipo ] bloco ;
+parametros     = parametro { "," parametro } [ "," ] ;
+parametro      = IDENT ":" tipo ;
+
+bloco          = "{" { separador } { instrucao { separador } } "}" ;
+
+instrucao      = decl_var
+               | retorno
+               | BREAK
+               | CONTINUE
+               | condicional
+               | enquanto
+               | para
+               | atribuicao_ou_expr ;
+
+decl_var       = ( VAR | CONST ) IDENT [ ":" tipo ] "=" expr ;
+
+retorno        = RETURN [ expr ] ;
+
+condicional    = IF expr bloco { ELSE IF expr bloco } [ ELSE bloco ] ;
+
+enquanto       = WHILE expr bloco ;
+
+para           = FOR IDENT IN expr bloco ;
+
+atribuicao_ou_expr = expr [ "=" expr ] ;
+(* Semântica: o lado esquerdo de "=" deve ser IDENT ou IDENT "[" expr "]" (PTG-0108). *)
+
+tipo           = IDENT [ "<" tipo ">" ] ;
+(* Tipos válidos: Inteiro, Real, Texto, Lógico, Lista<T>, Vazio (e equivalentes EN/ES). *)
+
+(* Expressões — analisadas com Pratt parsing (precedência crescente) *)
+expr           = ou_logico ;
+ou_logico      = e_logico { OR e_logico } ;
+e_logico       = igualdade { AND igualdade } ;
+igualdade      = comparacao { ( "==" | "!=" ) comparacao } ;
+comparacao     = intervalo { ( "<" | "<=" | ">" | ">=" ) intervalo } ;
+intervalo      = aditivo [ ( ".." | "..=" ) aditivo ] ;
+aditivo        = multiplicativo { ( "+" | "-" ) multiplicativo } ;
+multiplicativo = unario { ( "*" | "/" | "%" ) unario } ;
+unario         = ( "-" | NOT ) unario | posfixo ;
+posfixo        = primario { "(" [ argumentos ] ")" | "[" expr "]" } ;
+argumentos     = expr { "," expr } [ "," ] ;
+
+primario       = INTEIRO
+               | REAL
+               | TEXTO_SIMPLES
+               | TEXTO_INTERPOLADO
+               | TRUE
+               | FALSE
+               | IDENT
+               | "[" [ argumentos ] "]"
+               | "(" expr ")" ;

@@ -1,0 +1,23 @@
+name: ptg-dados
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: "neo4j/${PTG_NEO4J:?gere a senha}"
+    ports: ["127.0.0.1:7474:7474","127.0.0.1:7687:7687"]
+    volumes: ["grafo:/data"]
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: portugues
+      POSTGRES_DB: portugues
+      POSTGRES_PASSWORD: "${PTG_PG:?gere a senha}"
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["banco:/var/lib/postgresql/data","./inicio.sql:/docker-entrypoint-initdb.d/inicio.sql:ro"]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--requirepass","${PTG_REDIS:?gere a senha}"]
+    ports: ["127.0.0.1:6380:6379"]
+volumes:
+  grafo: {}
+  banco: {}

@@ -1,0 +1,7 @@
+[projeto]
+nome = "projeto-exemplo"
+idioma = "pt"
+
+[destinos]
+# Você pode sobrescrever o destino pelo nome do arquivo:
+# meu_arquivo.ptg = "web"

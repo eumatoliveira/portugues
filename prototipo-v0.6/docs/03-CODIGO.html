@@ -1,0 +1,69 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Como alterar o código com segurança</title><style>body{max-width:1020px;margin:auto;background:#f1f5f1;color:#163c37;font:17px/1.55 system-ui;padding:5vw}h1{font:clamp(32px,5vw,56px)/1.1 Georgia}h2{font-size:23px;margin-top:36px}article,section,nav{background:white;border:1px solid #cddcd7;padding:22px;border-radius:14px;margin:10px 0}a{color:#116454;text-underline-offset:4px}small{letter-spacing:2px;font-weight:bold}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #9ab5ac}input{width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133d36;color:#dcfae9;padding:16px;border-radius:12px}p,li{overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{background:#17584c;color:white;padding:12px;border-radius:12px;text-decoration:none}article a:first-child{font-weight:bold;display:block;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}table{font-size:14px}td{border-bottom:1px solid #ccd;padding:6px}main{overflow:auto}</style><a href="../inicio.html">← Biblioteca</a><main><h1 id="como-alterar-o-código-com-segurança">Como alterar o código com
+segurança</h1>
+<h2 id="siga-uma-frase-de-ponta-a-ponta">Siga uma frase de ponta a
+ponta</h2>
+<p>Em imprimir 4 mais 5, compile lê a linha, remove o verbo e cria uma
+instrução com op mais, a 4, b 5, n 1 e print verdadeiro. evaluate
+calcula 9 e registra duas listas, preview e out. generate transforma a
+mesma instrução em código no idioma técnico de destino. O YAML
+representa os dados intermediários. Nenhum texto do usuário é avaliado
+como JavaScript.</p>
+<h2 id="mapa-de-manutenção">Mapa de manutenção</h2>
+<ul>
+<li>package.json e package-lock.json controlam comandos, versão e
+pacote. Atualize juntos. O campo main aponta à extensão. exports separa
+a API Node.</li>
+<li>bin/ptg.cjs interpreta argumentos, serve o portal em loopback e
+copia arquivos para projetos novos. Ao incluir módulos novos, confira a
+lista de cópia e a lista files de package.json.</li>
+<li>motor.js concentra normalize, compile, evaluate e generate. O
+navegador lê o mesmo arquivo que o Node. Não use APIs de sistema sem
+protegê-las no navegador.</li>
+<li>nativos.js recebe o plano inteiro e emite programas compatíveis com
+cada compilador. Laços usam um contador iniciado em zero. A opção
+Assembly usa ABI System V para Linux x86-64.</li>
+<li>projeto.js monta um mapa entre caminhos e conteúdo. build não grava
+nada. save cria uma pasta inédita e usa escrita exclusiva. Não concatene
+o texto do usuário em um caminho.</li>
+<li>ia/modelos.js associa frases PT e EN ao identificador do algoritmo.
+pythonIA gera um script completo. ia/exemplos contém pares de fonte e
+saída esperada. ia/testar.py treina e compara as saídas.</li>
+<li>extension.js integra o VS Code. show calcula a prévia, o provedor
+propõe imprimir ou continuar e os comandos geram arquivos. O comando
+corrigir é a única integração com Ollama. A última versão do documento é
+conferida antes de aplicar alterações.</li>
+<li>index.html contém a interface, os eventos e o download. refresh
+chama o motor. Ao acrescentar destinos, mantenha as opções e as
+extensões na mesma ordem.</li>
+<li>busca.js ordena páginas por palavras e operações. indexar.py lê
+documentos e recria indice.js. portugol.py recria fontes.js. Não edite
+índices derivados à mão.</li>
+<li>scripts/site.cjs prepara a distribuição estática.
+scripts/compilar.cjs seleciona compiladores. scripts/confere.cjs executa
+o caso de referência. scripts/servicos.cjs controla o ambiente de
+dados.</li>
+<li>testes.js cobre regras e autocomplete simulado. scripts/contrato.cjs
+valida o projeto inicial. verificar.py compara destinos da linha 0.5. As
+pastas .github e os arquivos do GitLab descrevem a automação.</li>
+</ul>
+<h2 id="exercício-prático-de-extensão">Exercício prático de
+extensão</h2>
+<p>Para aceitar o sinônimo mostre, comece em testes.js com a comparação
+abaixo. O teste deve falhar antes da alteração.</p>
+<pre><code>a.deepEqual(m.compile(&#39;mostre 4 mais 5&#39;), m.compile(&#39;imprimir 4 mais 5&#39;))</code></pre>
+<p>No início de normalize, antes da tradução dos comandos, adicione a
+substituição abaixo. Ela só altera o início da linha.</p>
+<pre><code>s = s.replace(/^mostre /i, &#39;imprimir &#39;)</code></pre>
+<p>Rode npm test. Verifique que imprimir texto mostre 4 continua sendo
+uma mensagem. Teste também mostre dentro de uma repetição. Para esse
+caso, altere a normalização do trecho interno v. Atualize as exceções de
+autocomplete em extension.js e documente o sinônimo em LINGUAGEM.md. Não
+precisa editar os compiladores quando o plano é idêntico.</p>
+<h2 id="para-uma-operação-inteiramente-nova">Para uma operação
+inteiramente nova</h2>
+<p>Defina entradas, limites, saída e erro primeiro. Adicione sintaxe
+bilíngue, validação e avaliação. Implemente cada emissor ou recuse o
+destino explicitamente. Inclua testes de fronteira, exemplos e
+regressão. Compare o resultado de um programa real com um valor esperado
+escrito à mão. Um PDF novo, por si só, não altera o interpretador.</p>
+</main>

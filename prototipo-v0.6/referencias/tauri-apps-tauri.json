@@ -1,0 +1,14 @@
+{
+  "full_name": "tauri-apps/tauri",
+  "html_url": "https://github.com/tauri-apps/tauri",
+  "license": {
+    "key": "apache-2.0",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://api.github.com/licenses/apache-2.0",
+    "node_id": "MDc6TGljZW5zZTI="
+  },
+  "archived": false,
+  "default_branch": "dev",
+  "description": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend."
+}
