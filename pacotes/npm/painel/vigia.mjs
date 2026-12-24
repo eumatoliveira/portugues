@@ -40,7 +40,7 @@ export function anotar(p, texto, tipo = "acao") {
 export function frase(acao, d) {
   const nomes = {
     compilar: "Compilou e ligou", docker: "Ligou com Docker", desligar: "Desligou", pacotes: "Instalou pacotes do npm", configurar: "Mudou as configurações",
-    versao: "Voltou o código para outra versão", site: "Mudou as páginas do site", vigia: "Mudou o vigia",
+    versao: "Voltou o código para outra versão", site: "Mudou as páginas do site", ia: "Mudou a IA", vigia: "Mudou o vigia",
   };
   if (nomes[acao]) return nomes[acao];
   if (acao === "arquivo") return `${{ salvar: "Salvou", criar: "Criou", renomear: "Renomeou", apagar: "Apagou" }[d.operacao]} ${d.nome}${d.novo ? ` para ${d.novo}` : ""}`;

@@ -52,15 +52,21 @@ modelo = treine casas
 escreva preveja modelo [75 2 "Praia"]
 ```
 
-Também dá para agrupar dados, procurar textos parecidos e conversar com um modelo de linguagem, como os do Ollama. Veja o [guia](docs/guia.md#10-aprender-com-dados) e os [exemplos](docs/exemplos/ia).
+Também dá para agrupar dados, procurar textos parecidos e conversar com um modelo de linguagem. A IA roda no seu computador, com o Ollama, e nada sai dele. Se você escolher, também dá para usar OpenRouter, OpenCode, uma chave de API ou uma assinatura. Veja o [guia](docs/guia.md#10-aprender-com-dados) e os [exemplos](docs/exemplos/ia).
 
 Não faz redes neurais, imagens nem treino de modelos de linguagem.
 
 ## Como começar
 
-Você precisa do [Node.js](https://nodejs.org) 22.13 ou mais novo. No Windows, o compilador também precisa do WSL com Ubuntu.
+Funciona em Mac, Linux e Windows. Você precisa do [Node.js](https://nodejs.org) 22.13 ou mais novo.
 
-1. Abra um terminal nesta pasta e instale:
+1. Instale. Se houver um pacote pronto na [página de versões](https://github.com/eumatoliveira/portugues/releases), baixe `portugues-lang.tgz` e rode, na pasta do arquivo:
+
+   ```powershell
+   npm install -g ./portugues-lang.tgz
+   ```
+
+   Sem pacote pronto, abra um terminal nesta pasta. No Mac, compile antes com o [Rust](https://rustup.rs): `cargo build --release -p terminal`. No Linux x64 não precisa. No Windows, sem compilar, o `ptg` usa o WSL com Ubuntu.
 
    ```powershell
    npm install -g ./pacotes/npm

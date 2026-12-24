@@ -22,13 +22,15 @@ repeat 3 times
 
 There are no braces, commas, colons or semicolons. Indentation shows what is inside each block.
 
-It also learns from tables (`train`, `predict`, `accuracy`, `group`), opens CSV files and public datasets (`open`), finds similar texts (`find`) and talks to a language model such as Ollama (`ask`). It does not do neural networks, images or language model training.
+It also learns from tables (`train`, `predict`, `accuracy`, `group`), opens CSV files and public datasets (`open`), finds similar texts (`find`) and talks to a language model (`ask`). The model runs on your computer with Ollama and nothing leaves it, unless you choose OpenRouter, OpenCode, an API key or a subscription. It does not do neural networks, images or language model training.
 
 The compiler keeps an English copy of every program, with all symbols written, in `output/<project>/interno`.
 
 ## Start
 
-You need [Node.js](https://nodejs.org) 22.13 or newer. On Windows, the compiler also needs WSL with Ubuntu.
+It runs on Mac, Linux and Windows. You need [Node.js](https://nodejs.org) 22.13 or newer.
+
+If there is a ready package on the [releases page](https://github.com/eumatoliveira/portugues/releases), download `portugues-lang.tgz` and run `npm install -g ./portugues-lang.tgz`. Otherwise, install from this folder. On a Mac, first build with [Rust](https://rustup.rs): `cargo build --release -p terminal`. On Windows, without building, `ptg` uses WSL with Ubuntu.
 
 ```powershell
 npm install -g ./pacotes/npm

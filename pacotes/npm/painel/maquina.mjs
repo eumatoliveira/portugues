@@ -1,11 +1,14 @@
 // Informações do computador e programas necessários.
 import { execFile, spawn } from "node:child_process";
-import { mkdirSync, renameSync, statfsSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync, statfsSync } from "node:fs";
 import { arch, cpus, freemem, hostname, release, totalmem, type, uptime, version } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const WINDOWS = process.platform === "win32";
+const MAC = process.platform === "darwin";
+/** Com o programa do Windows no pacote, o WSL não é usado. */
+const USA_WSL = WINDOWS && !existsSync(fileURLToPath(new URL("../native/win32-x64/ptg.exe", import.meta.url)));
 
 /** Roda um programa sem shell. Nunca falha: devolve `ok: false`. */
 export const rodar = (programa, args, opcoes = {}) =>
@@ -51,10 +54,10 @@ export function maquina(pasta) {
 
 /** Programas que o painel sabe instalar. `instalar.ps1` tem a mesma lista. */
 const PROGRAMAS = [
-  { id: "node", nome: "Node.js", motivo: "Roda os projetos. Obrigatório.", comando: ["node", "--version"], minimo: 22 },
-  ...(WINDOWS ? [{ id: "wsl", nome: "Ubuntu no WSL", motivo: "Roda o compilador no Windows. Obrigatório.", comando: ["wsl.exe", "-e", "true"] }] : []),
-  { id: "docker", nome: "Docker Desktop", motivo: "Só para ligar com Docker.", comando: ["docker", "--version"] },
-  { id: "vscode", nome: "VS Code", motivo: "Editor com cores e botões.", comando: WINDOWS ? ["cmd.exe", "/d", "/c", "code --version"] : ["code", "--version"] },
+  { id: "node", nome: "Node.js", motivo: "Roda os projetos. Obrigatório.", site: "https://nodejs.org/pt/download", comando: ["node", "--version"], minimo: 22 },
+  ...(USA_WSL ? [{ id: "wsl", nome: "Ubuntu no WSL", motivo: "Roda o compilador no Windows. Obrigatório.", comando: ["wsl.exe", "-e", "true"] }] : []),
+  { id: "docker", nome: WINDOWS || MAC ? "Docker Desktop" : "Docker", motivo: "Só para ligar com Docker.", site: "https://docs.docker.com/get-started/get-docker/", comando: ["docker", "--version"] },
+  { id: "vscode", nome: "VS Code", motivo: "Editor com cores e botões.", site: "https://code.visualstudio.com/download", comando: WINDOWS ? ["cmd.exe", "/d", "/c", "code --version"] : ["code", "--version"] },
 ];
 
 export const programas = () =>
@@ -65,9 +68,20 @@ export const programas = () =>
     return { ...p, instalado: r.ok && !antigo, antigo, versao };
   }));
 
-/** Abre a janela do Windows para escolher uma pasta. */
+/** Abre a janela do sistema para escolher uma pasta. `null`: a pessoa desistiu. */
 export async function escolherPasta(atual) {
-  if (!WINDOWS) return null;
+  if (MAC) {
+    // O caminho vai como argumento, nunca dentro do código.
+    const r = await rodar("osascript", ["-e", "on run {atual}", "-e", 'POSIX path of (choose folder with prompt "Escolha a pasta dos seus projetos" default location (POSIX file atual))', "-e", "end run", atual], { timeout: 0 });
+    return r.saida.trim() || null;
+  }
+  if (!WINDOWS) {
+    for (const [programa, args] of [["zenity", ["--file-selection", "--directory", `--filename=${atual}/`]], ["kdialog", ["--getexistingdirectory", atual]]]) {
+      const r = await rodar(programa, args, { timeout: 0 });
+      if (r.codigo !== "ENOENT") return r.saida.trim() || null;
+    }
+    throw new Error("Este Linux não tem uma janela para escolher pastas. Escreva o caminho no campo.");
+  }
   const r = await powershell(
     `[Console]::OutputEncoding = [Text.Encoding]::UTF8
      Add-Type -AssemblyName System.Windows.Forms
@@ -89,9 +103,13 @@ export async function instalar(ids) {
   if (!r.ok) throw new Error("O Windows não abriu como administrador. Nada foi instalado.");
 }
 
-/** Manda uma pasta ou um arquivo para a Lixeira. Fora do Windows, move para .lixeira, ao lado. */
+/** Manda uma pasta ou um arquivo para a Lixeira. Sem Lixeira no sistema, move para .lixeira, ao lado. */
 export async function paraLixeira(pasta) {
   if (!WINDOWS) {
+    const r = MAC
+      ? await rodar("osascript", ["-e", "on run {alvo}", "-e", 'tell application "Finder" to delete (POSIX file alvo as alias)', "-e", "end run", pasta])
+      : await rodar("gio", ["trash", "--", pasta]);
+    if (r.ok || !existsSync(pasta)) return;
     const lixeira = join(dirname(pasta), ".lixeira");
     mkdirSync(lixeira, { recursive: true });
     return renameSync(pasta, join(lixeira, `${basename(pasta)}-${Date.now()}`));

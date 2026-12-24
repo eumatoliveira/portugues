@@ -1,20 +1,14 @@
 // Parte da IA que lê arquivos e conversa com um modelo de linguagem.
-// Fala o formato /chat/completions, aceito por Ollama, llama.cpp, vLLM e OpenAI.
+// A escolha da IA fica em ia-conexao.mjs.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, isAbsolute, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { criarConexao } from "./ia-conexao.mjs";
 import { lerTabela, melhores } from "./ia.mjs";
 
 const RAIZ = fileURLToPath(new URL("../../", import.meta.url));
 const TABELAS = resolve(RAIZ, "tabelas");
 const MAXIMO = 20 * 1024 * 1024;
-
-let pronto = false;
-function ajuste(nome, padrao) {
-  if (!pronto && existsSync(resolve(RAIZ, ".env"))) process.loadEnvFile(resolve(RAIZ, ".env"));
-  pronto = true;
-  return process.env[nome]?.trim() || padrao;
-}
 
 /** Aceita UTF-8 e o formato antigo do Excel no Windows. */
 function decodificar(bytes) {
@@ -59,44 +53,13 @@ async function huggingface(dataset) {
 
 export function criarServicos(nucleo) {
   const { falhar, texto } = nucleo;
-
-  async function chamar(rota, corpo, linha) {
-    const base = ajuste("IA_ENDERECO", "http://localhost:11434/v1").replace(/\/+$/, "");
-    const chave = ajuste("IA_CHAVE", "");
-    let r;
-    try {
-      r = await fetch(base + rota, {
-        method: corpo ? "POST" : "GET",
-        // Um desvio poderia levar a chave para outro lugar.
-        redirect: "error",
-        headers: { "content-type": "application/json", ...(chave && { authorization: `Bearer ${chave}` }) },
-        body: corpo && JSON.stringify(corpo),
-        signal: AbortSignal.timeout(180_000),
-      });
-    } catch (e) {
-      return falhar(e.name === "TimeoutError" ? "demora" : "desligada", linha, base);
-    }
-    const dados = await r.json().catch(() => null);
-    if (!r.ok || !dados) {
-      const e = dados?.error;
-      falhar("recusa", linha, r.status, String(e?.message ?? e ?? r.statusText).slice(0, 300));
-    }
-    return dados;
-  }
-
-  async function modelo(linha) {
-    const escolhido = ajuste("IA_MODELO", "");
-    if (escolhido) return escolhido;
-    const { data } = await chamar("/models", null, linha);
-    return data?.map((m) => m.id).find((id) => !/embed/i.test(id)) ?? falhar("semModelo", linha);
-  }
+  const conexao = criarConexao(nucleo);
 
   async function encontre(pergunta, textos, linha, quantos = 3) {
     const locais = nucleo.encontre(pergunta, textos, linha);
-    const model = ajuste("IA_MODELO_BUSCA", "");
-    if (!model || !textos.length) return locais;
-    const { data } = await chamar("/embeddings", { model, input: [texto(pergunta), ...textos] }, linha);
-    const [q, ...v] = data.toSorted((a, b) => a.index - b.index).map((d) => d.embedding);
+    const vetores = textos.length ? await conexao.vetores([texto(pergunta), ...textos], linha) : null;
+    if (!vetores) return locais;
+    const [q, ...v] = vetores;
     const cosseno = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0) / (Math.hypot(...a) * Math.hypot(...b) || 1);
     return melhores(textos, v.map((x) => cosseno(q, x)), quantos);
   }
@@ -134,9 +97,7 @@ export function criarServicos(nucleo) {
         messages.push({ role: "system", content: nucleo.frases.base + base.map((t) => `---\n${t}`).join("\n") });
       }
       messages.push({ role: "user", content: texto(pergunta) });
-      const r = await chamar("/chat/completions", { model: await modelo(linha), messages, stream: false }, linha);
-      const resposta = r.choices?.[0]?.message?.content;
-      return typeof resposta === "string" ? resposta.trim() : falhar("recusa", linha, 200, "?");
+      return conexao.conversar(messages, linha);
     },
   };
 }

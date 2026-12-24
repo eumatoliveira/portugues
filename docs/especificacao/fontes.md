@@ -47,11 +47,17 @@ São escolhas deste projeto, sem fonte: chamadas sem parênteses, `repita 3 veze
 | CSV com aspas | https://www.rfc-editor.org/rfc/rfc4180.txt |
 | Linhas de conjuntos públicos | https://huggingface.co/docs/dataset-viewer/rows, https://huggingface.co/docs/dataset-viewer/splits |
 | `/chat/completions` e `/embeddings` | https://docs.ollama.com/api/openai-compatibility, https://developers.openai.com/api/reference/resources/chat |
+| OpenRouter: endereço, `data_collection` e `zdr` | https://openrouter.ai/docs/quickstart, https://openrouter.ai/docs/features/provider-routing |
+| OpenCode: comando `run`, permissões e endereço com chave | https://opencode.ai/docs/cli/, https://opencode.ai/docs/permissions/, https://opencode.ai/docs/zen/ e `opencode run --help` (2.5.1) |
+| Codex: `exec` sem gravar e só leitura, conta do ChatGPT | https://developers.openai.com/codex/noninteractive, https://developers.openai.com/codex/auth e `codex exec --help` (0.130.0) |
+| Claude e Gemini no formato da OpenAI | https://platform.claude.com/docs/en/api/openai-sdk, https://ai.google.dev/gemini-api/docs/openai |
+| A assinatura Claude não pode ser usada por outros programas | https://code.claude.com/docs/en/legal-and-compliance |
+| Ollama: local por padrão e modelos na nuvem | https://docs.ollama.com/faq |
 | Procurar textos antes de perguntar (RAG) | https://docs.langchain.com/oss/python/langchain/rag |
 
 Também foram lidas páginas de introdução de PyTorch, Keras, XGBoost, pandas e NumPy, mas nada delas está dentro da linguagem. **Não foram lidos:** R, Julia, CUDA, JAX, TensorFlow, MLX, LightGBM, CatBoost, Polars, SciPy, Statsmodels, CrewAI, AutoGen, LangGraph, LlamaIndex, OpenCV, YOLO, spaCy, NLTK, Pinecone, Milvus, Chroma, Weights & Biases e DVC.
 
-`pergunte` foi testado com um servidor falso, não com um modelo real.
+`pergunte` foi testado com um modelo real no computador (Gemma, pelo `llama-server`) e com servidores falsos. OpenCode 2.5.1 e Codex 0.130.0 foram testados no Windows contra uma IA falsa, para ver o que enviam: com o bloqueio, o OpenCode manda só a pergunta e nenhuma ferramenta; o Codex mantém `view_image`, `update_plan` e `request_user_input`. **Não foram testados com uma conta real:** OpenRouter, OpenCode Zen, OpenAI, Claude, Gemini e as assinaturas.
 
 ## De onde vêm as funções do painel
 

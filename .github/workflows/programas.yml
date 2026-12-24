@@ -1,0 +1,94 @@
+# Compila o `ptg` para cada sistema e junta tudo em um pacote só.
+# Uma etiqueta como v0.5.0 também publica o pacote na página de versões.
+name: Programas
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    strategy:
+      matrix:
+        include:
+          # musl: um programa só, sem depender da versão do Linux.
+          - { pasta: linux-x64, maquina: ubuntu-latest, alvo: x86_64-unknown-linux-musl }
+          - { pasta: linux-arm64, maquina: ubuntu-24.04-arm, alvo: aarch64-unknown-linux-musl }
+          - { pasta: darwin-arm64, maquina: macos-latest, alvo: aarch64-apple-darwin }
+          - { pasta: darwin-x64, maquina: macos-latest, alvo: x86_64-apple-darwin }
+          - { pasta: win32-x64, maquina: windows-latest, alvo: x86_64-pc-windows-msvc }
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 20
+    defaults: { run: { shell: bash } }
+    env:
+      # O programa do Windows não pede outra instalação da Microsoft.
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          rustup toolchain install stable --profile minimal --target ${{ matrix.alvo }}
+          rustup default stable
+      - run: cargo build --release --locked -p terminal --target ${{ matrix.alvo }}
+      - run: |
+          mkdir -p "saida/${{ matrix.pasta }}"
+          cp target/${{ matrix.alvo }}/release/ptg${{ runner.os == 'Windows' && '.exe' || '' }} "saida/${{ matrix.pasta }}/"
+      - uses: actions/upload-artifact@v7
+        with: { name: "programa-${{ matrix.pasta }}", path: saida, if-no-files-found: error }
+
+  empacotar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, package-manager-cache: false }
+      - run: rm -rf pacotes/npm/native
+      - uses: actions/download-artifact@v8
+        with: { pattern: programa-*, merge-multiple: true, path: pacotes/npm/native }
+      - run: |
+          chmod +x pacotes/npm/native/*/ptg*
+          npm pack ./pacotes/npm
+          mv portugues-lang-*.tgz portugues-lang.tgz
+          sha256sum portugues-lang.tgz | tee portugues-lang.tgz.sha256
+      - uses: actions/upload-artifact@v7
+        with: { name: pacote, path: portugues-lang.tgz*, if-no-files-found: error }
+
+  # Instala como uma pessoa faria, em cada sistema.
+  conferir:
+    needs: empacotar
+    strategy:
+      fail-fast: false
+      matrix:
+        maquina: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest]
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 10
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, package-manager-cache: false }
+      - uses: actions/download-artifact@v8
+        with: { name: pacote }
+      - run: |
+          npm install -g ./portugues-lang.tgz
+          ptg versao
+          ptg novo ola
+          cd ola
+          echo 'escreva "Olá, coração"' > teste.ptg
+          test "$(ptg executar teste.ptg)" = "Olá, coração"
+
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: conferir
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: pacote }
+      - run: gh release create "$GITHUB_REF_NAME" portugues-lang.tgz portugues-lang.tgz.sha256 --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+        env: { GH_TOKEN: "${{ github.token }}" }

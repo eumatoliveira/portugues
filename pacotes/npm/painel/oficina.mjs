@@ -140,6 +140,38 @@ export function mudarVariavel(p, { operacao, nome, valor, texto: colado }) {
   gravar(arquivo, trocarEnv(env, nome, `${aspa}${texto}${aspa}`), { mode: 0o600 });
 }
 
+// ---- IA: para onde vão as perguntas
+
+export const SERVICOS_DE_IA = ["", "openrouter", "opencode", "openai", "claude", "gemini", "outro", "assinatura-opencode", "assinatura-codex"];
+const valoresDaIA = (p) => Object.fromEntries(linhasDoEnv(ler(join(p.saida, ".env"))));
+
+/** A chave nunca volta para a página: só se ela existe. */
+export function ia(p) {
+  const v = valoresDaIA(p);
+  const servico = v.IA_SERVICO === "local" ? "" : (v.IA_SERVICO ?? "");
+  return { servico, modelo: v.IA_MODELO ?? "", endereco: v.IA_ENDERECO ?? "", temChave: Boolean(v.IA_CHAVE) };
+}
+
+export function mudarIA(p, { servico = "", modelo = "", endereco = "", chave = "" }) {
+  if (!SERVICOS_DE_IA.includes(servico)) throw new Error("Escolha um dos serviços da lista.");
+  const antes = ia(p);
+  const usaEndereco = servico === "" || servico === "outro";
+  const novo = usaEndereco ? String(endereco).trim() : "";
+  if (servico === "outro" && !novo) throw new Error("Escreva o endereço do serviço.");
+  // A chave de um serviço nunca vai para outro.
+  const mesmoLugar = antes.servico === servico && antes.endereco === novo;
+  const valores = { IA_SERVICO: servico, IA_MODELO: String(modelo).trim(), IA_ENDERECO: novo };
+  if (chave || !mesmoLugar) valores.IA_CHAVE = String(chave).trim();
+  const arquivo = join(p.saida, ".env");
+  const texto = ler(arquivo);
+  try {
+    for (const [nome, valor] of Object.entries(valores)) mudarVariavel(p, { operacao: "salvar", nome, valor });
+  } catch (e) {
+    if (p.gerado) gravar(arquivo, texto, { mode: 0o600 });
+    throw e;
+  }
+}
+
 // ---- Chamar uma função do projeto ligado
 
 export async function chamar(p, porta, { grupo, rota, dados }) {

@@ -16,9 +16,9 @@ ptg versao
 
 ## Sistemas
 
-- **Linux x64:** usa o programa em `native/linux-x64`.
-- **Windows:** usa o mesmo programa pelo WSL com Ubuntu. O painel roda direto no Windows.
-- **Outros:** compile com `cargo build --release -p terminal`.
+O pacote `portugues-lang.tgz`, feito em `.github/workflows/programas.yml`, traz o programa de cada sistema: Linux e Mac (x64 e ARM) e Windows x64.
+
+Nesta pasta do Git só há o programa de Linux x64. Nos outros sistemas, compile com `cargo build --release -p terminal`. No Windows, sem compilar, o `ptg` usa o WSL com Ubuntu.
 
 ## Painel
 

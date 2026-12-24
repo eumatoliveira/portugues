@@ -238,7 +238,7 @@ fn mostrar_resultado(r: &Resultado, json: bool) -> u8 {
 
 /// Path from the current folder, shorter and equal on every system.
 fn perto(caminho: &Path) -> String {
-    let aqui = env::current_dir().and_then(fs::canonicalize);
+    let aqui = env::current_dir().and_then(|p| projeto::completo(&p));
     let curto = aqui.ok().and_then(|a| caminho.strip_prefix(a).ok());
     curto.unwrap_or(caminho).display().to_string()
 }
@@ -277,7 +277,7 @@ fn cmd_executar(args: &[String]) -> Result<u8, Falha> {
         .alvo
         .clone()
         .ok_or_else(|| Falha::uso("Diga o arquivo: `ptg executar ola.ptg`."))?;
-    let completo = fs::canonicalize(&alvo)
+    let completo = projeto::completo(Path::new(&alvo))
         .ok()
         .filter(|c| c.is_file())
         .ok_or_else(|| Falha::arquivo(format!("Não encontramos o arquivo `{alvo}`.")))?;

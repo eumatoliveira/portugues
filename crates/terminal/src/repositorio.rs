@@ -253,6 +253,10 @@ impl Repositorio {
             self.gravar("src/runtime/nucleo.mjs", nucleo)?;
             self.gravar("src/runtime/ia.mjs", ia)?;
             self.gravar(
+                "src/runtime/ia-conexao.mjs",
+                include_str!("modelos/ia-conexao.mjs"),
+            )?;
+            self.gravar(
                 "src/runtime/ia-servicos.mjs",
                 include_str!("modelos/ia-servicos.mjs"),
             )?;
@@ -295,7 +299,7 @@ impl Repositorio {
         )?;
         self.criar_uma_vez(
             ".env.example",
-            "# Copie este arquivo com o nome .env e mude os valores.\nPORTA=4173\n# Senha combinada com quem envia os webhooks.\nWEBHOOK_SEGREDO=\n# IA usada por `pergunte`. Vazio: Ollama neste computador, com o primeiro modelo instalado.\nIA_ENDERECO=\nIA_MODELO=\nIA_CHAVE=\n# Modelo que transforma textos em números. Vazio: `encontre` compara as palavras.\nIA_MODELO_BUSCA=\n",
+            "# Copie este arquivo com o nome .env e mude os valores.\nPORTA=4173\n# Senha combinada com quem envia os webhooks.\nWEBHOOK_SEGREDO=\n# IA usada por `pergunte`. Vazio: Ollama neste computador, e nada sai dele.\n# Outros: openrouter, opencode, openai, claude, gemini, outro, assinatura-opencode, assinatura-codex.\nIA_SERVICO=\nIA_MODELO=\nIA_CHAVE=\n# Só para IA_SERVICO vazio ou outro.\nIA_ENDERECO=\n# Modelo que transforma textos em números. Vazio: `encontre` compara as palavras.\nIA_MODELO_BUSCA=\n",
         )?;
         self.criar_uma_vez(".gitignore", "node_modules/\ndados/\n.env\n")?;
         self.criar_uma_vez(".dockerignore", "node_modules\ndados\n.env\n.git\n")?;

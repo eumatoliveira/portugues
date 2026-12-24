@@ -113,7 +113,7 @@
             <div class="hero-meta">
               <span data-i18n-html="hero_meta_compiler_html"><strong>Compilador:</strong> Rust (<code>ptg 0.4.0</code>)</span>
               <span data-i18n-html="hero_meta_ext_html"><strong>Extensão VS Code:</strong> <code>0.7.0</code></span>
-              <span data-i18n-html="hero_meta_req_html"><strong>Requisito:</strong> Node.js 22.13+ (WSL no Windows)</span>
+              <span data-i18n-html="hero_meta_req_html"><strong>Requisito:</strong> Node.js 22.13+ (Mac, Linux e Windows)</span>
               <span class="visitor-badge"><span data-i18n="visitors_label">Visitantes:</span> <strong data-visitor-count>...</strong></span>
             </div>
           </div>
@@ -177,7 +177,7 @@
 
         <div class="two-col">
           <div class="prose">
-            <p>Você precisa do <strong>Node.js 22.13 ou mais novo</strong>. No Windows, o compilador <code>ptg</code> roda dentro do <strong>WSL com Ubuntu</strong> (ex.: Ubuntu-24.04) e executa seus programas usando o Node.js do próprio Windows.</p>
+            <p>Você precisa do <strong>Node.js 22.13 ou mais novo</strong>. Funciona em <strong>Mac, Linux e Windows</strong>. No Mac, compile antes com <code>cargo build --release -p terminal</code>. No Windows, sem compilar, o <code>ptg</code> usa o WSL com Ubuntu.</p>
             <ol>
               <li>Clone o repositório do GitHub: <code>git clone https://github.com/eumatoliveira/portugues.git</code></li>
               <li>Entre na pasta e instale globalmente: <code>npm install -g ./pacotes/npm</code></li>
@@ -680,7 +680,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
               <li><code>treine</code> aprende com a tabela — <strong>a última coluna é sempre a resposta</strong> (número para regressão, texto para classificação).</li>
               <li><code>preveja</code> calcula a resposta de uma linha nova; <code>acerto</code> dá uma nota de 0 a 100 usando linhas separadas fora do treino.</li>
               <li><code>agrupe</code> agrupa linhas parecidas; <code>encontre</code> busca até 3 textos parecidos sem precisar de IA ligada.</li>
-              <li><code>pergunte</code> conversa com o <strong>Ollama</strong> local por padrão, ou com qualquer serviço compatível com OpenAI.</li>
+              <li><code>pergunte</code> conversa com o <strong>Ollama</strong> no seu computador, e nada sai dele. Se você escolher, usa OpenRouter, OpenCode, uma chave de API ou uma assinatura.</li>
             </ul>
 
             <div class="table-wrap">
@@ -692,7 +692,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
                   <tr><td>Limite de <code>treine</code></td><td><strong>20 mil linhas</strong> e <strong>200 colunas</strong></td></tr>
                   <tr><td>Mínimo para <code>acerto</code></td><td><strong>10 linhas</strong> ou mais</td></tr>
                   <tr><td>Não funcionam em páginas (<code>.web.ptg</code>)</td><td><code>abra</code> e <code>pergunte</code></td></tr>
-                  <tr><td>Variáveis para serviço externo (no painel)</td><td><code>IA_ENDERECO</code> (terminado em <code>/v1</code>), <code>IA_MODELO</code>, <code>IA_CHAVE</code>, <code>IA_MODELO_BUSCA</code></td></tr>
+                  <tr><td>Variáveis para escolher a IA (no painel)</td><td><code>IA_SERVICO</code>, <code>IA_ENDERECO</code> (terminado em <code>/v1</code>), <code>IA_MODELO</code>, <code>IA_CHAVE</code>, <code>IA_MODELO_BUSCA</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1147,6 +1147,8 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
               <tr data-cat="execucao"><td><code>PTG-0518</code></td><td>Execução</td><td>Erro</td><td>A tabela não serve para aprender, agrupar ou procurar</td></tr>
               <tr data-cat="execucao"><td><code>PTG-0519</code></td><td>Execução</td><td>Erro</td><td>Não é um modelo, ou a linha não combina com ele</td></tr>
               <tr data-cat="execucao"><td><code>PTG-0520</code></td><td>Execução</td><td>Erro</td><td>A IA não respondeu ou recusou o pedido</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0521</code></td><td>Execução</td><td>Erro</td><td>Falta algo na escolha da IA: serviço, chave, modelo ou programa</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0522</code></td><td>Execução</td><td>Erro</td><td>Nada foi enviado, para proteger os dados</td></tr>
               <tr data-cat="ambiente"><td><code>PTG-0901</code></td><td>Ambiente</td><td>Erro</td><td>Node.js não encontrado para executar o código gerado</td></tr>
               <tr data-cat="ambiente"><td><code>PTG-0902</code></td><td>Ambiente</td><td>Erro</td><td>Erro ao ler ou gravar arquivo ou pasta</td></tr>
               <tr data-cat="ambiente"><td><code>PTG-0905</code></td><td>Ambiente</td><td>Erro</td><td>A porta do painel está em uso</td></tr>

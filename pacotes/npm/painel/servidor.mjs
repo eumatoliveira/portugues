@@ -244,6 +244,16 @@ const ACOES = {
     oficina.mudarVariavel(p, dados);
     if (v.filho) await ACOES.compilar(descrever(p.pasta), v);
   },
+  async ia(p, v, dados) {
+    oficina.mudarIA(p, dados);
+    if (v.filho) await ACOES.compilar(descrever(p.pasta), v);
+  },
+  async "testar-ia"(p) {
+    if (!p.gerado) throw new Error("Compile o projeto uma vez antes de testar.");
+    const r = await rodar(process.execPath, [join(AQUI, "testar-ia.mjs"), p.saida], { timeout: 200_000 });
+    if (!r.ok) throw new Error(r.erros.trim().slice(0, 600) || "A IA não respondeu.");
+    return { resposta: r.saida.trim().slice(0, 500) };
+  },
   async site(p, v, dados) { vigia.mudarSite(p, dados); },
   async vigia(p, v, dados) { vigia.mudarAjustes(p, dados.ajustes); },
   async agenda(p, v, dados) { oficina.mudarAgenda(p, dados); },
@@ -331,6 +341,7 @@ const ROTAS = {
   "GET /api/arquivo": (q) => oficina.lerArquivo(projeto(q.get("projeto")).pasta, q.get("nome")),
   "GET /api/versoes": (q) => ({ versoes: oficina.versoes(projeto(q.get("projeto"))) }),
   "GET /api/variaveis": (q) => ({ variaveis: oficina.variaveis(projeto(q.get("projeto"))) }),
+  "GET /api/ia": (q) => oficina.ia(projeto(q.get("projeto"))),
   "GET /api/agenda": (q) => ({ tarefas: oficina.agenda(projeto(q.get("projeto"))) }),
   "GET /api/saude": (q) => {
     const p = projeto(q.get("projeto"));
@@ -389,7 +400,7 @@ const ROTAS = {
 };
 
 const ARQUIVOS = { "/": ["index.html", "text/html"], "/painel.css": ["painel.css", "text/css"] };
-for (const nome of ["painel.js", "base.js", "graficos.js", "tabelas.js", "telas.js", "codigo.js", "vigia.js"]) ARQUIVOS[`/${nome}`] = [nome, "text/javascript"];
+for (const nome of ["painel.js", "base.js", "graficos.js", "tabelas.js", "telas.js", "ia.js", "codigo.js", "vigia.js"]) ARQUIVOS[`/${nome}`] = [nome, "text/javascript"];
 const chaveCerta = (c) => typeof c === "string" && c.length === CHAVE.length && timingSafeEqual(Buffer.from(c), Buffer.from(CHAVE));
 
 const servidor = createServer(async (req, res) => {

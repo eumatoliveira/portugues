@@ -43,6 +43,7 @@ const DESENHOS = {
   agenda: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
   versoes: "M6 4v10M6 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM18 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM18 9c0 5-6 4-10 6",
   variaveis: "M15 3a6 6 0 0 0-5.7 7.9L3 17v4h4l1-3h3v-3l2.1-2.3A6 6 0 1 0 15 3zM16 8h.01",
+  ia: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16v5M16.5 18.5h5",
   saude: "M3 12h4l2-6 4 12 2.5-6H21",
   site: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
   historico: "M5 4h14v16H5zM9 9h6M9 13h6M9 17h3",
@@ -55,7 +56,7 @@ export async function pedir(rota, corpo) {
   try {
     r = await fetch(rota, { method: corpo ? "POST" : "GET", headers: { "x-ptg-chave": CHAVE }, body: corpo && JSON.stringify(corpo) });
   } catch {
-    throw new Error("O painel foi fechado. Abra de novo com “Abrir painel.cmd” ou “ptg painel”.");
+    throw new Error("O painel foi fechado. Abra de novo com “Abrir painel” ou “ptg painel”.");
   }
   const resposta = await r.json();
   if (!r.ok) throw new Error(resposta.erro);

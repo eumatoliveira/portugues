@@ -169,16 +169,31 @@ escreva encontre "trocar um produto" regras
 - `pergunte` fala com um modelo de linguagem. Com uma lista de textos, ele responde com base nela.
 - `encontre` mostra até 3 textos parecidos com a pergunta. Não precisa de IA ligada.
 
-Sem ajuste nenhum, `pergunte` procura o [Ollama](https://ollama.com) no seu computador. Instale e baixe um modelo antes. Para usar outro serviço no formato da OpenAI, preencha na tela **Variáveis** do painel:
+Sem ajuste nenhum, `pergunte` usa o [Ollama](https://ollama.com) no seu computador. Instale e baixe um modelo antes. **Nada sai do computador:** endereços de fora e modelos na nuvem são bloqueados, com um aviso.
 
-| Nome | O que é |
-|---|---|
-| `IA_ENDERECO` | Endereço do serviço, terminado em `/v1` |
-| `IA_MODELO` | Nome do modelo |
-| `IA_CHAVE` | Senha do serviço, se ele pedir |
-| `IA_MODELO_BUSCA` | Modelo que transforma textos em números, para `encontre` |
+Para usar outra IA, abra **IA** no painel. A tela diz o que sai do computador antes de salvar.
 
-Com um serviço de fora, suas perguntas e textos saem do computador e podem ter custo. `abra` e `pergunte` ainda não funcionam em páginas.
+| `IA_SERVICO` | O que usa | O que você precisa |
+|---|---|---|
+| vazio | Ollama, ou outro programa neste computador | Um modelo baixado |
+| `assinatura-codex` | Sua conta do ChatGPT, pelo Codex | Instalar o Codex e usar `codex login` |
+| `assinatura-opencode` | A conta ligada ao OpenCode | Instalar o OpenCode e usar `opencode auth login` |
+| `openrouter` | OpenRouter | Chave e modelo |
+| `opencode` | OpenCode Zen | Chave e modelo |
+| `openai`, `claude`, `gemini` | O serviço com esse nome | Chave e modelo |
+| `outro` | Outro serviço no formato da OpenAI | Endereço com `https` e modelo |
+
+As outras variáveis são `IA_MODELO`, `IA_CHAVE`, `IA_ENDERECO` (terminado em `/v1`) e `IA_MODELO_BUSCA`, o modelo que transforma textos em números para `encontre`.
+
+**Como seus dados são protegidos**
+
+- A chave fica no arquivo `.env` do projeto. Ela não vai para o Git, não volta para a tela e é apagada quando você troca de serviço. O arquivo não é criptografado.
+- No OpenRouter, o pedido só aceita empresas que declaram não guardar os dados nem usar em treino.
+- Os programas de assinatura rodam em uma pasta vazia, sem terminal e sem as senhas do projeto. O OpenCode fica sem nenhuma ferramenta. O Codex ainda consegue abrir imagens e envia as suas instruções dele (`AGENTS.md`).
+- A assinatura é para o seu próprio uso. Em um site ou API para outras pessoas, use uma chave.
+- A assinatura Claude Pro ou Max não entra na lista: a Anthropic não permite que outros programas usem essa conta. Use uma chave.
+
+Com um serviço de fora, pode haver custo. `abra` e `pergunte` ainda não funcionam em páginas.
 
 ## 12. Outros idiomas
 

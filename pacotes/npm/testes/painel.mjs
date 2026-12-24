@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { request } from 'node:http';
+import { createServer, request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -192,6 +192,26 @@ try {
   assert.equal(caido.alertas.size, 0);
   assert.equal(atividade(projeto)[0].tipo, 'resolvido');
   mudarAjustes(feito, { religar: false });
+
+  // IA: a chave não volta para a página e não vai para outro serviço.
+  const ia = async () => { const { status, ...v } = await pedir(`/api/ia?${de}`); return v; };
+  const envDoProjeto = () => readFileSync(join(loja, 'output', 'minha-loja', '.env'), 'utf8');
+  assert.equal((await agir('ia', { servico: 'openrouter', modelo: 'a/b', chave: 'segredo-1' })).status, 200);
+  assert.deepEqual(await ia(), { servico: 'openrouter', modelo: 'a/b', endereco: '', temChave: true });
+  assert.equal((await agir('ia', { servico: 'openrouter', modelo: 'a/c' })).status, 200);
+  assert.match(envDoProjeto(), /IA_CHAVE=segredo-1/);
+  assert.ok((await agir('ia', { servico: 'inventado' })).status >= 400);
+  assert.ok((await agir('ia', { servico: 'outro' })).status >= 400);
+  const falsa = createServer((req, res) => {
+    assert.equal(req.headers.authorization, undefined);
+    res.setHeader('content-type', 'application/json').end(JSON.stringify(req.url.endsWith('/models') ? { data: [{ id: 'm' }] } : { choices: [{ message: { content: 'funcionou' } }] }));
+  });
+  await new Promise((ok) => falsa.listen(0, '127.0.0.1', ok));
+  assert.equal((await agir('ia', { servico: '', endereco: `http://127.0.0.1:${falsa.address().port}/v1` })).status, 200);
+  assert.ok(!envDoProjeto().includes('segredo-1'));
+  assert.equal((await agir('testar-ia')).resposta, 'funcionou');
+  falsa.close();
+  falsa.closeAllConnections();
 
   // Voltar uma cópia só com o projeto desligado.
   const { nome: copia } = (await pedir(`/api/copias?${de}`)).copias.at(-1);

@@ -110,11 +110,24 @@ pub struct Projeto {
     tem_config: bool,
 }
 
+/// Full path. On Windows, Node.js does not open the `\\?\C:\` form, so it is removed.
+pub fn completo(caminho: &Path) -> io::Result<PathBuf> {
+    let c = fs::canonicalize(caminho)?;
+    let curto = c.to_str().and_then(sem_prefixo).map(PathBuf::from);
+    Ok(curto.unwrap_or(c))
+}
+
+/// `\\?\C:\a` becomes `C:\a`. Network paths and other forms do not change.
+fn sem_prefixo(caminho: &str) -> Option<&str> {
+    let resto = caminho.strip_prefix(r"\\?\")?;
+    (resto.as_bytes().get(1) == Some(&b':')).then_some(resto)
+}
+
 impl Projeto {
     /// Opens the project of a file or folder. `portugues.toml` marks the root.
     pub fn abrir(alvo: &Path) -> Result<Self, String> {
         let completo =
-            fs::canonicalize(alvo).map_err(|_| format!("Não encontramos `{}`.", alvo.display()))?;
+            completo(alvo).map_err(|_| format!("Não encontramos `{}`.", alvo.display()))?;
         let pasta = if completo.is_dir() {
             completo.as_path()
         } else {
@@ -314,6 +327,13 @@ pub fn criar(pasta: &Path, idioma: Idioma) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn windows_paths_lose_only_the_long_prefix() {
+        assert_eq!(sem_prefixo(r"\\?\C:\a\é.ptg"), Some(r"C:\a\é.ptg"));
+        assert_eq!(sem_prefixo(r"\\?\UNC\servidor\a"), None);
+        assert_eq!(sem_prefixo("/home/a"), None);
+    }
 
     #[test]
     fn reads_settings_and_explains_mistakes() {

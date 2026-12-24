@@ -22,6 +22,8 @@ function findDirectBinary() {
   const exe = process.platform === 'win32' ? 'ptg.exe' : 'ptg';
   const candidates = [
     path.join(pkgRoot, 'native', `${process.platform}-${process.arch}`, exe),
+    // O Windows em ARM também roda programas x64.
+    ...(process.platform === 'win32' ? [path.join(pkgRoot, 'native', 'win32-x64', exe)] : []),
     path.join(pkgRoot, '..', '..', 'target', 'release', exe),
     path.join(pkgRoot, '..', '..', 'target', 'debug', exe),
   ];
@@ -39,7 +41,21 @@ function quotePosix(s) {
   return "'" + String(s).replace(/'/g, "'\\''") + "'";
 }
 
+/** Um pacote feito no Windows ou baixado do Git pode chegar sem a permissão de rodar. */
+function allowRun(binPath) {
+  if (process.platform === 'win32') return;
+  try {
+    fs.accessSync(binPath, fs.constants.X_OK);
+  } catch {
+    try { fs.chmodSync(binPath, 0o755); } catch {
+      console.error(`ERRO PTG-0902 — Falta a permissão para rodar o \`ptg\`. Use: chmod +x "${binPath}"`);
+      process.exit(3);
+    }
+  }
+}
+
 function runDirect(binPath) {
+  allowRun(binPath);
   const res = spawnSync(binPath, args, { stdio: 'inherit' });
   if (res.error) {
     console.error(`ERRO PTG-0902 — Falha ao executar ${binPath}: ${res.error.message}`);
@@ -81,5 +97,6 @@ if (direct) {
 }
 
 console.error('ERRO PTG-0901 — Binário `ptg` não encontrado para esta plataforma.');
-console.error('Compile com `cargo build --release -p terminal --bin ptg` ou instale o WSL.');
+console.error('Instale o pacote pronto: https://github.com/eumatoliveira/portugues/releases');
+console.error('Ou compile: cargo build --release -p terminal');
 process.exit(3);

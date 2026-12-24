@@ -1,0 +1,4 @@
+# O mesmo texto em todos os sistemas.
+* text=auto eol=lf
+*.cmd text eol=crlf
+pacotes/npm/native/** binary
