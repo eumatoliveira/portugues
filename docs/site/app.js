@@ -371,6 +371,20 @@
     setVisitorDisplay(localCount);
   }
 
+  /* 8. Vídeo do hero: começa sem som; ao clicar, liga o som e reinicia */
+  const heroVideo = document.getElementById("hero-video");
+  if (heroVideo) {
+    heroVideo.addEventListener("click", () => {
+      if (heroVideo.muted) {
+        heroVideo.muted = false;
+        heroVideo.currentTime = 0;
+        heroVideo.controls = true;
+        heroVideo.loop = false;
+        heroVideo.play().catch(() => {});
+      }
+    });
+  }
+
   applyLanguage(currentLang);
   initVisitorCounter();
 })();

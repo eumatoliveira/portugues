@@ -569,34 +569,21 @@ pre code {
 }
 
 .hero-video-card {
-  max-width: 1180px;
-  margin: 0 auto 28px;
+  max-width: 640px;
+  margin: 28px auto 0;
   background: var(--bg);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
   box-shadow: var(--shadow-md);
-}
-
-.hero-video-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.hero-video-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--green-700);
 }
 
 .hero-video {
   width: 100%;
-  max-height: 480px;
-  border-radius: var(--radius-md);
+  height: auto;
+  border-radius: var(--radius-lg);
   background: #0d1219;
   display: block;
 }
