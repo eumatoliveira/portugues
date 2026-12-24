@@ -23,19 +23,25 @@
 
     <div class="search-wrap" role="search">
       <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="search-input" class="search-input" type="search" placeholder="Pesquisar (ex.: escreva, treine, PTG-0502)..." autocomplete="off" aria-label="Pesquisar na documentação">
+      <input id="search-input" class="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="Pesquisar (ex.: escreva, treine, PTG-0502)..." autocomplete="off" aria-label="Pesquisar na documentação">
       <span class="search-kbd" aria-hidden="true">/</span>
       <div id="search-results" class="search-results" role="region" aria-live="polite"></div>
     </div>
 
     <div class="topbar-right">
-      <a class="topbar-link" href="#guia-basico">Guia Portugol</a>
-      <a class="topbar-link" href="#ia">IA</a>
-      <a class="topbar-link" href="#comparativos">Comparativos</a>
-      <a class="topbar-link" href="#diagnosticos">Erros</a>
-      <a class="btn btn-primary" href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer">
+      <a class="topbar-link" href="#guia-basico" data-i18n="nav_guia">Guia Portugol</a>
+      <a class="topbar-link" href="#ia" data-i18n="nav_ia">IA</a>
+      <a class="topbar-link" href="#comparativos" data-i18n="nav_comp">Comparativos</a>
+      <a class="topbar-link" href="#diagnosticos" data-i18n="nav_erros">Erros</a>
+      <a class="topbar-link" href="#contato-investidores" data-i18n="nav_contato">Contato &amp; Investidores</a>
+      <div class="lang-switch" role="group" aria-label="Idioma da documentação">
+        <button class="lang-btn active" type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-        GitHub
+        <span class="gh-label">GitHub</span>
       </a>
     </div>
   </header>
@@ -44,41 +50,42 @@
     <!-- Barra lateral fixa (estilo Stripe API Reference) -->
     <aside id="sidebar" class="sidebar" aria-label="Navegação da documentação">
       <div class="sidebar-group">
-        <p class="sidebar-heading">Comece já</p>
+        <p class="sidebar-heading" data-i18n="sb_start">Comece já</p>
         <ul class="sidebar-list">
-          <li><a class="sidebar-link active" href="#inicio">Visão geral</a></li>
-          <li><a class="sidebar-link" href="#instalacao">Instalação e CLI</a></li>
+          <li><a class="sidebar-link active" href="#inicio" data-i18n="sb_overview">Visão geral</a></li>
+          <li><a class="sidebar-link" href="#instalacao" data-i18n="sb_install">Instalação e CLI</a></li>
         </ul>
       </div>
 
       <div class="sidebar-group">
-        <p class="sidebar-heading">Guia estilo Portugol</p>
+        <p class="sidebar-heading" data-i18n="sb_guide">Guia estilo Portugol</p>
         <ul class="sidebar-list">
-          <li><a class="sidebar-link" href="#guia-basico">1. Escrever e nomes</a></li>
-          <li><a class="sidebar-link" href="#guia-leitura">2. Perguntar (leia)</a></li>
-          <li><a class="sidebar-link" href="#guia-decidir">3. Decidir (se / senão)</a></li>
-          <li><a class="sidebar-link" href="#guia-repetir">4. Repetir (laços)</a></li>
-          <li><a class="sidebar-link" href="#guia-listas">5. Listas e funções</a></li>
-          <li><a class="sidebar-link" href="#guia-dados">6. Guardar dados</a></li>
+          <li><a class="sidebar-link" href="#guia-basico" data-i18n="sb_g1">1. Escrever e nomes</a></li>
+          <li><a class="sidebar-link" href="#guia-leitura" data-i18n="sb_g2">2. Perguntar (leia)</a></li>
+          <li><a class="sidebar-link" href="#guia-decidir" data-i18n="sb_g3">3. Decidir (se / senão)</a></li>
+          <li><a class="sidebar-link" href="#guia-repetir" data-i18n="sb_g4">4. Repetir (laços)</a></li>
+          <li><a class="sidebar-link" href="#guia-listas" data-i18n="sb_g5">5. Listas e funções</a></li>
+          <li><a class="sidebar-link" href="#guia-dados" data-i18n="sb_g6">6. Guardar dados</a></li>
         </ul>
       </div>
 
       <div class="sidebar-group">
-        <p class="sidebar-heading">Sistemas e IA</p>
+        <p class="sidebar-heading" data-i18n="sb_sys">Sistemas e IA</p>
         <ul class="sidebar-list">
-          <li><a class="sidebar-link" href="#destinos">Páginas, API, Webhook e MCP</a></li>
-          <li><a class="sidebar-link" href="#ia">Inteligência Artificial <span class="sidebar-tag">Zero deps</span></a></li>
-          <li><a class="sidebar-link" href="#painel-vscode">Painel e VS Code</a></li>
+          <li><a class="sidebar-link" href="#destinos" data-i18n="sb_destinos">Páginas, API, Webhook e MCP</a></li>
+          <li><a class="sidebar-link" href="#ia"><span data-i18n="sb_ia">Inteligência Artificial</span> <span class="sidebar-tag">Zero deps</span></a></li>
+          <li><a class="sidebar-link" href="#painel-vscode" data-i18n="sb_painel">Painel e VS Code</a></li>
         </ul>
       </div>
 
       <div class="sidebar-group">
-        <p class="sidebar-heading">Referência</p>
+        <p class="sidebar-heading" data-i18n="sb_ref">Referência</p>
         <ul class="sidebar-list">
-          <li><a class="sidebar-link" href="#comparativos">Comparativos e Gráficos</a></li>
-          <li><a class="sidebar-link" href="#idiomas">3 Idiomas e Forma Interna</a></li>
-          <li><a class="sidebar-link" href="#funcoes">Funções Prontas</a></li>
-          <li><a class="sidebar-link" href="#diagnosticos">Erros (PTG-XXXX)</a></li>
+          <li><a class="sidebar-link" href="#comparativos" data-i18n="sb_comp">Comparativos e Gráficos</a></li>
+          <li><a class="sidebar-link" href="#idiomas" data-i18n="sb_idiomas">3 Idiomas e Forma Interna</a></li>
+          <li><a class="sidebar-link" href="#funcoes" data-i18n="sb_funcoes">Funções Prontas</a></li>
+          <li><a class="sidebar-link" href="#diagnosticos" data-i18n="sb_diag">Erros (PTG-XXXX)</a></li>
+          <li><a class="sidebar-link" href="#contato-investidores" data-i18n="sb_contato">Contato e Investidores</a></li>
         </ul>
       </div>
     </aside>
@@ -91,21 +98,23 @@
           <div>
             <div class="hero-eyebrow">
               <img class="hero-flag" src="assets/bandeira.png" alt="Bandeira do Brasil">
-              <span>Projeto de pesquisa em acessibilidade • MIT / Apache-2.0</span>
+              <span data-i18n="hero_eyebrow">Projeto de pesquisa em acessibilidade • MIT / Apache-2.0</span>
             </div>
-            <h1>Programe em <span>Português</span>, sem chaves, vírgulas ou ponto e vírgula.</h1>
-            <p class="hero-lead">
+            <h1 data-i18n-html="hero_h1_html">Programe em <span>Português</span>, sem chaves, vírgulas ou ponto e vírgula.</h1>
+            <p class="hero-lead" data-i18n-html="hero_lead_html">
               A linguagem <strong>Português (<code>.ptg</code>)</strong> foi criada para tornar a programação mais simples para pessoas neurodivergentes, pessoas com esquecimento e quem está começando. Você escreve em português simples e o compilador em Rust gera JavaScript pronto para terminal, páginas, APIs, webhooks e MCP.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#instalacao">Começar em 3 passos →</a>
-              <a class="btn btn-yellow" href="#guia-basico">Ler guia estilo Portugol</a>
-              <a class="btn btn-outline" href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
+              <a class="btn btn-primary" href="#instalacao" data-i18n="hero_cta_start">Começar em 3 passos →</a>
+              <a class="btn btn-yellow" href="#guia-basico" data-i18n="hero_cta_guide">Ler guia estilo Portugol</a>
+              <a class="btn btn-outline" href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_gh">Código no GitHub</a>
+              <a class="btn btn-outline" href="#contato-investidores" data-i18n="hero_cta_inv">Contato e Investidores</a>
             </div>
             <div class="hero-meta">
-              <span><strong>Compilador:</strong> Rust (<code>ptg 0.4.0</code>)</span>
-              <span><strong>Extensão VS Code:</strong> <code>0.7.0</code></span>
-              <span><strong>Requisito:</strong> Node.js 22.13+ (WSL no Windows)</span>
+              <span data-i18n-html="hero_meta_compiler_html"><strong>Compilador:</strong> Rust (<code>ptg 0.4.0</code>)</span>
+              <span data-i18n-html="hero_meta_ext_html"><strong>Extensão VS Code:</strong> <code>0.7.0</code></span>
+              <span data-i18n-html="hero_meta_req_html"><strong>Requisito:</strong> Node.js 22.13+ (WSL no Windows)</span>
+              <span class="visitor-badge"><span data-i18n="visitors_label">Visitantes:</span> <strong data-visitor-count>...</strong></span>
             </div>
           </div>
 
@@ -113,21 +122,21 @@
             <div class="hero-card-top">
               <div class="hero-card-brand">
                 <img src="assets/logo.png" alt="Logo Português">
-                <span>Início rápido no terminal</span>
+                <span data-i18n="hero_card_title">Início rápido no terminal</span>
               </div>
-              <span class="hero-card-pill">Sem playground web</span>
+              <span class="hero-card-pill" data-i18n="hero_card_pill">Sem playground web</span>
             </div>
             <div class="hero-card-body">
-              <p>O código roda direto no seu computador, controlado pelo comando <code>ptg</code> ou pelo painel local em <code>127.0.0.1</code>.</p>
+              <p data-i18n-html="hero_card_desc_html">O código roda direto no seu computador, controlado pelo comando <code>ptg</code> ou pelo painel local em <code>127.0.0.1</code>.</p>
               <div id="hero-cmds" class="cmd-box"><span class="prompt">$ </span>npm install -g ./pacotes/npm
 <span class="prompt">$ </span>ptg novo meu-projeto
 <span class="prompt">$ </span>ptg painel</div>
-              <button class="btn btn-outline" style="width:100%;" data-copy-target="hero-cmds">Copiar comandos de início</button>
+              <button class="btn btn-outline" style="width:100%;" data-copy-target="hero-cmds" data-i18n="hero_copy_cmds">Copiar comandos de início</button>
               <div class="hero-card-links">
-                <a class="quick-tile" href="#comparativos">Ver gráficos comparativos →</a>
-                <a class="quick-tile" href="#ia">IA sem instalar pacotes →</a>
-                <a class="quick-tile" href="#idiomas">Tabela PT / EN / ES →</a>
-                <a class="quick-tile" href="#diagnosticos">Catálogo PTG-XXXX →</a>
+                <a class="quick-tile" href="#comparativos" data-i18n="tile_comp">Ver gráficos comparativos →</a>
+                <a class="quick-tile" href="#ia" data-i18n="tile_ia">IA sem instalar pacotes →</a>
+                <a class="quick-tile" href="#idiomas" data-i18n="tile_idiomas">Tabela PT / EN / ES →</a>
+                <a class="quick-tile" href="#diagnosticos" data-i18n="tile_diag">Catálogo PTG-XXXX →</a>
               </div>
             </div>
           </div>
@@ -137,19 +146,19 @@
       <!-- Faixa de 3 cards (Stripe Docs) -->
       <div class="overview-strip">
         <div class="overview-card">
-          <h3>Sintaxe limpa estilo Portugol</h3>
-          <p>Sem <code>{ }</code>, <code>;</code>, <code>,</code> ou <code>:</code>. O recuo de 4 espaços marca cada bloco, e acentos são opcionais nas palavras da linguagem.</p>
-          <a href="#guia-basico">Explorar o guia →</a>
+          <h3 data-i18n="ov_1_title">Sintaxe limpa estilo Portugol</h3>
+          <p data-i18n-html="ov_1_desc_html">Sem <code>{ }</code>, <code>;</code>, <code>,</code> ou <code>:</code>. O recuo de 4 espaços marca cada bloco, e acentos são opcionais nas palavras da linguagem.</p>
+          <a href="#guia-basico" data-i18n="ov_1_link">Explorar o guia →</a>
         </div>
         <div class="overview-card accent-yellow">
-          <h3>IA embutida sem pacotes</h3>
-          <p>Use <code>abra</code>, <code>treine</code>, <code>preveja</code>, <code>acerto</code>, <code>agrupe</code>, <code>pergunte</code> e <code>encontre</code> direto no arquivo <code>.ptg</code>.</p>
-          <a href="#ia">Ver comandos de IA →</a>
+          <h3 data-i18n="ov_2_title">IA embutida sem pacotes</h3>
+          <p data-i18n-html="ov_2_desc_html">Use <code>abra</code>, <code>treine</code>, <code>preveja</code>, <code>acerto</code>, <code>agrupe</code>, <code>pergunte</code> e <code>encontre</code> direto no arquivo <code>.ptg</code>.</p>
+          <a href="#ia" data-i18n="ov_2_link">Ver comandos de IA →</a>
         </div>
         <div class="overview-card">
-          <h3>5 destinos em um só compilador</h3>
-          <p>O final do arquivo define o que nasce em <code>output/&lt;projeto&gt;</code>: terminal, página web, API REST, webhook assinado ou ferramenta MCP.</p>
-          <a href="#destinos">Ver destinos suportados →</a>
+          <h3 data-i18n="ov_3_title">5 destinos em um só compilador</h3>
+          <p data-i18n-html="ov_3_desc_html">O final do arquivo define o que nasce em <code>output/&lt;projeto&gt;</code>: terminal, página web, API REST, webhook assinado ou ferramenta MCP.</p>
+          <a href="#destinos" data-i18n="ov_3_link">Ver destinos suportados →</a>
         </div>
       </div>
 
@@ -157,12 +166,12 @@
       <section id="instalacao" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Comece já</span>
-            <h2>Instalação e comandos do terminal</h2>
+            <span class="section-kicker" data-i18n="sec_inst_kicker">Comece já</span>
+            <h2 data-i18n="sec_inst_h2">Instalação e comandos do terminal</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -201,7 +210,7 @@
           <div class="code-card">
             <div class="code-card-head">
               <span class="code-label">terminal • PowerShell / Bash</span>
-              <button class="copy-btn">Copiar</button>
+              <button class="copy-btn" data-i18n="btn_copy">Copiar</button>
             </div>
             <div class="code-panel active">
 <pre><code><span class="cm">// 1. Baixar e instalar o comando ptg</span>
@@ -232,12 +241,12 @@ ptg painel</code></pre>
       <section id="guia-basico" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Guia estilo Portugol • Parte 1</span>
-            <h2>1. Escrever e guardar nomes</h2>
+            <span class="section-kicker" data-i18n="sec_g1_kicker">Guia estilo Portugol • Parte 1</span>
+            <h2 data-i18n="sec_g1_h2">1. Escrever e guardar nomes</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -264,7 +273,7 @@ ptg painel</code></pre>
                 <button class="code-tab" data-tab="es" role="tab" aria-selected="false">Español</button>
                 <button class="code-tab" data-tab="int" role="tab" aria-selected="false">Forma interna</button>
               </div>
-              <button class="copy-btn">Copiar</button>
+              <button class="copy-btn" data-i18n="btn_copy">Copiar</button>
             </div>
             <div class="code-panel active" data-panel="pt">
 <pre><code><span class="cm">// Primeiro programa em Português</span>
@@ -314,12 +323,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="guia-leitura" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Guia estilo Portugol • Parte 2</span>
-            <h2>2. Perguntar ao usuário</h2>
+            <span class="section-kicker" data-i18n="sec_g2_kicker">Guia estilo Portugol • Parte 2</span>
+            <h2 data-i18n="sec_g2_h2">2. Perguntar ao usuário</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -339,7 +348,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
                 <button class="code-tab active" data-tab="pt" role="tab" aria-selected="true">Português</button>
                 <button class="code-tab" data-tab="int" role="tab" aria-selected="false">Forma interna</button>
               </div>
-              <button class="copy-btn">Copiar</button>
+              <button class="copy-btn" data-i18n="btn_copy">Copiar</button>
             </div>
             <div class="code-panel active" data-panel="pt">
 <pre><code><span class="dc">nome</span> <span class="op">=</span> <span class="bi">leia</span> <span class="st">"Qual é o seu nome?"</span>
@@ -365,12 +374,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="guia-decidir" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Guia estilo Portugol • Parte 3</span>
-            <h2>3. Decidir (se, senão se, senão)</h2>
+            <span class="section-kicker" data-i18n="sec_g3_kicker">Guia estilo Portugol • Parte 3</span>
+            <h2 data-i18n="sec_g3_h2">3. Decidir (se, senão se, senão)</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -392,7 +401,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
                 <button class="code-tab" data-tab="en" role="tab" aria-selected="false">English</button>
                 <button class="code-tab" data-tab="es" role="tab" aria-selected="false">Español</button>
               </div>
-              <button class="copy-btn">Copiar</button>
+              <button class="copy-btn" data-i18n="btn_copy">Copiar</button>
             </div>
             <div class="code-panel active" data-panel="pt">
 <pre><code><span class="dc">idade</span> <span class="op">=</span> <span class="nm">18</span>
@@ -438,12 +447,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="guia-repetir" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Guia estilo Portugol • Parte 4</span>
-            <h2>4. Repetir (laços)</h2>
+            <span class="section-kicker" data-i18n="sec_g4_kicker">Guia estilo Portugol • Parte 4</span>
+            <h2 data-i18n="sec_g4_h2">4. Repetir (laços)</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -462,7 +471,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
           <div class="code-card">
             <div class="code-card-head">
               <span class="code-label">lacos.ptg</span>
-              <button class="copy-btn">Copiar</button>
+              <button class="copy-btn" data-i18n="btn_copy">Copiar</button>
             </div>
             <div class="code-panel active">
 <pre><code><span class="kw">repita</span> <span class="nm">3</span> <span class="kw">vezes</span>
@@ -490,12 +499,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="guia-listas" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Guia estilo Portugol • Parte 5</span>
-            <h2>5. Listas e funções</h2>
+            <span class="section-kicker" data-i18n="sec_g5_kicker">Guia estilo Portugol • Parte 5</span>
+            <h2 data-i18n="sec_g5_h2">5. Listas e funções</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -516,7 +525,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
           <div class="code-card">
             <div class="code-card-head">
               <span class="code-label">funcoes.ptg</span>
-              <button class="copy-btn">Copiar</button>
+              <button class="copy-btn" data-i18n="btn_copy">Copiar</button>
             </div>
             <div class="code-panel active">
 <pre><code><span class="dc">notas</span> <span class="op">=</span> [<span class="nm">7</span> <span class="nm">8.5</span> <span class="nm">10</span>]
@@ -547,12 +556,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="guia-dados" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Guia estilo Portugol • Parte 6</span>
-            <h2>6. Guardar dados para depois</h2>
+            <span class="section-kicker" data-i18n="sec_g6_kicker">Guia estilo Portugol • Parte 6</span>
+            <h2 data-i18n="sec_g6_h2">6. Guardar dados para depois</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -570,7 +579,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
           <div class="code-card">
             <div class="code-card-head">
               <span class="code-label">persistencia.ptg</span>
-              <button class="copy-btn">Copiar</button>
+              <button class="copy-btn" data-i18n="btn_copy">Copiar</button>
             </div>
             <div class="code-panel active">
 <pre><code><span class="dc">recorde</span> <span class="op">=</span> <span class="bi">busque</span> <span class="st">"recorde"</span> <span class="nm">0</span>
@@ -589,12 +598,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="destinos" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Sistemas reais</span>
-            <h2>Páginas, APIs, Webhooks e MCP</h2>
+            <span class="section-kicker" data-i18n="sec_dest_kicker">Sistemas reais</span>
+            <h2 data-i18n="sec_dest_h2">Páginas, APIs, Webhooks e MCP</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -624,7 +633,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
                 <button class="code-tab active" data-tab="web" role="tab" aria-selected="true">loja.web.ptg</button>
                 <button class="code-tab" data-tab="api" role="tab" aria-selected="false">contas.api.ptg</button>
               </div>
-              <button class="copy-btn">Copiar</button>
+              <button class="copy-btn" data-i18n="btn_copy">Copiar</button>
             </div>
             <div class="code-panel active" data-panel="web">
 <pre><code><span class="bi">título</span> <span class="st">"Contador"</span>
@@ -654,12 +663,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="ia" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">IA sem pacotes</span>
-            <h2>Inteligência Artificial embutida</h2>
+            <span class="section-kicker" data-i18n="sec_ia_kicker">IA sem pacotes</span>
+            <h2 data-i18n="sec_ia_h2">Inteligência Artificial embutida</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -700,7 +709,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
                 <button class="code-tab active" data-tab="tab" role="tab" aria-selected="true">Tabelas (CSV)</button>
                 <button class="code-tab" data-tab="llm" role="tab" aria-selected="false">LLM e Busca</button>
               </div>
-              <button class="copy-btn">Copiar</button>
+              <button class="copy-btn" data-i18n="btn_copy">Copiar</button>
             </div>
             <div class="code-panel active" data-panel="tab">
 <pre><code><span class="dc">dados</span> <span class="op">=</span> <span class="bi">abra</span> <span class="st">"casas.csv"</span>
@@ -736,12 +745,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="painel-vscode" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Ferramentas oficiais</span>
-            <h2>Painel local e Extensão do VS Code</h2>
+            <span class="section-kicker" data-i18n="sec_pv_kicker">Ferramentas oficiais</span>
+            <h2 data-i18n="sec_pv_h2">Painel local e Extensão do VS Code</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -785,12 +794,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="comparativos" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Análise técnica</span>
-            <h2>Tabelas e gráficos comparativos</h2>
+            <span class="section-kicker" data-i18n="sec_comp_kicker">Análise técnica</span>
+            <h2 data-i18n="sec_comp_h2">Tabelas e gráficos comparativos</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -998,12 +1007,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="idiomas" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Referência léxica</span>
-            <h2>Três idiomas e forma interna</h2>
+            <span class="section-kicker" data-i18n="sec_id_kicker">Referência léxica</span>
+            <h2 data-i18n="sec_id_h2">Três idiomas e forma interna</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -1036,12 +1045,12 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="funcoes" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Biblioteca padrão</span>
-            <h2>Funções prontas nos 3 idiomas</h2>
+            <span class="section-kicker" data-i18n="sec_fn_kicker">Biblioteca padrão</span>
+            <h2 data-i18n="sec_fn_h2">Funções prontas nos 3 idiomas</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
@@ -1078,28 +1087,28 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
       <section id="diagnosticos" class="doc-section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Catálogo oficial</span>
-            <h2>Diagnósticos e códigos de erro (<code>PTG-XXXX</code>)</h2>
+            <span class="section-kicker" data-i18n="sec_dg_kicker">Catálogo oficial</span>
+            <h2 data-i18n-html="sec_dg_h2_html">Diagnósticos e códigos de erro (<code>PTG-XXXX</code>)</h2>
           </div>
           <div class="section-tools">
-            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
-            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
           </div>
         </div>
 
         <div class="prose">
-          <p>Cada erro mostra o arquivo, a linha exata, uma explicação curta e uma sugestão de correção. Filtre por categoria:</p>
+          <p data-i18n="sec_dg_intro">Cada erro mostra o arquivo, a linha exata, uma explicação curta e uma sugestão de correção. Filtre por categoria:</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filtrar códigos de erro">
-          <button class="filter-pill active" data-cat="todos">Todos</button>
-          <button class="filter-pill" data-cat="lexico">Léxico (00xx)</button>
-          <button class="filter-pill" data-cat="sintaxe">Sintaxe (01xx)</button>
-          <button class="filter-pill" data-cat="tipos">Tipos (02xx)</button>
-          <button class="filter-pill" data-cat="escopo">Escopo (03xx)</button>
-          <button class="filter-pill" data-cat="traducao">Tradução (04xx)</button>
-          <button class="filter-pill" data-cat="execucao">Execução (05xx)</button>
-          <button class="filter-pill" data-cat="ambiente">Ambiente (09xx)</button>
+          <button class="filter-pill active" data-cat="todos" data-i18n="filter_all">Todos</button>
+          <button class="filter-pill" data-cat="lexico" data-i18n="filter_lex">Léxico (00xx)</button>
+          <button class="filter-pill" data-cat="sintaxe" data-i18n="filter_syn">Sintaxe (01xx)</button>
+          <button class="filter-pill" data-cat="tipos" data-i18n="filter_typ">Tipos (02xx)</button>
+          <button class="filter-pill" data-cat="escopo" data-i18n="filter_scp">Escopo (03xx)</button>
+          <button class="filter-pill" data-cat="traducao" data-i18n="filter_trn">Tradução (04xx)</button>
+          <button class="filter-pill" data-cat="execucao" data-i18n="filter_run">Execução (05xx)</button>
+          <button class="filter-pill" data-cat="ambiente" data-i18n="filter_env">Ambiente (09xx)</button>
         </div>
 
         <div class="table-wrap">
@@ -1146,18 +1155,70 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
         </div>
       </section>
 
+      <!-- SEÇÃO: CONTATO E INVESTIDORES -->
+      <section id="contato-investidores" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="sec_ci_kicker">Contato e Investidores</span>
+            <h2 data-i18n="sec_ci_h2">Contato direto, pesquisa e investimentos</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai" data-i18n="btn_copy_ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md" data-i18n="btn_view_md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p data-i18n-html="ci_intro_html">A linguagem <strong>Português (.ptg)</strong> é um projeto de código aberto conduzido por <strong>Matheus Roberto (Mansilla - Oliveira) de Oliveira Souza</strong>, fundador da <strong>mansi.lla</strong>.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 data-i18n="ci_direct_title">Canais oficiais</h3>
+            <ul class="contact-list">
+              <li><strong data-i18n="ci_author_label">Criador:</strong> Matheus Roberto (Mansilla - Oliveira) de Oliveira Souza</li>
+              <li><strong data-i18n="ci_company_label">Empresa:</strong> <a href="https://mansilla-it.vercel.app/" target="_blank" rel="noopener noreferrer">mansi.lla</a></li>
+              <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/matheus-ai-pm/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matheus-ai-pm</a></li>
+              <li><strong data-i18n="ci_email_label">E-mail:</strong> <a href="mailto:matheus.rob.oliveira@gmail.com">matheus.rob.oliveira@gmail.com</a></li>
+              <li><strong>GitHub:</strong> <a href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer">github.com/eumatoliveira/portugues</a></li>
+            </ul>
+            <div class="contact-actions">
+              <button id="copy-email-btn" type="button" class="btn btn-outline" data-i18n="ci_copy_email">Copiar e-mail</button>
+              <a class="btn btn-primary" href="https://www.linkedin.com/in/matheus-ai-pm/" target="_blank" rel="noopener noreferrer" data-i18n="ci_linkedin_cta">Conectar no LinkedIn</a>
+              <a class="btn btn-yellow" href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer" data-i18n="ci_github_cta">Ver repositório no GitHub</a>
+            </div>
+          </div>
+
+          <div class="investor-card">
+            <h3 data-i18n="ci_inv_title">Para investidores, parceiros e instituições</h3>
+            <p class="prose" style="margin-top:0;" data-i18n="ci_inv_sub">Resumo objetivo do estágio atual e das frentes abertas para apoio:</p>
+            <ul class="contact-list">
+              <li data-i18n-html="ci_inv_1_html"><strong>Problema e propósito:</strong> facilitar o aprendizado e o trabalho em programação para pessoas neurodivergentes, com esquecimento ou iniciantes, em português, inglês e espanhol.</li>
+              <li data-i18n-html="ci_inv_2_html"><strong>Tecnologia real:</strong> compilador em Rust (<code>ptg 0.4.0</code>), extensão para VS Code (<code>0.7.0</code>), painel local em <code>127.0.0.1</code>, 5 destinos (CLI, Web, API, Webhook e MCP) e IA tabular sem pacotes.</li>
+              <li data-i18n-html="ci_inv_3_html"><strong>Estágio atual:</strong> pesquisa experimental ativa e código aberto sob licença <code>MIT OR Apache-2.0</code>. Os benefícios clínicos/pedagógicos ainda não foram medidos em estudo formal.</li>
+              <li data-i18n-html="ci_inv_4_html"><strong>Como apoiar ou investir:</strong> investimento anjo/seed, bolsas para validação científica em acessibilidade, parcerias com escolas/universidades e patrocínio open-source.</li>
+            </ul>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:matheus.rob.oliveira@gmail.com?subject=Portugu%C3%AAs%20(.ptg)%20-%20Investimento%20ou%20Parceria" data-i18n="ci_inv_cta_email">Enviar proposta por e-mail</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- RODAPÉ -->
       <footer class="footer">
         <div class="footer-inner">
           <div>
-            <strong>Português (.ptg)</strong> — Linguagem de programação simples em português.<br>
+            <strong>Português (.ptg)</strong> — <span data-i18n="footer_desc">Linguagem de programação simples em português.</span><br>
             <span class="footer-meta">
               Criada por <a href="https://www.linkedin.com/in/matheus-ai-pm/" target="_blank" rel="noopener noreferrer">Matheus Roberto (Mansilla - Oliveira) de Oliveira Souza</a>, fundador da <a href="https://mansilla-it.vercel.app/" target="_blank" rel="noopener noreferrer">mansi.lla</a>.
             </span>
           </div>
           <div class="footer-meta">
-            <a href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer">GitHub (eumatoliveira/portugues)</a>
-            &nbsp;•&nbsp; Licença <strong>MIT OR Apache-2.0</strong>
+            <span class="visitor-badge"><span data-i18n="visitors_label">Visitantes:</span> <strong data-visitor-count>...</strong></span>
+            &nbsp;•&nbsp; <a href="#contato-investidores" data-i18n="nav_contato">Contato &amp; Investidores</a>
+            &nbsp;•&nbsp; <a href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer">GitHub</a>
+            &nbsp;•&nbsp; <strong>MIT OR Apache-2.0</strong>
           </div>
         </div>
       </footer>
@@ -1182,6 +1243,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

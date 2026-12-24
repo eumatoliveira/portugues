@@ -1,7 +1,18 @@
-/* Interatividade da documentação Português (.ptg) — zero dependências */
+/* Interatividade, i18n (PT/EN/ES) e contador de visitantes — zero dependências */
 
 (function () {
   "use strict";
+
+  const DICTS = window.PTG_I18N || {};
+  let currentLang = "pt";
+  try {
+    const saved = localStorage.getItem("ptg_lang");
+    if (saved && DICTS[saved]) currentLang = saved;
+  } catch {}
+
+  function t(key, fallback) {
+    return (DICTS[currentLang] && DICTS[currentLang][key]) || fallback || key;
+  }
 
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
@@ -17,7 +28,7 @@
   async function copyText(text, label) {
     try {
       await navigator.clipboard.writeText(text);
-      showToast(label || "Copiado!");
+      showToast(label || t("toast_copied", "Copiado!"));
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -27,9 +38,54 @@
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      showToast(label || "Copiado!");
+      showToast(label || t("toast_copied", "Copiado!"));
     }
   }
+
+  /* 0. Idioma PT / EN / ES + sincronização das abas de código */
+  function applyLanguage(lang) {
+    if (!DICTS[lang]) return;
+    currentLang = lang;
+    const dict = DICTS[lang];
+    document.documentElement.lang = dict._langAttr || lang;
+    if (dict._title) document.title = dict._title;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key]) el.setAttribute("placeholder", dict[key]);
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const active = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    /* Sincroniza abas PT/EN/ES nos cards que possuem o idioma selecionado */
+    document.querySelectorAll(".code-card").forEach((card) => {
+      const matchingTab = card.querySelector(`.code-tab[data-tab='${lang}']`);
+      if (matchingTab) matchingTab.click();
+    });
+
+    try {
+      localStorage.setItem("ptg_lang", lang);
+    } catch {}
+    rebuildSearchIndex();
+  }
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+  });
 
   /* 1. Abas de código (Português / English / Español / Forma interna) */
   document.querySelectorAll(".code-card").forEach((card) => {
@@ -39,10 +95,10 @@
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const target = tab.getAttribute("data-tab");
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("active", active);
-          t.setAttribute("aria-selected", active ? "true" : "false");
+        tabs.forEach((tb) => {
+          const active = tb === tab;
+          tb.classList.toggle("active", active);
+          tb.setAttribute("aria-selected", active ? "true" : "false");
         });
         panels.forEach((p) => {
           p.classList.toggle("active", p.getAttribute("data-panel") === target);
@@ -55,23 +111,30 @@
       copyBtn.addEventListener("click", () => {
         const activePanel = card.querySelector(".code-panel.active pre") || card.querySelector("pre");
         if (activePanel) {
-          copyText(activePanel.innerText.trim(), "Código copiado!");
+          copyText(activePanel.innerText.trim(), t("toast_code", "Código copiado!"));
         }
       });
     }
   });
 
-  /* Botão copiar do card de início rápido */
+  /* Botão copiar do card de início rápido e botão copiar e-mail */
   document.querySelectorAll("[data-copy-target]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.getAttribute("data-copy-target");
       const el = document.getElementById(id);
       if (el) {
         const clean = el.innerText.replace(/^\$\s?/gm, "").trim();
-        copyText(clean, "Comandos copiados!");
+        copyText(clean, t("toast_cmds", "Comandos copiados!"));
       }
     });
   });
+
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", () => {
+      copyText("matheus.rob.oliveira@gmail.com", t("toast_email", "E-mail copiado!"));
+    });
+  }
 
   /* 2. Extração de Markdown da seção ("Copiar para IA" e "Ver em Markdown") */
   function sectionToMarkdown(section) {
@@ -114,13 +177,13 @@
     });
   }
   if (modalCopy && modalPre) {
-    modalCopy.addEventListener("click", () => copyText(modalPre.textContent, "Markdown copiado!"));
+    modalCopy.addEventListener("click", () => copyText(modalPre.textContent, t("toast_md", "Markdown copiado!")));
   }
 
   document.querySelectorAll("[data-action='copy-ai']").forEach((btn) => {
     btn.addEventListener("click", () => {
       const section = btn.closest(".doc-section");
-      if (section) copyText(sectionToMarkdown(section), "Seção copiada para IA!");
+      if (section) copyText(sectionToMarkdown(section), t("toast_ai", "Seção copiada para IA!"));
     });
   });
 
@@ -138,14 +201,17 @@
   /* 3. Busca instantânea (atalho /) */
   const searchInput = document.getElementById("search-input");
   const searchResults = document.getElementById("search-results");
-  const indexItems = [];
+  let indexItems = [];
 
-  document.querySelectorAll(".doc-section[id]").forEach((sec) => {
-    const title = sec.querySelector("h2")?.innerText.trim() || sec.id;
-    const kicker = sec.querySelector(".section-kicker")?.innerText.trim() || "Documentação";
-    const text = sec.innerText.replace(/\s+/g, " ").toLowerCase();
-    indexItems.push({ id: sec.id, title, kicker, text });
-  });
+  function rebuildSearchIndex() {
+    indexItems = [];
+    document.querySelectorAll(".doc-section[id]").forEach((sec) => {
+      const title = sec.querySelector("h2")?.innerText.trim() || sec.id;
+      const kicker = sec.querySelector(".section-kicker")?.innerText.trim() || "Docs";
+      const text = sec.innerText.replace(/\s+/g, " ").toLowerCase();
+      indexItems.push({ id: sec.id, title, kicker, text });
+    });
+  }
 
   function renderSearch(query) {
     if (!searchResults) return;
@@ -158,7 +224,7 @@
 
     const matches = indexItems.filter((item) => item.title.toLowerCase().includes(q) || item.text.includes(q)).slice(0, 8);
     if (!matches.length) {
-      searchResults.innerHTML = `<div class="search-result-item"><div class="search-result-title">Nenhum resultado</div><div class="search-result-sub">Tente "escreva", "treine", "PTG-0502", "painel" ou "WSL".</div></div>`;
+      searchResults.innerHTML = `<div class="search-result-item"><div class="search-result-title">${t("search_empty_title", "Nenhum resultado")}</div><div class="search-result-sub">${t("search_empty_sub", "")}</div></div>`;
     } else {
       searchResults.innerHTML = matches
         .map(
@@ -251,4 +317,60 @@
     );
     sections.forEach((s) => observer.observe(s));
   }
+
+  /* 7. Contador de visitantes (counterapi.dev 1x/sessão + fallback silencioso localStorage) */
+  function setVisitorDisplay(n) {
+    const formatted = Number(n).toLocaleString("pt-BR");
+    document.querySelectorAll("[data-visitor-count]").forEach((el) => {
+      el.textContent = formatted;
+    });
+  }
+
+  async function initVisitorCounter() {
+    let counted = false;
+    try {
+      counted = sessionStorage.getItem("ptg_visit_counted") === "1";
+    } catch {}
+
+    const endpoint = counted
+      ? "https://abacus.jasoncameron.dev/get/eumatoliveira-portugues/docs-visits"
+      : "https://abacus.jasoncameron.dev/hit/eumatoliveira-portugues/docs-visits";
+
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 3000) : null;
+
+    try {
+      const res = await fetch(endpoint, { signal: ctrl ? ctrl.signal : undefined });
+      if (timer) clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        const count = typeof data.count === "number" ? data.count : Number(data.value || 1);
+        if (Number.isFinite(count) && count > 0) {
+          setVisitorDisplay(count);
+          try {
+            sessionStorage.setItem("ptg_visit_counted", "1");
+            localStorage.setItem("ptg_local_visits", String(count));
+          } catch {}
+          return;
+        }
+      }
+    } catch {
+      if (timer) clearTimeout(timer);
+    }
+
+    /* Fallback silencioso local caso a API externa esteja bloqueada/offline */
+    let localCount = 1;
+    try {
+      localCount = Number(localStorage.getItem("ptg_local_visits") || "0");
+      if (!counted || localCount < 1) {
+        localCount = Math.max(1, localCount + 1);
+        localStorage.setItem("ptg_local_visits", String(localCount));
+        sessionStorage.setItem("ptg_visit_counted", "1");
+      }
+    } catch {}
+    setVisitorDisplay(localCount);
+  }
+
+  applyLanguage(currentLang);
+  initVisitorCounter();
 })();
