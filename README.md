@@ -10,6 +10,18 @@
   <a href="https://portugues-docs.vercel.app"><strong>Documentação oficial (Vercel)</strong></a> • <a href="docs/README.en.md">Read in English</a>
 </p>
 
+## Vídeo
+
+<p align="center">
+  <a href="docs/site/assets/ads-portugues.mp4"><img src="docs/imagens/video-capa.jpg" width="720" alt="Assistir ao vídeo de apresentação da linguagem Português, 13 segundos, em português e com legendas"></a>
+</p>
+
+E se programar fosse tão simples quanto escrever uma frase em português? Em 13 segundos, conheça uma linguagem sem chaves, sem ponto e vírgula e sem palavras em inglês. Clique na imagem para assistir.
+
+*What if coding were as simple as writing a sentence in Portuguese? In 13 seconds, meet a language with no braces, no semicolons and no English words. Click the image to watch (in Portuguese).*
+
+*¿Y si programar fuera tan simple como escribir una frase en portugués? En 13 segundos, conoce un lenguaje sin llaves, sin punto y coma y sin palabras en inglés. Haz clic en la imagen para ver el video (en portugués).*
+
 ## O que é
 
 O Português é um projeto de **pesquisa**. Ele estuda como facilitar a programação para:
