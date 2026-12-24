@@ -1,0 +1,5 @@
+função mostre x
+    escreva "meu {x}"
+função filtre a b
+    retorne a + b
+mostre filtre 1 2

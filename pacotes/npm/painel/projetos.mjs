@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 
-const PULAR = new Set(["output", "gerado", "node_modules", "target"]);
+const PULAR = new Set(["output", "gerado", "node_modules", "target", "venv"]);
 const NIVEIS = 4;
 
 const ler = (caminho) => {
@@ -43,7 +43,7 @@ export function fontes(pasta, fim = /\.ptg$/) {
 
 /** Muda quando qualquer arquivo do projeto muda, aparece ou some. */
 export const retrato = (pasta) =>
-  [...fontes(pasta, /\.(ptg|csv|txt)$/), join(pasta, "portugues.toml")]
+  [...fontes(pasta, /\.(ptg|csv|txt|json|py|R|r)$/), join(pasta, "portugues.toml")]
     .map((f) => `${f}:${statSync(f, { throwIfNoEntry: false })?.mtimeMs ?? 0}`)
     .join("|");
 

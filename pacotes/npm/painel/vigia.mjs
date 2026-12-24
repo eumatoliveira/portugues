@@ -44,6 +44,7 @@ export function frase(acao, d) {
   };
   if (nomes[acao]) return nomes[acao];
   if (acao === "arquivo") return `${{ salvar: "Salvou", criar: "Criou", renomear: "Renomeou", apagar: "Apagou" }[d.operacao]} ${d.nome}${d.novo ? ` para ${d.novo}` : ""}`;
+  if (acao === "dados") return { importar: `Trouxe a tabela ${d.nome}`, programa: `Criou o programa ${d.novo}`, exemplo: "Criou um exemplo em Python ou R" }[d.operacao];
   if (acao === "variavel") return d.operacao === "importar" ? "Colou várias variáveis" : `${d.operacao === "apagar" ? "Apagou" : "Salvou"} a variável ${d.nome}`;
   if (acao === "agenda") return { criar: `Criou a tarefa ${d.tarefa?.nome}`, apagar: "Apagou uma tarefa", pausar: "Pausou uma tarefa", ligar: "Continuou uma tarefa" }[d.operacao];
   if (acao !== "banco") return null;

@@ -14,21 +14,21 @@ const PALAVRAS = {
     declaracao: ['variável', 'constante'], funcao: 'função',
     controle: ['retorne', 'se', 'senão', 'enquanto', 'para', 'em', 'até', 'pare', 'continue'],
     logicos: ['e', 'ou', 'não'], booleanos: ['verdadeiro', 'falso'],
-    repita: ['repita', 'vezes'], para: 'para', nativas: ['escreva', 'leia', 'número', 'texto', 'tamanho', 'adicione', 'título', 'botão', 'limpe', 'guarde', 'busque', 'abra', 'treine', 'preveja', 'acerto', 'agrupe', 'pergunte', 'encontre'],
+    repita: ['repita', 'vezes'], para: 'para', nativas: ['escreva', 'leia', 'número', 'texto', 'tamanho', 'adicione', 'título', 'botão', 'limpe', 'guarde', 'busque', 'abra', 'treine', 'preveja', 'acerto', 'agrupe', 'pergunte', 'encontre', 'trate', 'complete', 'filtre', 'escolha', 'inclua', 'ordene', 'junte', 'resuma', 'calcule', 'compare', 'mostre', 'exporte', 'rode'],
   },
   en: {
     diretiva: ['language', 'english'],
     declaracao: ['variable', 'constant'], funcao: 'function',
     controle: ['return', 'if', 'else', 'while', 'for', 'in', 'to', 'break', 'continue'],
     logicos: ['and', 'or', 'not'], booleanos: ['true', 'false'],
-    repita: ['repeat', 'times'], para: 'for', nativas: ['print', 'read', 'number', 'text', 'length', 'add', 'title', 'button', 'clear', 'save', 'load', 'open', 'train', 'predict', 'accuracy', 'group', 'ask', 'find'],
+    repita: ['repeat', 'times'], para: 'for', nativas: ['print', 'read', 'number', 'text', 'length', 'add', 'title', 'button', 'clear', 'save', 'load', 'open', 'train', 'predict', 'accuracy', 'group', 'ask', 'find', 'clean', 'fill', 'filter', 'choose', 'include', 'sort', 'join', 'summarize', 'calculate', 'compare', 'show', 'export', 'run'],
   },
   es: {
     diretiva: ['idioma', 'espa[nñ]ol'],
     declaracao: ['variable', 'constante'], funcao: 'función',
     controle: ['retorna', 'si', 'sino', 'mientras', 'para', 'en', 'hasta', 'rompe', 'continúa'],
     logicos: ['y', 'o', 'no'], booleanos: ['verdadero', 'falso'],
-    repita: ['repite', 'veces'], para: 'para', nativas: ['escribe', 'lee', 'número', 'texto', 'longitud', 'agrega', 'título', 'botón', 'limpia', 'guarda', 'busca', 'abre', 'entrena', 'predice', 'acierto', 'agrupa', 'pregunta', 'encuentra'],
+    repita: ['repite', 'veces'], para: 'para', nativas: ['escribe', 'lee', 'número', 'texto', 'longitud', 'agrega', 'título', 'botón', 'limpia', 'guarda', 'busca', 'abre', 'entrena', 'predice', 'acierto', 'agrupa', 'pregunta', 'encuentra', 'trata', 'completa', 'filtra', 'elige', 'incluye', 'ordena', 'une', 'resume', 'calcula', 'compara', 'muestra', 'exporta', 'ejecuta'],
   },
 };
 

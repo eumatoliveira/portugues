@@ -3,6 +3,7 @@ import { $, avisar, baixar, botao, bloco, confirmar, el, hora, icone, lembrar, l
 import { barras, linha, medidor, numerosDaLinha, numerosDosMinutos, pedidosPorMinuto, quadro } from "./graficos.js";
 import { telaCodigo } from "./codigo.js";
 import { telaAgenda, telaConselhos, telaFuncoes, telaVariaveis, telaVersoes } from "./telas.js";
+import { telaDados } from "./dados.js";
 import { telaIA } from "./ia.js";
 import { telaHistorico, telaSaude, telaSite } from "./vigia.js";
 import { telaCopias, telaMapa, telaSql, telaTabelas } from "./tabelas.js";
@@ -42,14 +43,15 @@ const MENU = {
   "Este projeto": { geral: "Resumo", conselhos: "Conselhos", codigo: "Código", versoes: "Versões", funcoes: "Funções", agenda: "Agenda" },
   Acompanhar: { saude: "Saúde", registros: "Registros", historico: "Histórico" },
   "Banco de dados": { tabelas: "Tabelas", mapa: "Mapa do banco", sql: "SQL", copias: "Cópias" },
-  Ajustes: { ia: "IA", site: "Site", variaveis: "Variáveis", configuracoes: "Configurações" },
+  "Dados e IA": { dados: "Dados e treino", ia: "IA" },
+  Ajustes: { site: "Site", variaveis: "Variáveis", configuracoes: "Configurações" },
 };
 const ABAS = Object.assign({}, ...Object.values(MENU));
 const SOBRE = {
   saude: "Ver se está no ar, alertas e erros.", historico: "Ver o que foi feito e quando.", site: "Redirecionar, avisar manutenção e mudar a página de erro.",
   conselhos: "Ver o que vale a pena arrumar.", codigo: "Escrever e salvar os arquivos .ptg.", versoes: "Voltar o código para antes.", funcoes: "Testar APIs e webhooks.", agenda: "Chamar funções na hora marcada.",
   tabelas: "Ver, criar e mudar tabelas e linhas.", mapa: "Ver como as tabelas se ligam.", sql: "Fazer perguntas ao banco.", copias: "Guardar e voltar o banco.",
-  ia: "Escolher a IA e o que pode sair do computador.", registros: "Ver pedidos, mensagens e erros.", variaveis: "Guardar senhas e valores fora do código.", configuracoes: "Mudar aparência, porta e senha.",
+  dados: "Buscar e limpar tabelas e treinar modelos.", ia: "Escolher a IA e o que pode sair do computador.", registros: "Ver pedidos, mensagens e erros.", variaveis: "Guardar senhas e valores fora do código.", configuracoes: "Mudar aparência, porta e senha.",
 };
 const GERAIS = { inicio: "Visão geral", projetos: "Projetos", computador: "Computador", instalar: "Instalar" };
 const rotaDe = (p, aba = "geral", mais = "") => `#projeto/${encodeURIComponent(p.pasta)}/${aba}${mais && `/${encodeURIComponent(mais)}`}`;
@@ -340,6 +342,7 @@ const COM_LEITURA = {
   conselhos: (alvo, r) => telaConselhos(alvo, r.p, (aba) => rotaDe(r.p, aba)), codigo: (alvo, r) => telaCodigo(alvo, r.p, r.mais, (nome) => rotaDe(r.p, "codigo", nome)),
   funcoes: (alvo, r) => telaFuncoes(alvo, r.p, () => ligar(r.p)), agenda: (alvo, r) => telaAgenda(alvo, r.p),
   versoes: (alvo, r) => telaVersoes(alvo, r.p), variaveis: (alvo, r) => telaVariaveis(alvo, r.p), ia: (alvo, r) => telaIA(alvo, r.p),
+  dados: (alvo, r) => telaDados(alvo, r.p),
 };
 
 /** O que faz cada tela mudar de forma. Números que só crescem ficam em `vivos`. */

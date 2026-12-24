@@ -41,7 +41,7 @@ const NESTE_COMPUTADOR = /^(localhost|127(\.\d{1,3}){3}|\[::1\]|host\.docker\.in
 const NA_NUVEM = /[:-]cloud$/i;
 
 let doEnv;
-function ajuste(nome) {
+export function ajuste(nome) {
   if (!doEnv) {
     doEnv = existsSync(ENV) ? parseEnv(readFileSync(ENV, "utf8")) : {};
     for (const [n, v] of Object.entries(doEnv)) process.env[n] ??= v;
@@ -49,11 +49,17 @@ function ajuste(nome) {
   return process.env[nome]?.trim() ?? "";
 }
 
-/** O programa da assinatura não recebe as senhas do projeto. */
-function semSenhas() {
+/** Os outros programas não recebem as senhas do projeto. */
+export function semSenhas() {
   const env = { ...process.env };
   for (const n of [...Object.keys(doEnv ?? {}), "IA_CHAVE", "WEBHOOK_SEGREDO"]) if (n.toUpperCase() !== "PATH") delete env[n];
   return env;
+}
+
+/** Fecha um programa e os que ele abriu. Fora do Windows, ele precisa ter sido aberto com `detached`. */
+export function fechar(filho) {
+  if (process.platform === "win32") spawn("taskkill", ["/pid", String(filho.pid), "/t", "/f"], { stdio: "ignore", windowsHide: true });
+  else try { process.kill(-filho.pid, "SIGKILL"); } catch { /* já fechou */ }
 }
 
 function rodar(programa, args, entrada, pasta) {
@@ -64,9 +70,7 @@ function rodar(programa, args, entrada, pasta) {
     let saida = "", erros = "", demorou = false;
     const relogio = setTimeout(() => {
       demorou = true;
-      // Fecha também os programas que ele abriu.
-      if (process.platform === "win32") spawn("taskkill", ["/pid", String(filho.pid), "/t", "/f"], { stdio: "ignore", windowsHide: true });
-      else try { process.kill(-filho.pid, "SIGKILL"); } catch { /* já fechou */ }
+      fechar(filho);
     }, ESPERA);
     filho.stdout.setEncoding("utf8").on("data", (d) => (saida += d));
     filho.stderr.setEncoding("utf8").on("data", (d) => (erros += d));

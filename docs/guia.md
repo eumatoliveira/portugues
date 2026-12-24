@@ -152,9 +152,72 @@ escreva agrupe dados 3
 - `agrupe` junta linhas parecidas e devolve o número do grupo de cada uma.
 - `abra` também aceita um endereço `https://` de um CSV, um `.txt` (cada parágrafo vira um texto) e conjuntos públicos do Hugging Face: `abra "huggingface:scikit-learn/iris"` (até 1000 linhas).
 - `guarde "meu modelo" modelo` guarda o modelo para usar depois.
+- Sem escrever código: abra **Dados e treino** no painel. Ele busca dados, limpa, treina e guarda o programa pronto.
 - O limite é de 20 mil linhas e 200 colunas.
 
 Um modelo pode errar e repetir preconceitos dos dados. Não use sozinho para decidir sobre pessoas, saúde ou dinheiro.
+
+### Limpar e organizar
+
+```text
+bruto = abra "vendas.csv"
+dados = trate bruto
+dados = complete dados "valor"
+dados = filtre dados "valor >= 100"
+dados = ordene dados "valor" "decrescente"
+mostre dados
+```
+
+Cada função devolve uma tabela nova. A antiga e o arquivo não mudam.
+
+| Função | O que faz |
+|---|---|
+| `trate` | Tira espaços, linhas vazias e repetidas. `n/a` vira vazio. `R$ 1.234,50` vira número |
+| `complete` | Preenche os vazios: o valor do meio nos números, o mais comum nos textos. Ou o valor que você disser |
+| `filtre` | Fica só com as linhas da condição. Use `=`, `!=`, `>`, `>=`, `<` ou `<=` |
+| `escolha` | Fica só com algumas colunas: `escolha dados ["cidade" "valor"]` |
+| `inclua` | Põe uma coluna: `inclua dados "ano" 2026` |
+| `ordene` | Do menor para o maior, ou `"decrescente"` |
+| `junte` | Une duas tabelas pela coluna com o mesmo nome: `junte vendas cidades "cidade"` |
+| `mostre` | Desenha a tabela no terminal |
+| `exporte` | Salva em CSV: `exporte "limpas.csv" dados`. Fica na pasta `dados` do projeto gerado |
+
+Diga a coluna pelo nome. Pela posição, a primeira é 0.
+
+### Estatística
+
+```text
+bruto = abra "vendas.csv"
+dados = trate bruto
+mostre resuma dados
+mostre resuma dados "cidade"
+escreva calcule "média" dados "valor"
+mostre compare dados "cidade" "valor"
+```
+
+- `resuma` descreve cada coluna. Com o nome de uma coluna, junta as linhas por ela e tira as médias.
+- `calcule` faz `soma`, `média`, `mediana`, `desvio`, `mínimo`, `máximo`, `quantidade`, `mais comum` e `correlação`. A correlação precisa de duas colunas.
+- `compare` diz se a média de dois grupos é diferente (teste t de Welch). Um **valor p** pequeno, como menos de 0.05, mostra que a diferença dificilmente é só sorte. Ele não diz se ela é grande ou importante.
+
+### Usar Python ou R
+
+Para o que a linguagem não faz, coloque um arquivo `.py` ou `.R` na pasta do projeto, com uma função chamada `principal`:
+
+```python
+def principal(dados):
+    return dados.describe()
+```
+
+```text
+dados = abra "vendas.csv"
+escreva rode "analise.py" dados
+```
+
+- No Python, a tabela chega como um `DataFrame` do pandas. Sem o pandas, chega como uma lista de dicionários. No R, chega como um `data.frame`.
+- Instale o [Python](https://www.python.org/downloads/) ou o [R](https://cran.r-project.org/) antes. Se faltar uma biblioteca, a mensagem mostra o comando. Nada é instalado sozinho.
+- Uma pasta `.venv` no projeto é usada primeiro.
+- O arquivo roda com as suas permissões, sem as senhas do projeto, por até 10 minutos. Use só código em que você confia.
+- `rode`, `exporte` e `abra` não funcionam em páginas.
 
 ## 11. Conversar com uma IA
 

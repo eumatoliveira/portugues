@@ -1,8 +1,10 @@
 // Liga a linguagem ao terminal (Node.js): mostra textos e lê respostas.
-import { mkdirSync, readSync } from "node:fs";
+import { mkdirSync, readSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { desempacotar, emCsv, empacotar } from "./dados.mjs";
 import { criarServicos } from "./ia-servicos.mjs";
 import { criarNucleo } from "./nucleo.mjs";
+import { criarPontes } from "./pontes.mjs";
 
 /** @param {"programa" | "api" | "webhook" | "mcp"} destino onde o código roda */
 export function ptg(idioma, arquivo, destino) {
@@ -17,6 +19,16 @@ export function ptg(idioma, arquivo, destino) {
   return {
     ...nucleo,
     ...criarServicos(nucleo),
+    ...criarPontes(nucleo, destino),
+    mostre: (dados, linha) => console.log(nucleo.desenhar(dados, linha)),
+    exporte: (nome, dados, linha) => {
+      const n = nucleo.texto(nome);
+      if (!/^[\p{L}\p{N}_][\p{L}\p{N} _-]{0,80}\.csv$/iu.test(n)) nucleo.falhar("nomeCsv", linha, n);
+      // O Excel só entende os acentos com esta marca no começo.
+      const texto = `\ufeff${emCsv(nucleo.escolha(dados, dados?.colunas ?? [...(dados?.[0] ?? []).keys()], linha))}\r\n`;
+      mkdirSync(new URL("../../dados/", import.meta.url), { recursive: true });
+      writeFileSync(new URL(`../../dados/${encodeURIComponent(n)}`, import.meta.url), texto);
+    },
     escreva: (...valores) => console.log(valores.map((v) => nucleo.texto(v)).join(" ")),
     titulo: (v) => console.log(`\n${nucleo.texto(v)}\n${"=".repeat(Array.from(nucleo.texto(v)).length)}`),
     limpe: () => { if (process.stdout.isTTY) console.clear(); },
@@ -24,11 +36,11 @@ export function ptg(idioma, arquivo, destino) {
     guarde: (chave, valor, linha) => {
       abrirBanco(nucleo, linha)
         .prepare("INSERT INTO dados (chave, valor) VALUES (?, ?) ON CONFLICT (chave) DO UPDATE SET valor = excluded.valor")
-        .run(nucleo.texto(chave), JSON.stringify(valor));
+        .run(nucleo.texto(chave), JSON.stringify(empacotar(valor)));
     },
     busque: (chave, padrao, linha) => {
       const achado = abrirBanco(nucleo, linha).prepare("SELECT valor FROM dados WHERE chave = ?").get(nucleo.texto(chave));
-      return achado ? JSON.parse(achado.valor) : (padrao ?? nucleo.falhar("vazio", linha, nucleo.texto(chave)));
+      return achado ? desempacotar(JSON.parse(achado.valor)) : (padrao ?? nucleo.falhar("vazio", linha, nucleo.texto(chave)));
     },
     leia: (pergunta, linha) => {
       if (destino !== "programa") nucleo.falhar("pergunta", linha);

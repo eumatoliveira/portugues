@@ -1,6 +1,7 @@
 // Aprendizado de máquina da linguagem Português, sem nenhum pacote.
 // Floresta de decisão, conta linear, grupos (k-means) e busca por palavras.
 // Tudo usa sorteio com semente fixa: o mesmo dado sempre dá o mesmo resultado.
+import { tabela, vazio } from "./dados.mjs";
 
 const ARVORES = 60;
 const FUNDO = 12;
@@ -30,7 +31,6 @@ const media = (l) => l.reduce((a, b) => a + b, 0) / l.length;
 const curto = (n) => (Number.isFinite(n) ? Number(n.toPrecision(10)) : n);
 /** Uma previsão é aproximada: 2 casas bastam, ou 4 algarismos se for menor que 1. */
 const arredondar = (v) => (typeof v !== "number" ? v : Math.abs(v) >= 1 ? Math.round(v * 100) / 100 : Number(v.toPrecision(4)));
-const vazio = (v) => v === "" || v === null || v === undefined;
 
 // ---- Colunas viram números. As regras são aprendidas só com as linhas de treino.
 
@@ -238,7 +238,8 @@ export function lerTabela(texto) {
     else if (c !== "\r") campo += c;
   }
   if (campo !== "" || linha.length) fechar();
-  return linhas.slice(1);
+  const [titulos = [], ...resto] = linhas;
+  return tabela(resto, titulos);
 }
 
 // ---- Busca por palavras: palavras raras valem mais (TF-IDF)

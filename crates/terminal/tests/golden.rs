@@ -163,6 +163,17 @@ fn ai_reads_tables_and_talks_to_a_model() {
 }
 
 #[test]
+fn data_is_cleaned_measured_and_shared_with_python_and_r() {
+    let r = Command::new("node")
+        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/dados.mjs"))
+        .arg(env!("CARGO_BIN_EXE_ptg"))
+        .output()
+        .expect("node");
+    print!("{}", texto(&r.stdout));
+    assert!(r.status.success(), "{}", texto(&r.stderr));
+}
+
+#[test]
 fn output_follows_the_project() {
     let base = pasta_nova("projeto");
     for idioma in ["pt", "en", "es"] {
@@ -188,6 +199,11 @@ fn output_follows_the_project() {
         "src/runtime/ia.mjs",
         "src/runtime/ia-servicos.mjs",
         "public/runtime/ia.mjs",
+        "src/runtime/dados.mjs",
+        "src/runtime/pontes.mjs",
+        "src/runtime/ponte.py",
+        "src/runtime/ponte.R",
+        "public/runtime/dados.mjs",
     ] {
         assert!(out.join(f).is_file(), "{f}");
     }

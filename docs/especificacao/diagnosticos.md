@@ -93,6 +93,8 @@ Aparecem enquanto o programa roda, com o arquivo e a linha do `.ptg`.
 | `PTG-0520` | Erro | A IA não respondeu ou recusou o pedido |
 | `PTG-0521` | Erro | Falta algo na escolha da IA: serviço, chave, modelo ou programa |
 | `PTG-0522` | Erro | Nada foi enviado, para proteger os dados |
+| `PTG-0523` | Erro | O dado ou a coluna não serve para a conta |
+| `PTG-0524` | Erro | Python ou R: falta o programa, a biblioteca ou o arquivo, ou o código falhou |
 | `PTG-0599` | Erro | Erro inesperado |
 
 Códigos aposentados, que não serão reutilizados: `PTG-0104`, `PTG-0201`, `PTG-0208`, `PTG-0209`, `PTG-0210`.

@@ -1,0 +1,33 @@
+name: Quero contribuir / I want to contribute / Quiero contribuir
+description: Conte sua ideia antes de escrever código. / Tell us your idea before writing code. / Cuenta tu idea antes de escribir código.
+title: "[Contribuir] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Escreva em português, inglês ou espanhol. Frases curtas bastam.
+        *Write in Portuguese, English or Spanish. Short sentences are enough.*
+        *Escribe en portugués, inglés o español. Bastan frases cortas.*
+
+        Esta página é pública. **Não conte seu diagnóstico nem dados de saúde.**
+        *This page is public. **Do not share your diagnosis or health data.***
+        *Esta página es pública. **No cuentes tu diagnóstico ni datos de salud.***
+  - type: textarea
+    id: ideia
+    attributes:
+      label: O que você quer mudar? / What do you want to change? / ¿Qué quieres cambiar?
+    validations:
+      required: true
+  - type: textarea
+    id: ajuda
+    attributes:
+      label: Como isso ajuda quem é neurodivergente, esquece as coisas ou tem dificuldade com matemática? / How does it help people who are neurodivergent, forget things or find maths hard? / ¿Cómo ayuda a quien es neurodivergente, olvida las cosas o tiene dificultad con las matemáticas?
+    validations:
+      required: true
+  - type: textarea
+    id: base
+    attributes:
+      label: Em que você se baseia? / What is it based on? / ¿En qué te basas?
+      description: Estudo, documentação ou experiência. Sem fonte, diga que é uma ideia. / Study, documentation or experience. With no source, say it is an idea. / Estudio, documentación o experiencia. Sin fuente, di que es una idea.
+    validations:
+      required: true

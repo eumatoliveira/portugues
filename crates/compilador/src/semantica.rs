@@ -231,7 +231,9 @@ impl Verificador {
             );
             self.erro("PTG-0304", f.nome.span, titulo, msg);
         }
-        if FuncaoNativa::buscar(self.idioma, nome).is_some() || self.funcoes.contains_key(nome) {
+        let ocupado =
+            FuncaoNativa::buscar(self.idioma, nome).is_some_and(|nativa| !nativa.cede_o_nome());
+        if ocupado || self.funcoes.contains_key(nome) {
             self.erro_repetido(&f.nome);
         }
         let js = self.nome_js(nome);
@@ -835,7 +837,13 @@ impl Verificador {
             FuncaoNativa::Limpe => (0, 0),
             FuncaoNativa::Adicione | FuncaoNativa::Botao | FuncaoNativa::Guarde => (2, 2),
             FuncaoNativa::Preveja | FuncaoNativa::Agrupe | FuncaoNativa::Encontre => (2, 2),
-            FuncaoNativa::Busque | FuncaoNativa::Pergunte => (1, 2),
+            FuncaoNativa::Busque | FuncaoNativa::Pergunte | FuncaoNativa::Resuma => (1, 2),
+            FuncaoNativa::Filtre | FuncaoNativa::Escolha | FuncaoNativa::Exporte => (2, 2),
+            FuncaoNativa::Inclua | FuncaoNativa::Junte => (3, 3),
+            FuncaoNativa::Ordene | FuncaoNativa::Compare => (2, 3),
+            FuncaoNativa::Complete => (1, 3),
+            FuncaoNativa::Calcule => (2, 4),
+            FuncaoNativa::Rode => (1, usize::MAX),
             _ => (1, 1),
         };
         let mut tipos = Vec::new();
@@ -860,7 +868,19 @@ impl Verificador {
             FuncaoNativa::Tamanho => {
                 matches!(primeiro, Tipo::Lista | Tipo::Texto | Tipo::Desconhecido)
             }
-            FuncaoNativa::Adicione | FuncaoNativa::Treine | FuncaoNativa::Agrupe => {
+            FuncaoNativa::Adicione
+            | FuncaoNativa::Treine
+            | FuncaoNativa::Agrupe
+            | FuncaoNativa::Trate
+            | FuncaoNativa::Complete
+            | FuncaoNativa::Filtre
+            | FuncaoNativa::Escolha
+            | FuncaoNativa::Inclua
+            | FuncaoNativa::Ordene
+            | FuncaoNativa::Junte
+            | FuncaoNativa::Resuma
+            | FuncaoNativa::Compare
+            | FuncaoNativa::Mostre => {
                 matches!(primeiro, Tipo::Lista | Tipo::Desconhecido)
             }
             FuncaoNativa::Numero => {
@@ -882,13 +902,26 @@ impl Verificador {
         }
         match nativa {
             FuncaoNativa::Leia | FuncaoNativa::Texto | FuncaoNativa::Pergunte => Some(Tipo::Texto),
-            FuncaoNativa::Busque | FuncaoNativa::Treine | FuncaoNativa::Preveja => {
-                Some(Tipo::Desconhecido)
-            }
+            FuncaoNativa::Busque
+            | FuncaoNativa::Treine
+            | FuncaoNativa::Preveja
+            | FuncaoNativa::Calcule
+            | FuncaoNativa::Rode => Some(Tipo::Desconhecido),
             FuncaoNativa::Numero | FuncaoNativa::Tamanho | FuncaoNativa::Acerto => {
                 Some(Tipo::Numero)
             }
-            FuncaoNativa::Abra | FuncaoNativa::Agrupe | FuncaoNativa::Encontre => Some(Tipo::Lista),
+            FuncaoNativa::Abra
+            | FuncaoNativa::Agrupe
+            | FuncaoNativa::Encontre
+            | FuncaoNativa::Trate
+            | FuncaoNativa::Complete
+            | FuncaoNativa::Filtre
+            | FuncaoNativa::Escolha
+            | FuncaoNativa::Inclua
+            | FuncaoNativa::Ordene
+            | FuncaoNativa::Junte
+            | FuncaoNativa::Resuma
+            | FuncaoNativa::Compare => Some(Tipo::Lista),
             _ => None,
         }
     }

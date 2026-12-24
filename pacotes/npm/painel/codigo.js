@@ -6,17 +6,17 @@ const PALAVRAS = {
   pt: {
     palavra: ["variável", "constante", "função", "retorne", "se", "senão", "enquanto", "para", "em", "até", "pare", "continue", "repita", "vezes", "e", "ou", "não", "idioma", "português"],
     logico: ["verdadeiro", "falso"],
-    pronta: ["escreva", "leia", "número", "texto", "tamanho", "adicione", "título", "botão", "limpe", "guarde", "busque", "abra", "treine", "preveja", "acerto", "agrupe", "pergunte", "encontre"],
+    pronta: ["escreva", "leia", "número", "texto", "tamanho", "adicione", "título", "botão", "limpe", "guarde", "busque", "abra", "treine", "preveja", "acerto", "agrupe", "pergunte", "encontre", "trate", "complete", "filtre", "escolha", "inclua", "ordene", "junte", "resuma", "calcule", "compare", "mostre", "exporte", "rode"],
   },
   en: {
     palavra: ["variable", "constant", "function", "return", "if", "else", "while", "for", "in", "to", "break", "continue", "repeat", "times", "and", "or", "not", "language", "english"],
     logico: ["true", "false"],
-    pronta: ["print", "read", "number", "text", "length", "add", "title", "button", "clear", "save", "load", "open", "train", "predict", "accuracy", "group", "ask", "find"],
+    pronta: ["print", "read", "number", "text", "length", "add", "title", "button", "clear", "save", "load", "open", "train", "predict", "accuracy", "group", "ask", "find", "clean", "fill", "filter", "choose", "include", "sort", "join", "summarize", "calculate", "compare", "show", "export", "run"],
   },
   es: {
     palavra: ["variable", "constante", "función", "retorna", "si", "sino", "mientras", "para", "en", "hasta", "rompe", "continúa", "repite", "veces", "y", "o", "no", "idioma", "español"],
     logico: ["verdadero", "falso"],
-    pronta: ["escribe", "lee", "número", "texto", "longitud", "agrega", "título", "botón", "limpia", "guarda", "busca", "abre", "entrena", "predice", "acierto", "agrupa", "pregunta", "encuentra"],
+    pronta: ["escribe", "lee", "número", "texto", "longitud", "agrega", "título", "botón", "limpia", "guarda", "busca", "abre", "entrena", "predice", "acierto", "agrupa", "pregunta", "encuentra", "trata", "completa", "filtra", "elige", "incluye", "ordena", "une", "resume", "calcula", "compara", "muestra", "exporta", "ejecuta"],
   },
 };
 const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");

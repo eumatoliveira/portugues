@@ -135,14 +135,14 @@ export function pedidosPorMinuto(nome) {
   return g;
 }
 
-/** Barras deitadas, da maior para a menor. `itens`: [{ nome, valor, texto }]. */
-export function barras() {
+/** Barras deitadas, da maior para a menor. Com `false`, na ordem recebida. `itens`: [{ nome, valor, texto }]. */
+export function barras(ordenar = true) {
   const caixa = el("ul", { class: "barras" });
   return {
     caixa,
     mostrar(itens) {
       const maior = Math.max(1, ...itens.map((i) => i.valor));
-      const ordem = [...itens].sort((a, b) => b.valor - a.valor);
+      const ordem = ordenar ? [...itens].sort((a, b) => b.valor - a.valor) : itens;
       const nova = JSON.stringify(ordem);
       if (caixa.dataset.itens === nova) return;
       caixa.dataset.itens = nova;

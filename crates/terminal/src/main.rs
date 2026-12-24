@@ -431,7 +431,7 @@ fn retrato(alvo: &Path) -> BTreeMap<PathBuf, SystemTime> {
         return BTreeMap::new();
     };
     let mut nomes = p.arquivos().unwrap_or_default();
-    nomes.extend(p.tabelas().unwrap_or_default());
+    nomes.extend(p.tabelas(|_| true).unwrap_or_default());
     nomes.push(PathBuf::from("portugues.toml"));
     nomes
         .into_iter()

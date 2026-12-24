@@ -1,7 +1,7 @@
 // Testa o painel de ponta a ponta em uma pasta temporária.
 // Precisa do programa em native/. Rode: node pacotes/npm/testes/painel.mjs
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -212,6 +212,31 @@ try {
   assert.equal((await agir('testar-ia')).resposta, 'funcionou');
   falsa.close();
   falsa.closeAllConnections();
+
+  // Dados e treino: enviar, tratar, treinar, prever e guardar. O arquivo enviado não muda.
+  const mandar = (mais) => agir('dados', mais);
+  const flores = Array.from({ length: 40 }, (_, i) => `${i % 2 ? 'rosa' : ' lírio '};${i % 2 ? '9,5' : '2,1'};${i}`);
+  const enviada = await mandar({ operacao: 'importar', nome: '../Flores do campo.csv', texto: `tipo;altura;id\n${flores.join('\n')}\n;;\n` });
+  assert.equal(enviada.nome, 'Flores-do-campo.csv', enviada.erro);
+  const enviado = readFileSync(join(loja, enviada.nome), 'utf8');
+  assert.deepEqual((await pedir(`/api/tabelas-csv?${de}`)).tabelas.map((t) => t.nome), [enviada.nome]);
+  const contar = (mais) => pedir('/api/dados', { projeto: projeto.pasta, nome: enviada.nome, ...mais });
+  const passos = [['trate'], ['filtre', 'id >= 2'], ['ordene', 'id', 'decrescente']];
+  const calculado = await contar({ passos, colunas: ['altura', 'tipo'], linha: [9] });
+  assert.equal(calculado.total, 38, calculado.erro);
+  assert.deepEqual(calculado.linhas[0], ['rosa', 9.5, 39]);
+  assert.deepEqual(calculado.modelo, { linhas: 38, classes: 2, acerto: 100, previsao: 'rosa' });
+  assert.match((await contar({ passos: [['filtre', 'peso > 2']] })).erro, /Passo 1, filtre: .*peso/);
+  assert.ok((await contar({ passos: [['rode', 'x.py']] })).status >= 400);
+  assert.ok((await contar({ nome: '../painel.json' })).status >= 400);
+  assert.ok((await mandar({ operacao: 'importar', origem: 'file:///etc/passwd' })).status >= 400);
+  const criado = await mandar({ operacao: 'programa', novo: 'treino', nome: enviada.nome, passos, colunas: ['altura', 'tipo'], linha: [9] });
+  assert.equal(criado.nome, 'treino.ptg', criado.erro);
+  assert.equal(readFileSync(join(loja, 'treino.ptg'), 'utf8'), calculado.codigo);
+  assert.ok((await mandar({ operacao: 'programa', novo: 'treino', nome: enviada.nome, passos })).status >= 400);
+  assert.equal(readFileSync(join(loja, enviada.nome), 'utf8'), enviado);
+  const rodado = spawnSync(process.execPath, [fileURLToPath(new URL('../bin/ptg.cjs', import.meta.url)), 'executar', join(loja, 'treino.ptg')], { encoding: 'utf8' });
+  assert.match(rodado.stdout, /altura[^]*\n100\r?\nrosa/, rodado.stderr);
 
   // Voltar uma cópia só com o projeto desligado.
   const { nome: copia } = (await pedir(`/api/copias?${de}`)).copias.at(-1);

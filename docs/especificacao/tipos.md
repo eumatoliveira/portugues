@@ -41,5 +41,18 @@ Ninguém escreve tipos. O compilador descobre o que consegue e avisa antes de ro
 | `preveja(modelo linha)` | `predict` | `predice` | Prevê a resposta de uma linha nova |
 | `acerto(modelo)` | `accuracy` | `acierto` | Nota de 0 a 100 |
 | `agrupe(tabela grupos)` | `group` | `agrupa` | Número do grupo de cada linha |
+| `trate(tabela)` | `clean` | `trata` | Limpa espaços, vazios e linhas repetidas |
+| `complete(tabela coluna valor)` | `fill` | `completa` | Preenche os valores vazios |
+| `filtre(tabela condição)` | `filter` | `filtra` | Fica só com algumas linhas |
+| `escolha(tabela colunas)` | `choose` | `elige` | Fica só com algumas colunas |
+| `inclua(tabela nome valores)` | `include` | `incluye` | Põe uma coluna |
+| `ordene(tabela coluna sentido)` | `sort` | `ordena` | Muda a ordem das linhas |
+| `junte(tabela tabela coluna)` | `join` | `une` | Une duas tabelas |
+| `resuma(tabela coluna)` | `summarize` | `resume` | Descreve as colunas ou os grupos |
+| `calcule(conta tabela coluna)` | `calculate` | `calcula` | Média, mediana, desvio, correlação e outras |
+| `compare(tabela grupos valor)` | `compare` | `compara` | Compara a média de dois grupos |
+| `mostre(tabela)` | `show` | `muestra` | Desenha a tabela |
+| `exporte(nome tabela)` | `export` | `exporta` | Salva em CSV |
+| `rode(arquivo valores)` | `run` | `ejecuta` | Usa um arquivo de Python ou R |
 | `pergunte(pergunta textos)` | `ask` | `pregunta` | Conversa com um modelo de linguagem |
 | `encontre(pergunta textos)` | `find` | `encuentra` | Até 3 textos parecidos |

@@ -465,7 +465,25 @@ impl Gerador<'_> {
                     FuncaoNativa::Agrupe => ("agrupe", 2, true),
                     FuncaoNativa::Pergunte => ("pergunte", 2, true),
                     FuncaoNativa::Encontre => ("encontre", 2, true),
+                    FuncaoNativa::Trate => ("trate", 1, true),
+                    FuncaoNativa::Complete => ("complete", 3, true),
+                    FuncaoNativa::Filtre => ("filtre", 2, true),
+                    FuncaoNativa::Escolha => ("escolha", 2, true),
+                    FuncaoNativa::Inclua => ("inclua", 3, true),
+                    FuncaoNativa::Ordene => ("ordene", 3, true),
+                    FuncaoNativa::Junte => ("junte", 3, true),
+                    FuncaoNativa::Resuma => ("resuma", 2, true),
+                    FuncaoNativa::Calcule => ("calcule", 4, true),
+                    FuncaoNativa::Compare => ("compare", 3, true),
+                    FuncaoNativa::Mostre => ("mostre", 1, true),
+                    FuncaoNativa::Exporte => ("exporte", 2, true),
+                    FuncaoNativa::Rode => ("rode", 2, true),
                 };
+                // Everything after the name of the file goes to its function.
+                if *nativa == FuncaoNativa::Rode && !js.is_empty() {
+                    let valores = js.split_off(1);
+                    js.push(format!("[{}]", valores.join(", ")));
+                }
                 // Optional values that were left out, so the line is always the last one.
                 while js.len() < minimo {
                     js.push("undefined".to_owned());

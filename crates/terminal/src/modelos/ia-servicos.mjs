@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, isAbsolute, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { deJson, tabela } from "./dados.mjs";
 import { criarConexao } from "./ia-conexao.mjs";
 import { lerTabela, melhores } from "./ia.mjs";
 
@@ -32,23 +33,37 @@ async function baixar(endereco) {
   return Buffer.concat(partes);
 }
 
-/** Até 1000 linhas de um conjunto público do Hugging Face, 100 por vez. */
+/** Transforma um arquivo em tabela, ou em lista de parágrafos quando é um .txt. */
+export function converter(bytes, nome) {
+  const t = decodificar(bytes).replace(/^\uFEFF/, "");
+  const fim = extname(nome.split(/[?#]/)[0]).toLowerCase();
+  if (fim === ".txt") return t.split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean);
+  if (fim === ".json" || (fim !== ".csv" && /^\s*[[{]/.test(t))) {
+    const dados = deJson(JSON.parse(t));
+    if (dados) return dados;
+    throw new Error("JSON?");
+  }
+  // Um endereço errado costuma devolver uma página.
+  if (/^\s*<(!doctype|html)/i.test(t)) throw new Error("HTML");
+  return lerTabela(t);
+}
+
+/** Até 1000 linhas de um conjunto público do Hugging Face, 100 por vez, tiradas do conjunto todo. */
 async function huggingface(dataset) {
   const pedir = async (rota, dados) => JSON.parse((await baixar(`https://datasets-server.huggingface.co/${rota}?${new URLSearchParams(dados)}`)).toString("utf8"));
   const { splits } = await pedir("splits", { dataset });
   const escolhido = splits.find((s) => s.split === "train") ?? splits[0];
-  const linhas = [];
-  for (let offset = 0; offset < 1000; offset += 100) {
-    const { features, rows, num_rows_total } = await pedir("rows", { dataset, config: escolhido.config, split: escolhido.split, offset, length: 100 });
-    for (const { row } of rows) {
-      linhas.push(features.map(({ name }) => {
-        const v = row[name] ?? "";
-        return typeof v === "object" ? JSON.stringify(v) : v;
-      }));
-    }
-    if (offset + 100 >= num_rows_total) break;
-  }
-  return linhas;
+  const pagina = (offset) => pedir("rows", { dataset, config: escolhido.config, split: escolhido.split, offset, length: 100 });
+  const primeira = await pagina(0);
+  const total = primeira.num_rows_total;
+  const nomes = primeira.features.map((f) => f.name);
+  const paginas = [primeira];
+  // As linhas costumam vir em ordem. Só as primeiras poderiam ter uma resposta só.
+  const passo = total > 1000 ? (total - 100) / 9 : 100;
+  for (let i = 1; i < 10 && i * passo < total; i++) paginas.push(await pagina(Math.floor(i * passo)));
+  const rotulos = new Map(primeira.features.filter((f) => f.type?._type === "ClassLabel" && f.type.names).map((f) => [f.name, f.type.names]));
+  const valor = (nome, v) => (v === null || v === undefined ? "" : rotulos.has(nome) ? (rotulos.get(nome)[v] ?? v) : typeof v === "object" ? JSON.stringify(v) : v);
+  return tabela(paginas.flatMap((p) => p.rows.map(({ row }) => nomes.map((n) => valor(n, row[n])))), nomes);
 }
 
 export function criarServicos(nucleo) {
@@ -78,11 +93,7 @@ export function criarServicos(nucleo) {
           if (statSync(caminho).size > MAXIMO) throw new Error("> 20 MB");
           bytes = readFileSync(caminho);
         }
-        const t = decodificar(bytes);
-        const fim = extname(n.split(/[?#]/)[0]).toLowerCase();
-        // Texto comum vira uma lista de parágrafos.
-        if (fim === ".txt") return t.replace(/^\uFEFF/, "").split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean);
-        return lerTabela(t);
+        return converter(bytes, n);
       } catch (e) {
         if (e.name === "ErroPtg") throw e;
         return falhar("baixar", linha, n, e.message);

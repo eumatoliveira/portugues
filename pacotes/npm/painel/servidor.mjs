@@ -9,6 +9,7 @@ import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as banco from "./banco.mjs";
+import * as tabelas from "./dados.mjs";
 import { abrir, amostras, escolherPasta, instalar, maquina, medir, paraLixeira, programas, rodar, WINDOWS } from "./maquina.mjs";
 import * as oficina from "./oficina.mjs";
 import * as vigia from "./vigia.mjs";
@@ -236,6 +237,12 @@ const ACOES = {
     await oficina.mudarArquivo(p.pasta, dados);
     return refazer(descrever(p.pasta), v);
   },
+  async dados(p, v, dados) {
+    const { mudou, ...r } = await tabelas.mudar(p, dados);
+    // Com o projeto ligado, a vigia dos arquivos já liga de novo.
+    if (mudou && !v.filho) await refazer(descrever(p.pasta), v);
+    return r;
+  },
   async versao(p, v, dados) {
     oficina.voltarVersao(p, dados.versao);
     return refazer(descrever(p.pasta), v);
@@ -342,6 +349,10 @@ const ROTAS = {
   "GET /api/versoes": (q) => ({ versoes: oficina.versoes(projeto(q.get("projeto"))) }),
   "GET /api/variaveis": (q) => ({ variaveis: oficina.variaveis(projeto(q.get("projeto"))) }),
   "GET /api/ia": (q) => oficina.ia(projeto(q.get("projeto"))),
+  "GET /api/tabelas-csv": (q) => ({ tabelas: tabelas.tabelas(projeto(q.get("projeto"))) }),
+  "GET /api/conjuntos": (q) => tabelas.procurar(q.get("busca")),
+  "GET /api/pontes": (q) => tabelas.programas(projeto(q.get("projeto"))),
+  "POST /api/dados": (q, d) => tabelas.trabalhar(projeto(d.projeto), d),
   "GET /api/agenda": (q) => ({ tarefas: oficina.agenda(projeto(q.get("projeto"))) }),
   "GET /api/saude": (q) => {
     const p = projeto(q.get("projeto"));
@@ -400,7 +411,7 @@ const ROTAS = {
 };
 
 const ARQUIVOS = { "/": ["index.html", "text/html"], "/painel.css": ["painel.css", "text/css"] };
-for (const nome of ["painel.js", "base.js", "graficos.js", "tabelas.js", "telas.js", "ia.js", "codigo.js", "vigia.js"]) ARQUIVOS[`/${nome}`] = [nome, "text/javascript"];
+for (const nome of ["painel.js", "base.js", "graficos.js", "tabelas.js", "dados.js", "telas.js", "ia.js", "codigo.js", "vigia.js"]) ARQUIVOS[`/${nome}`] = [nome, "text/javascript"];
 const chaveCerta = (c) => typeof c === "string" && c.length === CHAVE.length && timingSafeEqual(Buffer.from(c), Buffer.from(CHAVE));
 
 const servidor = createServer(async (req, res) => {
@@ -426,7 +437,9 @@ const servidor = createServer(async (req, res) => {
     if (!Object.hasOwn(ROTAS, rota)) return responder(404, { erro: "Não encontrado." });
     if (!chaveCerta(req.headers["x-ptg-chave"])) return responder(403, { erro: "Recarregue a página do painel." });
     let corpo = "";
-    for await (const parte of req) if ((corpo += parte).length > 1e6) return responder(413, { erro: "Envio grande demais." });
+    req.setEncoding("utf8");
+    // Uma tabela enviada pode ter 20 MB.
+    for await (const parte of req) if ((corpo += parte).length > 25e6) return responder(413, { erro: "Envio grande demais." });
     responder(200, (await ROTAS[rota](url.searchParams, corpo ? JSON.parse(corpo) : {})) ?? { certo: true });
   } catch (e) {
     responder(400, { erro: e.message });

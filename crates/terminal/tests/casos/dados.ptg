@@ -1,0 +1,21 @@
+idioma português
+bruto = [["Ana" 10 "Sul"] ["  Bia " "n/a" "Norte"] ["Caio" 30 "Sul"] ["Caio" 30 "Sul"] ["Duda" 20 "Norte"] ["" "" ""]]
+limpo = trate bruto
+escreva limpo
+cheio = complete limpo 1
+escreva cheio
+escreva ordene cheio 1 "decrescente"
+escreva filtre cheio "coluna 2 >= 20"
+escreva escolha cheio 0
+escreva escolha cheio [2 0]
+escreva inclua cheio "ano" 2026
+regiões = [["Ana" "PR"] ["Duda" "BA"]]
+escreva junte cheio regiões 0
+escreva calcule "média" cheio 1
+escreva calcule "soma" [1 2 3.5]
+escreva calcule "mais comum" cheio 2
+escreva calcule "correlação" [1 2 3 4] [2 4 6 9]
+medida = compare [1 2 3 4] [2 4 6 8]
+escreva medida[5][1]
+para grupo em resuma cheio 2
+    escreva grupo

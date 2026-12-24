@@ -1,4 +1,5 @@
 // Liga a linguagem à página: título, mensagens, botões e perguntas.
+import { desempacotar, empacotar } from "./dados.mjs";
 import { criarNucleo } from "./nucleo.mjs";
 
 const area = (id) => document.getElementById(id);
@@ -33,14 +34,17 @@ export function ptg(idioma, arquivo) {
     ...nucleo,
     abra: (_nome, linha) => nucleo.falhar("pagina", linha, "abra"),
     pergunte: (_pergunta, _textos, linha) => nucleo.falhar("pagina", linha, "pergunte"),
+    rode: (_nome, _valores, linha) => nucleo.falhar("pagina", linha, "rode"),
+    exporte: (_nome, _dados, linha) => nucleo.falhar("pagina", linha, "exporte"),
     escreva,
+    mostre: (dados, linha) => area("mensagens").append(criar("pre", "mensagem tabela", nucleo.desenhar(dados, linha))),
     titulo: (v) => { document.title = area("titulo").textContent = nucleo.texto(v); },
     limpe: () => area("mensagens").replaceChildren(),
     // Na página, os dados ficam guardados neste navegador.
-    guarde: (chave, valor) => localStorage.setItem(`ptg:${nucleo.texto(chave)}`, JSON.stringify(valor)),
+    guarde: (chave, valor) => localStorage.setItem(`ptg:${nucleo.texto(chave)}`, JSON.stringify(empacotar(valor))),
     busque: (chave, padrao, linha) => {
       const achado = localStorage.getItem(`ptg:${nucleo.texto(chave)}`);
-      return achado === null ? (padrao ?? nucleo.falhar("vazio", linha, nucleo.texto(chave))) : JSON.parse(achado);
+      return achado === null ? (padrao ?? nucleo.falhar("vazio", linha, nucleo.texto(chave))) : desempacotar(JSON.parse(achado));
     },
     botao: (nome, acao) => {
       const botao = criar("button", "botao", nucleo.texto(nome));

@@ -1,0 +1,15 @@
+[["Ana" 10 "Sul"] ["Bia" "" "Norte"] ["Caio" 30 "Sul"] ["Duda" 20 "Norte"]]
+[["Ana" 10 "Sul"] ["Bia" 20 "Norte"] ["Caio" 30 "Sul"] ["Duda" 20 "Norte"]]
+[["Caio" 30 "Sul"] ["Bia" 20 "Norte"] ["Duda" 20 "Norte"] ["Ana" 10 "Sul"]]
+[["Bia" 20 "Norte"] ["Caio" 30 "Sul"] ["Duda" 20 "Norte"]]
+["Ana" "Bia" "Caio" "Duda"]
+[["Sul" "Ana"] ["Norte" "Bia"] ["Sul" "Caio"] ["Norte" "Duda"]]
+[["Ana" 10 "Sul" 2026] ["Bia" 20 "Norte" 2026] ["Caio" 30 "Sul" 2026] ["Duda" 20 "Norte" 2026]]
+[["Ana" 10 "Sul" "PR"] ["Bia" 20 "Norte" ""] ["Caio" 30 "Sul" ""] ["Duda" 20 "Norte" "BA"]]
+20
+6.5
+Sul
+0.994376712684
+0.151580504845
+["Norte" 2 20]
+["Sul" 2 20]

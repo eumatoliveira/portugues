@@ -684,6 +684,10 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
               <li><code>abra</code> lê <code>.csv</code>, <code>.txt</code>, URLs <code>https://</code> e conjuntos públicos do Hugging Face (<code>huggingface:scikit-learn/iris</code>, até 1000 linhas).</li>
               <li><code>treine</code> aprende com a tabela — <strong>a última coluna é sempre a resposta</strong> (número para regressão, texto para classificação).</li>
               <li><code>preveja</code> calcula a resposta de uma linha nova; <code>acerto</code> dá uma nota de 0 a 100 usando linhas separadas fora do treino.</li>
+              <li><code>trate</code>, <code>complete</code>, <code>filtre</code>, <code>ordene</code> e <code>junte</code> limpam e organizam tabelas. O arquivo original não muda.</li>
+              <li><code>resuma</code>, <code>calcule</code> e <code>compare</code> fazem a estatística: média, mediana, desvio, correlação e teste t.</li>
+              <li><code>rode "analise.py" dados</code> usa Python ou R. Você instala o programa e as bibliotecas.</li>
+              <li>No painel, a tela <strong>Dados e treino</strong> busca dados públicos, limpa, treina e guarda o programa, sem escrever código.</li>
               <li><code>agrupe</code> agrupa linhas parecidas; <code>encontre</code> busca até 3 textos parecidos sem precisar de IA ligada.</li>
               <li><code>pergunte</code> conversa com o <strong>Ollama</strong> no seu computador, e nada sai dele. Se você escolher, usa OpenRouter, OpenCode, uma chave de API ou uma assinatura.</li>
             </ul>
@@ -696,7 +700,7 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
                 <tbody>
                   <tr><td>Limite de <code>treine</code></td><td><strong>20 mil linhas</strong> e <strong>200 colunas</strong></td></tr>
                   <tr><td>Mínimo para <code>acerto</code></td><td><strong>10 linhas</strong> ou mais</td></tr>
-                  <tr><td>Não funcionam em páginas (<code>.web.ptg</code>)</td><td><code>abra</code> e <code>pergunte</code></td></tr>
+                  <tr><td>Não funcionam em páginas (<code>.web.ptg</code>)</td><td><code>abra</code>, <code>pergunte</code>, <code>exporte</code> e <code>rode</code></td></tr>
                   <tr><td>Variáveis para escolher a IA (no painel)</td><td><code>IA_SERVICO</code>, <code>IA_ENDERECO</code> (terminado em <code>/v1</code>), <code>IA_MODELO</code>, <code>IA_CHAVE</code>, <code>IA_MODELO_BUSCA</code></td></tr>
                 </tbody>
               </table>
@@ -1081,6 +1085,19 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
               <tr><td><code>preveja</code></td><td><code>predict</code></td><td><code>predice</code></td><td>Prevê a resposta de uma linha nova</td></tr>
               <tr><td><code>acerto</code></td><td><code>accuracy</code></td><td><code>acierto</code></td><td>Calcula nota de 0 a 100 em linhas fora do treino</td></tr>
               <tr><td><code>agrupe</code></td><td><code>group</code></td><td><code>agrupa</code></td><td>Devolve o número do grupo de cada linha</td></tr>
+              <tr><td><code>trate</code></td><td><code>clean</code></td><td><code>trata</code></td><td>Limpa espaços, vazios e linhas repetidas</td></tr>
+              <tr><td><code>complete</code></td><td><code>fill</code></td><td><code>completa</code></td><td>Preenche os valores vazios</td></tr>
+              <tr><td><code>filtre</code></td><td><code>filter</code></td><td><code>filtra</code></td><td>Fica só com algumas linhas</td></tr>
+              <tr><td><code>escolha</code></td><td><code>choose</code></td><td><code>elige</code></td><td>Fica só com algumas colunas</td></tr>
+              <tr><td><code>inclua</code></td><td><code>include</code></td><td><code>incluye</code></td><td>Põe uma coluna</td></tr>
+              <tr><td><code>ordene</code></td><td><code>sort</code></td><td><code>ordena</code></td><td>Muda a ordem das linhas</td></tr>
+              <tr><td><code>junte</code></td><td><code>join</code></td><td><code>une</code></td><td>Une duas tabelas</td></tr>
+              <tr><td><code>resuma</code></td><td><code>summarize</code></td><td><code>resume</code></td><td>Descreve as colunas ou os grupos</td></tr>
+              <tr><td><code>calcule</code></td><td><code>calculate</code></td><td><code>calcula</code></td><td>Média, mediana, desvio, correlação e outras</td></tr>
+              <tr><td><code>compare</code></td><td><code>compare</code></td><td><code>compara</code></td><td>Compara a média de dois grupos</td></tr>
+              <tr><td><code>mostre</code></td><td><code>show</code></td><td><code>muestra</code></td><td>Desenha a tabela</td></tr>
+              <tr><td><code>exporte</code></td><td><code>export</code></td><td><code>exporta</code></td><td>Salva em CSV</td></tr>
+              <tr><td><code>rode</code></td><td><code>run</code></td><td><code>ejecuta</code></td><td>Usa um arquivo de Python ou R</td></tr>
               <tr><td><code>pergunte</code></td><td><code>ask</code></td><td><code>pregunta</code></td><td>Conversa com Ollama local ou API OpenAI</td></tr>
               <tr><td><code>encontre</code></td><td><code>find</code></td><td><code>encuentra</code></td><td>Retorna até 3 textos parecidos sem precisar de LLM</td></tr>
             </tbody>
@@ -1154,6 +1171,8 @@ pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="n
               <tr data-cat="execucao"><td><code>PTG-0520</code></td><td>Execução</td><td>Erro</td><td>A IA não respondeu ou recusou o pedido</td></tr>
               <tr data-cat="execucao"><td><code>PTG-0521</code></td><td>Execução</td><td>Erro</td><td>Falta algo na escolha da IA: serviço, chave, modelo ou programa</td></tr>
               <tr data-cat="execucao"><td><code>PTG-0522</code></td><td>Execução</td><td>Erro</td><td>Nada foi enviado, para proteger os dados</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0523</code></td><td>Execução</td><td>Erro</td><td>O dado ou a coluna não serve para a conta</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0524</code></td><td>Execução</td><td>Erro</td><td>Python ou R: falta o programa, a biblioteca ou o arquivo, ou o código falhou</td></tr>
               <tr data-cat="ambiente"><td><code>PTG-0901</code></td><td>Ambiente</td><td>Erro</td><td>Node.js não encontrado para executar o código gerado</td></tr>
               <tr data-cat="ambiente"><td><code>PTG-0902</code></td><td>Ambiente</td><td>Erro</td><td>Erro ao ler ou gravar arquivo ou pasta</td></tr>
               <tr data-cat="ambiente"><td><code>PTG-0905</code></td><td>Ambiente</td><td>Erro</td><td>A porta do painel está em uso</td></tr>

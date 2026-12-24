@@ -55,6 +55,8 @@ Palavras-chave do idioma ativo são reconhecidas **com e sem acento** (ex.: `fun
 
 A lista nos três idiomas está em [tipos.md](./tipos.md). Também são aceitas com e sem acento. Um nome seu não pode repetir o nome de uma função pronta (`PTG-0303`).
 
+As funções de tabela são mais novas: `trate`, `complete`, `filtre`, `escolha`, `inclua`, `ordene`, `junte`, `resuma`, `calcule`, `compare`, `mostre`, `exporte` e `rode`. Se você criar uma função com um desses nomes, vale a sua. Assim os programas antigos continuam funcionando.
+
 ## 5. Valores
 
 - **Número:** `42` ou `3.14`. Acima de 2^53 gera `PTG-0005`.

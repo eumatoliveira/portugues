@@ -304,11 +304,37 @@ pub enum FuncaoNativa {
     Pergunte,
     /// Finds the texts closest to a question (`encontre` / `find` / `encuentra`).
     Encontre,
+    /// Cleans a table: spaces, empty marks, repeated rows (`trate` / `clean` / `trata`).
+    Trate,
+    /// Fills the empty cells of a table (`complete` / `fill` / `completa`).
+    Complete,
+    /// Keeps the rows that match a condition (`filtre` / `filter` / `filtra`).
+    Filtre,
+    /// Takes one or more columns of a table (`escolha` / `choose` / `elige`).
+    Escolha,
+    /// Puts a new column in a table (`inclua` / `include` / `incluye`).
+    Inclua,
+    /// Sorts the rows by a column (`ordene` / `sort` / `ordena`).
+    Ordene,
+    /// Joins two tables by a column (`junte` / `join` / `une`).
+    Junte,
+    /// Statistics of each column, or the mean of each group (`resuma` / `summarize` / `resume`).
+    Resuma,
+    /// One statistic: mean, median, deviation... (`calcule` / `calculate` / `calcula`).
+    Calcule,
+    /// Compares the mean of two groups (Welch's t-test) (`compare` / `compare` / `compara`).
+    Compare,
+    /// Shows a table with aligned columns (`mostre` / `show` / `muestra`).
+    Mostre,
+    /// Writes a table to a CSV file (`exporte` / `export` / `exporta`).
+    Exporte,
+    /// Calls a Python or R file of the project (`rode` / `run` / `ejecuta`).
+    Rode,
 }
 
 impl FuncaoNativa {
     /// All built-in functions.
-    pub const TODAS: [FuncaoNativa; 18] = [
+    pub const TODAS: [FuncaoNativa; 31] = [
         FuncaoNativa::Escreva,
         FuncaoNativa::Leia,
         FuncaoNativa::Numero,
@@ -327,12 +353,47 @@ impl FuncaoNativa {
         FuncaoNativa::Agrupe,
         FuncaoNativa::Pergunte,
         FuncaoNativa::Encontre,
+        FuncaoNativa::Trate,
+        FuncaoNativa::Complete,
+        FuncaoNativa::Filtre,
+        FuncaoNativa::Escolha,
+        FuncaoNativa::Inclua,
+        FuncaoNativa::Ordene,
+        FuncaoNativa::Junte,
+        FuncaoNativa::Resuma,
+        FuncaoNativa::Calcule,
+        FuncaoNativa::Compare,
+        FuncaoNativa::Mostre,
+        FuncaoNativa::Exporte,
+        FuncaoNativa::Rode,
     ];
 
     /// Functions that wait for a file or for the network.
     pub fn espera(self) -> bool {
         use FuncaoNativa::*;
-        matches!(self, Leia | Abra | Pergunte | Encontre)
+        matches!(self, Leia | Abra | Pergunte | Encontre | Rode)
+    }
+
+    /// Words for tables, newer than the others. A function of the person with the same
+    /// name is used in their place, so older programs keep working.
+    pub fn cede_o_nome(self) -> bool {
+        use FuncaoNativa::*;
+        matches!(
+            self,
+            Trate
+                | Complete
+                | Filtre
+                | Escolha
+                | Inclua
+                | Ordene
+                | Junte
+                | Resuma
+                | Calcule
+                | Compare
+                | Mostre
+                | Exporte
+                | Rode
+        )
     }
 
     /// Canonical spelling in `idioma`.
@@ -356,6 +417,19 @@ impl FuncaoNativa {
             FuncaoNativa::Agrupe => ("agrupe", "group", "agrupa"),
             FuncaoNativa::Pergunte => ("pergunte", "ask", "pregunta"),
             FuncaoNativa::Encontre => ("encontre", "find", "encuentra"),
+            FuncaoNativa::Trate => ("trate", "clean", "trata"),
+            FuncaoNativa::Complete => ("complete", "fill", "completa"),
+            FuncaoNativa::Filtre => ("filtre", "filter", "filtra"),
+            FuncaoNativa::Escolha => ("escolha", "choose", "elige"),
+            FuncaoNativa::Inclua => ("inclua", "include", "incluye"),
+            FuncaoNativa::Ordene => ("ordene", "sort", "ordena"),
+            FuncaoNativa::Junte => ("junte", "join", "une"),
+            FuncaoNativa::Resuma => ("resuma", "summarize", "resume"),
+            FuncaoNativa::Calcule => ("calcule", "calculate", "calcula"),
+            FuncaoNativa::Compare => ("compare", "compare", "compara"),
+            FuncaoNativa::Mostre => ("mostre", "show", "muestra"),
+            FuncaoNativa::Exporte => ("exporte", "export", "exporta"),
+            FuncaoNativa::Rode => ("rode", "run", "ejecuta"),
         };
         match idioma {
             Idioma::Pt => pt,

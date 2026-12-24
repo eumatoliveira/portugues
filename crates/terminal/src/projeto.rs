@@ -192,16 +192,21 @@ impl Projeto {
         Ok(saida)
     }
 
-    /// Lists the tables and texts that `abra` can read.
-    pub fn tabelas(&self) -> io::Result<Vec<PathBuf>> {
+    /// Lists the files that `abra` and `rode` can use. Tables and texts are all listed.
+    /// JSON, Python and R files may hold passwords: only the ones named in the code are listed.
+    pub fn tabelas(&self, citado: impl Fn(&str) -> bool) -> io::Result<Vec<PathBuf>> {
         let mut saida = Vec::new();
         listar(
             &self.raiz,
             Path::new(""),
             self.tem_config,
-            &[".csv", ".txt"],
+            &[".csv", ".txt", ".json", ".py", ".R", ".r"],
             &mut saida,
         )?;
+        saida.retain(|p| {
+            let nome = p.to_string_lossy().replace('\\', "/");
+            nome.ends_with(".csv") || nome.ends_with(".txt") || citado(&nome)
+        });
         saida.sort();
         Ok(saida)
     }
@@ -252,7 +257,7 @@ fn listar(
         let tipo = entrada.file_type()?;
         if tipo.is_dir() {
             let pular = nome.starts_with('.')
-                || ["output", "gerado", "node_modules", "target"].contains(&nome.as_str());
+                || ["output", "gerado", "node_modules", "target", "venv"].contains(&nome.as_str());
             if fundo && !pular {
                 listar(raiz, &pasta.join(&nome), fundo, fins, saida)?;
             }

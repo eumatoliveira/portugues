@@ -55,9 +55,24 @@ São escolhas deste projeto, sem fonte: chamadas sem parênteses, `repita 3 veze
 | Ollama: local por padrão e modelos na nuvem | https://docs.ollama.com/faq |
 | Procurar textos antes de perguntar (RAG) | https://docs.langchain.com/oss/python/langchain/rag |
 
-Também foram lidas páginas de introdução de PyTorch, Keras, XGBoost, pandas e NumPy, mas nada delas está dentro da linguagem. **Não foram lidos:** R, Julia, CUDA, JAX, TensorFlow, MLX, LightGBM, CatBoost, Polars, SciPy, Statsmodels, CrewAI, AutoGen, LangGraph, LlamaIndex, OpenCV, YOLO, spaCy, NLTK, Pinecone, Milvus, Chroma, Weights & Biases e DVC.
+Também foram lidas páginas de introdução de PyTorch, Keras, XGBoost e NumPy, mas nada delas está dentro da linguagem. **Não foram lidos:** Julia, CUDA, JAX, TensorFlow, MLX, LightGBM, CatBoost, Polars, CrewAI, AutoGen, LangGraph, LlamaIndex, OpenCV, YOLO, spaCy, NLTK, Pinecone, Milvus, Chroma, Weights & Biases e DVC.
 
 `pergunte` foi testado com um modelo real no computador (Gemma, pelo `llama-server`) e com servidores falsos. OpenCode 2.5.1 e Codex 0.130.0 foram testados no Windows contra uma IA falsa, para ver o que enviam: com o bloqueio, o OpenCode manda só a pergunta e nenhuma ferramenta; o Codex mantém `view_image`, `update_plan` e `request_user_input`. **Não foram testados com uma conta real:** OpenRouter, OpenCode Zen, OpenAI, Claude, Gemini e as assinaturas.
+
+## De onde vem o trabalho com dados
+
+| Decisão | Fonte lida |
+|---|---|
+| Marcas de valor vazio, resumo, união e grupos | https://pandas.pydata.org/docs/reference/ (`read_csv`, `describe`, `merge`, `groupby`) |
+| Nomes simples para cada ação da tabela | https://dplyr.tidyverse.org/, https://tidyr.tidyverse.org/ |
+| `compare`: teste t de Welch | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html e a ajuda de `t.test` do R |
+| 25%, 50% e 75% (tipo 7) e correlação | Ajuda de `quantile` do R e https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html |
+| `rode`: opções do Python e `.venv` | https://docs.python.org/3/using/cmdline.html, https://docs.python.org/3/library/venv.html |
+| Tela em passos, com o código à vista | https://research.google.com/colaboratory/faq.html, LLaMA-Factory e Orange |
+| Busca de conjuntos públicos | https://huggingface.co/docs/hub/api |
+| População e estados | https://api.worldbank.org/v2/ e https://servicodados.ibge.gov.br/api/v1/localidades/estados (respostas conferidas; a página de documentação do IBGE não abriu) |
+
+A tela não treina modelos de linguagem, ao contrário do LLaMA-Factory, e não usa o Google Colab: tudo roda no computador. Os resultados de `compare` foram conferidos com uma conta independente em Python. O pandas foi testado no Windows. SciPy, statsmodels e scikit-learn não foram testados com `rode`. O R é testado só no GitHub, em Linux.
 
 ## De onde vêm as funções do painel
 

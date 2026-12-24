@@ -1,0 +1,13 @@
+idioma português
+
+// Limpa uma tabela, organiza e tira as médias.
+bruto = abra "vendas.csv"
+limpo = trate bruto
+dados = complete limpo "valor"
+dados = ordene dados "valor" "decrescente"
+
+mostre dados
+mostre resuma dados "cidade"
+escreva calcule "média" dados "valor"
+
+exporte "vendas limpas.csv" dados

@@ -83,7 +83,11 @@ pub fn gerar(projeto: &Projeto, saida: Option<&Path>) -> Result<Resultado, Strin
     for relativo in lista {
         arquivos.push(r.compilar(projeto, relativo, &anteriores, &mut donos)?);
     }
-    for tabela in projeto.tabelas().unwrap_or_default() {
+    let citado = |nome: &str| {
+        let nome = format!("\"{nome}\"");
+        arquivos.iter().any(|a| a.fonte.contains(&nome))
+    };
+    for tabela in projeto.tabelas(citado).unwrap_or_default() {
         r.copiar(&projeto.raiz, &tabela)
             .map_err(|e| format!("Não foi possível copiar `{}`: {e}", tabela.display()))?;
     }
@@ -247,11 +251,16 @@ impl Repositorio {
         let tem = |d: Destino| arquivos.iter().any(|a| a.destino == d);
         let nucleo = include_str!("modelos/nucleo.mjs");
         let ia = include_str!("modelos/ia.mjs");
+        let dados = include_str!("modelos/dados.mjs");
         self.gravar("src/servidor.mjs", include_str!("modelos/servidor.mjs"))?;
         self.gravar("public/estilo.css", include_str!("modelos/estilo.css"))?;
         if arquivos.iter().any(|a| a.destino != Destino::Web) {
             self.gravar("src/runtime/nucleo.mjs", nucleo)?;
             self.gravar("src/runtime/ia.mjs", ia)?;
+            self.gravar("src/runtime/dados.mjs", dados)?;
+            self.gravar("src/runtime/pontes.mjs", include_str!("modelos/pontes.mjs"))?;
+            self.gravar("src/runtime/ponte.py", include_str!("modelos/ponte.py"))?;
+            self.gravar("src/runtime/ponte.R", include_str!("modelos/ponte.R"))?;
             self.gravar(
                 "src/runtime/ia-conexao.mjs",
                 include_str!("modelos/ia-conexao.mjs"),
@@ -268,6 +277,7 @@ impl Repositorio {
         if tem(Destino::Web) {
             self.gravar("public/runtime/nucleo.mjs", nucleo)?;
             self.gravar("public/runtime/ia.mjs", ia)?;
+            self.gravar("public/runtime/dados.mjs", dados)?;
             self.gravar(
                 "public/runtime/pagina.mjs",
                 include_str!("modelos/pagina.mjs"),

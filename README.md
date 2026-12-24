@@ -20,6 +20,16 @@
   <a href="https://vscode.dev/redirect?url=vscode%3A%2F%2Fvscode.git%2Fclone%3Furl%3Dhttps%253A%252F%252Fgithub.com%252Feumatoliveira%252Fportugues.git"><img src="docs/imagens/botao-vscode.svg" width="300" alt="Clonar no VS Code / Clone in VS Code / Clonar en VS Code"></a>
 </p>
 
+<p align="center">
+  <a href="https://hits.sh/github.com/eumatoliveira/portugues/"><img src="https://hits.sh/github.com/eumatoliveira/portugues.svg?label=visualiza%C3%A7%C3%B5es%20%2F%20views&color=0B6E3A" alt="Número de visualizações desta página"></a>
+</p>
+
+O número mostra quantas vezes esta página foi aberta, contado pelo hits.sh. A mesma pessoa pode contar mais de uma vez.
+
+*The number shows how many times this page was opened, counted by hits.sh. The same person can count more than once.*
+
+*El número muestra cuántas veces se abrió esta página, contado por hits.sh. La misma persona puede contar más de una vez.*
+
 O botão verde baixa o projeto em ZIP. O amarelo abre o VS Code, pergunta em qual pasta salvar e faz o `git clone`. Para o amarelo, instale antes o [VS Code](https://code.visualstudio.com/download) e o [Git](https://git-scm.com/downloads).
 
 *The green button downloads the project as a ZIP. The yellow one opens VS Code, asks which folder to save in and runs `git clone`. For the yellow one, first install [VS Code](https://code.visualstudio.com/download) and [Git](https://git-scm.com/downloads).*
@@ -176,6 +186,51 @@ Não faz redes neurais, imagens nem treino de modelos de linguagem.
 
 *No hace redes neuronales, imágenes ni entrenamiento de modelos de lenguaje.*
 
+## Dados, Python e R / Data, Python and R / Datos, Python y R
+
+A linguagem limpa, organiza e resume tabelas. O arquivo original não muda.
+
+*The language cleans, organizes and summarizes tables. The original file does not change.*
+
+*El lenguaje limpia, organiza y resume tablas. El archivo original no cambia.*
+
+```text
+bruto = abra "vendas.csv"
+dados = trate bruto
+mostre resuma dados "cidade"
+escreva calcule "média" dados "valor"
+```
+
+```text
+language english
+
+raw = open "sales.csv"
+data = clean raw
+show summarize data "city"
+print calculate "mean" data "amount"
+```
+
+```text
+idioma español
+
+bruto = abre "ventas.csv"
+datos = trata bruto
+muestra resume datos "ciudad"
+escribe calcula "promedio" datos "valor"
+```
+
+Para o que a linguagem não faz, use Python (com pandas, SciPy, statsmodels ou scikit-learn) ou R: `escreva rode "analise.py" dados`. Você instala o Python, o R e as bibliotecas. A linguagem não instala nada sozinha.
+
+*For what the language does not do, use Python (with pandas, SciPy, statsmodels or scikit-learn) or R: `print run "analysis.py" data`. You install Python, R and the libraries. The language never installs anything by itself.*
+
+*Para lo que el lenguaje no hace, usa Python (con pandas, SciPy, statsmodels o scikit-learn) o R: `escribe ejecuta "analisis.py" datos`. Tú instalas Python, R y las bibliotecas. El lenguaje no instala nada solo.*
+
+Sem escrever código, abra **Dados e treino** no painel. Lá você busca tabelas públicas, limpa, treina um modelo e guarda tudo como um programa `.ptg`.
+
+*Without writing code, open **Dados e treino** (data and training) in the panel. There you find public tables, clean them, train a model and keep it all as a `.ptg` program.*
+
+*Sin escribir código, abre **Dados e treino** (datos y entrenamiento) en el panel. Allí buscas tablas públicas, las limpias, entrenas un modelo y guardas todo como un programa `.ptg`.*
+
 ## Como começar / Getting started / Cómo empezar
 
 Funciona em Mac, Linux e Windows. Você precisa do [Node.js](https://nodejs.org) 22.13 ou mais novo.
@@ -261,6 +316,9 @@ O painel é uma página que roda só no seu computador. Nele você pode:
 - compilar, desligar e desinstalar;<br>
   *build, turn off and uninstall;*<br>
   *compilar, apagar y desinstalar;*
+- buscar e limpar tabelas, treinar modelos e guardar como programa;<br>
+  *find and clean tables, train models and keep them as a program;*<br>
+  *buscar y limpiar tablas, entrenar modelos y guardarlos como programa;*
 - escolher qual IA usar e ver o que sai do computador;<br>
   *choose which AI to use and see what leaves the computer;*<br>
   *elegir qué IA usar y ver qué sale de la computadora;*
@@ -364,6 +422,114 @@ Para mudar o compilador, use `cargo test --workspace`.
 *To change the compiler, use `cargo test --workspace`.*
 
 *Para cambiar el compilador, usa `cargo test --workspace`.*
+
+## Investir e divulgar / Invest and promote / Invertir y divulgar
+
+**Para divulgar**, qualquer pessoa pode:
+
+***To promote it**, anyone can:*
+
+***Para divulgarlo**, cualquier persona puede:*
+
+- dar uma estrela aqui no GitHub e compartilhar o [vídeo](https://portugues-docs.vercel.app/assets/ads-portugues.mp4) e o [site](https://portugues-docs.vercel.app);<br>
+  *give it a star here on GitHub and share the [video](https://portugues-docs.vercel.app/assets/ads-portugues.mp4) and the [site](https://portugues-docs.vercel.app);*<br>
+  *dar una estrella aquí en GitHub y compartir el [video](https://portugues-docs.vercel.app/assets/ads-portugues.mp4) y el [sitio](https://portugues-docs.vercel.app);*
+- apresentar o projeto a escolas, universidades, empresas e grupos de pessoas neurodivergentes.<br>
+  *introduce the project to schools, universities, companies and groups of neurodivergent people.*<br>
+  *presentar el proyecto a escuelas, universidades, empresas y grupos de personas neurodivergentes.*
+
+**Um investidor ou uma instituição** também pode:
+
+***An investor or an institution** can also:*
+
+***Un inversor o una institución** también puede:*
+
+- investir no projeto ou patrocinar o código aberto;<br>
+  *invest in the project or sponsor the open source code;*<br>
+  *invertir en el proyecto o patrocinar el código abierto;*
+- pagar bolsas para testar a linguagem com pessoas. É o que a pesquisa precisa para medir se ela ajuda;<br>
+  *fund grants to test the language with people. This is what the research needs to measure whether it helps;*<br>
+  *financiar becas para probar el lenguaje con personas. Es lo que la investigación necesita para medir si ayuda;*
+- fazer parcerias com escolas, universidades e empresas.<br>
+  *set up partnerships with schools, universities and companies.*<br>
+  *hacer alianzas con escuelas, universidades y empresas.*
+
+Fale com o Matheus pelo [LinkedIn](https://www.linkedin.com/in/matheus-ai-pm/) ou pela [página de contato](https://portugues-docs.vercel.app/#contato-investidores). O projeto é uma pesquisa em teste e não promete retorno financeiro.
+
+*Talk to Matheus on [LinkedIn](https://www.linkedin.com/in/matheus-ai-pm/) or through the [contact page](https://portugues-docs.vercel.app/#contato-investidores). The project is research still being tested and does not promise a financial return.*
+
+*Habla con Matheus por [LinkedIn](https://www.linkedin.com/in/matheus-ai-pm/) o por la [página de contacto](https://portugues-docs.vercel.app/#contato-investidores). El proyecto es una investigación en prueba y no promete retorno financiero.*
+
+## Como contribuir / How to contribute / Cómo contribuir
+
+A linguagem é feita com base em pesquisas. Por isso, o Matheus escolhe quem vai contribuir e avalia cada mudança. Peça antes de escrever código.
+
+*The language is built on research. That is why Matheus chooses who will contribute and reviews every change. Ask before you write code.*
+
+*El lenguaje se basa en investigaciones. Por eso, Matheus elige quién va a contribuir y evalúa cada cambio. Pide antes de escribir código.*
+
+1. **Peça.** Abra um [pedido para contribuir](https://github.com/eumatoliveira/portugues/issues/new?template=quero-contribuir.yml). Diga o que quer mudar, quem isso ajuda e em que você se baseia.
+
+   ***Ask.** Open a [request to contribute](https://github.com/eumatoliveira/portugues/issues/new?template=quero-contribuir.yml). Say what you want to change, who it helps and what it is based on.*
+
+   ***Pide.** Abre un [pedido para contribuir](https://github.com/eumatoliveira/portugues/issues/new?template=quero-contribuir.yml). Di qué quieres cambiar, a quién ayuda y en qué te basas.*
+
+2. **Espere a resposta.** O Matheus responde no próprio pedido se você pode começar.
+
+   ***Wait for the answer.** Matheus replies in the request itself, saying whether you can start.*
+
+   ***Espera la respuesta.** Matheus responde en el mismo pedido si puedes empezar.*
+
+3. **Faça a sua cópia.** Clique em **Fork** no GitHub, baixe a cópia e crie um ramo:
+
+   ***Make your copy.** Click **Fork** on GitHub, download the copy and create a branch:*
+
+   ***Haz tu copia.** Haz clic en **Fork** en GitHub, descarga la copia y crea una rama:*
+
+   ```powershell
+   git switch -c minha-ideia
+   ```
+
+4. **Mude e teste.** Faça uma mudança pequena por vez e rode:
+
+   ***Change and test.** Make one small change at a time and run:*
+
+   ***Cambia y prueba.** Haz un cambio pequeño por vez y ejecuta:*
+
+   ```powershell
+   cargo test --workspace
+   ```
+
+5. **Envie.** Mande o ramo para a sua cópia e abra um **pull request** para o ramo `main`. Escreva nele o número do pedido.
+
+   ***Send it.** Push the branch to your copy and open a **pull request** to the `main` branch. Write the number of the request in it.*
+
+   ***Envía.** Sube la rama a tu copia y abre un **pull request** hacia la rama `main`. Escribe en él el número del pedido.*
+
+6. **Avaliação.** Os testes rodam no GitHub e o Matheus lê a mudança. Ele pode aceitar, pedir ajustes ou recusar. Se aceitar, é ele quem faz o **merge**, que junta a sua mudança ao projeto.
+
+   ***Review.** The tests run on GitHub and Matheus reads the change. He can accept it, ask for adjustments or decline it. If he accepts, he does the **merge**, which adds your change to the project.*
+
+   ***Evaluación.** Las pruebas se ejecutan en GitHub y Matheus lee el cambio. Puede aceptarlo, pedir ajustes o rechazarlo. Si lo acepta, él hace el **merge**, que une tu cambio al proyecto.*
+
+**O que é avaliado**
+
+***What is reviewed***
+
+***Qué se evalúa***
+
+| Para quem<br>*For whom*<br>*Para quién* | A pergunta<br>*The question*<br>*La pregunta* |
+|---|---|
+| Pessoas neurodivergentes<br>*Neurodivergent people*<br>*Personas neurodivergentes* | A tela e o texto são claros, previsíveis e sem distração?<br>*Are the screen and the text clear, predictable and free of distraction?*<br>*¿La pantalla y el texto son claros, previsibles y sin distracción?* |
+| Pessoas com perda de memória<br>*People with memory loss*<br>*Personas con pérdida de memoria* | Dá para usar sem decorar? O próximo passo aparece na tela?<br>*Can it be used without memorizing? Is the next step on the screen?*<br>*¿Se puede usar sin memorizar? ¿El próximo paso aparece en la pantalla?* |
+| Pessoas com dificuldade em matemática<br>*People who find maths hard*<br>*Personas con dificultad en matemáticas* | Cada número vem com uma explicação simples?<br>*Does each number come with a simple explanation?*<br>*¿Cada número viene con una explicación simple?* |
+| Todos<br>*Everyone*<br>*Todos* | Há uma fonte ou um estudo? Funciona nos três idiomas? Os testes passam?<br>*Is there a source or a study? Does it work in all three languages? Do the tests pass?*<br>*¿Hay una fuente o un estudio? ¿Funciona en los tres idiomas? ¿Las pruebas pasan?* |
+
+Tudo no GitHub é público. Não conte seu diagnóstico nem dados de saúde. Você também pode ajudar sem programar: aponte um texto difícil, um erro ou uma tradução ruim.
+
+*Everything on GitHub is public. Do not share your diagnosis or health data. You can also help without coding: point out a hard text, an error or a bad translation.*
+
+*Todo en GitHub es público. No cuentes tu diagnóstico ni datos de salud. También puedes ayudar sin programar: señala un texto difícil, un error o una mala traducción.*
 
 ## Quem criou / Author / Quién lo creó
 
