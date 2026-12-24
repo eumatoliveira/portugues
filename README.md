@@ -15,6 +15,17 @@
   <a href="https://portugues-docs.vercel.app"><strong>Documentação · <em>Documentation</em> · <em>Documentación</em></strong></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/eumatoliveira/portugues/archive/refs/heads/main.zip"><img src="docs/imagens/botao-zip.svg" width="300" alt="Baixar ZIP / Download ZIP / Descargar ZIP"></a>
+  <a href="https://vscode.dev/redirect?url=vscode%3A%2F%2Fvscode.git%2Fclone%3Furl%3Dhttps%253A%252F%252Fgithub.com%252Feumatoliveira%252Fportugues.git"><img src="docs/imagens/botao-vscode.svg" width="300" alt="Clonar no VS Code / Clone in VS Code / Clonar en VS Code"></a>
+</p>
+
+O botão verde baixa o projeto em ZIP. O amarelo abre o VS Code, pergunta em qual pasta salvar e faz o `git clone`. Para o amarelo, instale antes o [VS Code](https://code.visualstudio.com/download) e o [Git](https://git-scm.com/downloads).
+
+*The green button downloads the project as a ZIP. The yellow one opens VS Code, asks which folder to save in and runs `git clone`. For the yellow one, first install [VS Code](https://code.visualstudio.com/download) and [Git](https://git-scm.com/downloads).*
+
+*El botón verde descarga el proyecto en ZIP. El amarillo abre VS Code, pregunta en qué carpeta guardar y hace el `git clone`. Para el amarillo, instala antes [VS Code](https://code.visualstudio.com/download) y [Git](https://git-scm.com/downloads).*
+
 Cada trecho aparece em português, depois em inglês e depois em espanhol.
 
 *Each part appears in Portuguese, then in English, then in Spanish.*
