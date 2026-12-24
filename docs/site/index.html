@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Português (.ptg) — Documentação Oficial</title>
+  <meta name="description" content="Documentação oficial da linguagem de programação Português (.ptg): guia estilo Portugol, IA sem pacotes, 3 idiomas, painel local, gráficos comparativos e referência completa.">
+  <link rel="icon" type="image/png" href="assets/bandeira.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Barra superior fixa (estilo Stripe Docs) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-btn" class="menu-btn" aria-label="Abrir menu lateral" aria-expanded="false">☰</button>
+      <a class="brand" href="#inicio">
+        <img class="brand-logo" src="assets/logo.png" alt="Logo da linguagem Português">
+        <span>Português</span>
+        <span class="badge-docs">Docs</span>
+        <span class="badge-ver">v0.4.0</span>
+      </a>
+    </div>
+
+    <div class="search-wrap" role="search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search-input" class="search-input" type="search" placeholder="Pesquisar (ex.: escreva, treine, PTG-0502)..." autocomplete="off" aria-label="Pesquisar na documentação">
+      <span class="search-kbd" aria-hidden="true">/</span>
+      <div id="search-results" class="search-results" role="region" aria-live="polite"></div>
+    </div>
+
+    <div class="topbar-right">
+      <a class="topbar-link" href="#guia-basico">Guia Portugol</a>
+      <a class="topbar-link" href="#ia">IA</a>
+      <a class="topbar-link" href="#comparativos">Comparativos</a>
+      <a class="topbar-link" href="#diagnosticos">Erros</a>
+      <a class="btn btn-primary" href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Barra lateral fixa (estilo Stripe API Reference) -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegação da documentação">
+      <div class="sidebar-group">
+        <p class="sidebar-heading">Comece já</p>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#inicio">Visão geral</a></li>
+          <li><a class="sidebar-link" href="#instalacao">Instalação e CLI</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-heading">Guia estilo Portugol</p>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="#guia-basico">1. Escrever e nomes</a></li>
+          <li><a class="sidebar-link" href="#guia-leitura">2. Perguntar (leia)</a></li>
+          <li><a class="sidebar-link" href="#guia-decidir">3. Decidir (se / senão)</a></li>
+          <li><a class="sidebar-link" href="#guia-repetir">4. Repetir (laços)</a></li>
+          <li><a class="sidebar-link" href="#guia-listas">5. Listas e funções</a></li>
+          <li><a class="sidebar-link" href="#guia-dados">6. Guardar dados</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-heading">Sistemas e IA</p>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="#destinos">Páginas, API, Webhook e MCP</a></li>
+          <li><a class="sidebar-link" href="#ia">Inteligência Artificial <span class="sidebar-tag">Zero deps</span></a></li>
+          <li><a class="sidebar-link" href="#painel-vscode">Painel e VS Code</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-heading">Referência</p>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="#comparativos">Comparativos e Gráficos</a></li>
+          <li><a class="sidebar-link" href="#idiomas">3 Idiomas e Forma Interna</a></li>
+          <li><a class="sidebar-link" href="#funcoes">Funções Prontas</a></li>
+          <li><a class="sidebar-link" href="#diagnosticos">Erros (PTG-XXXX)</a></li>
+        </ul>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <main class="main">
+      <!-- HERO (Estilo Stripe Docs) -->
+      <section id="inicio" class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <img class="hero-flag" src="assets/bandeira.png" alt="Bandeira do Brasil">
+              <span>Projeto de pesquisa em acessibilidade • MIT / Apache-2.0</span>
+            </div>
+            <h1>Programe em <span>Português</span>, sem chaves, vírgulas ou ponto e vírgula.</h1>
+            <p class="hero-lead">
+              A linguagem <strong>Português (<code>.ptg</code>)</strong> foi criada para tornar a programação mais simples para pessoas neurodivergentes, pessoas com esquecimento e quem está começando. Você escreve em português simples e o compilador em Rust gera JavaScript pronto para terminal, páginas, APIs, webhooks e MCP.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#instalacao">Começar em 3 passos →</a>
+              <a class="btn btn-yellow" href="#guia-basico">Ler guia estilo Portugol</a>
+              <a class="btn btn-outline" href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
+            </div>
+            <div class="hero-meta">
+              <span><strong>Compilador:</strong> Rust (<code>ptg 0.4.0</code>)</span>
+              <span><strong>Extensão VS Code:</strong> <code>0.7.0</code></span>
+              <span><strong>Requisito:</strong> Node.js 22.13+ (WSL no Windows)</span>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <div class="hero-card-brand">
+                <img src="assets/logo.png" alt="Logo Português">
+                <span>Início rápido no terminal</span>
+              </div>
+              <span class="hero-card-pill">Sem playground web</span>
+            </div>
+            <div class="hero-card-body">
+              <p>O código roda direto no seu computador, controlado pelo comando <code>ptg</code> ou pelo painel local em <code>127.0.0.1</code>.</p>
+              <div id="hero-cmds" class="cmd-box"><span class="prompt">$ </span>npm install -g ./pacotes/npm
+<span class="prompt">$ </span>ptg novo meu-projeto
+<span class="prompt">$ </span>ptg painel</div>
+              <button class="btn btn-outline" style="width:100%;" data-copy-target="hero-cmds">Copiar comandos de início</button>
+              <div class="hero-card-links">
+                <a class="quick-tile" href="#comparativos">Ver gráficos comparativos →</a>
+                <a class="quick-tile" href="#ia">IA sem instalar pacotes →</a>
+                <a class="quick-tile" href="#idiomas">Tabela PT / EN / ES →</a>
+                <a class="quick-tile" href="#diagnosticos">Catálogo PTG-XXXX →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Faixa de 3 cards (Stripe Docs) -->
+      <div class="overview-strip">
+        <div class="overview-card">
+          <h3>Sintaxe limpa estilo Portugol</h3>
+          <p>Sem <code>{ }</code>, <code>;</code>, <code>,</code> ou <code>:</code>. O recuo de 4 espaços marca cada bloco, e acentos são opcionais nas palavras da linguagem.</p>
+          <a href="#guia-basico">Explorar o guia →</a>
+        </div>
+        <div class="overview-card accent-yellow">
+          <h3>IA embutida sem pacotes</h3>
+          <p>Use <code>abra</code>, <code>treine</code>, <code>preveja</code>, <code>acerto</code>, <code>agrupe</code>, <code>pergunte</code> e <code>encontre</code> direto no arquivo <code>.ptg</code>.</p>
+          <a href="#ia">Ver comandos de IA →</a>
+        </div>
+        <div class="overview-card">
+          <h3>5 destinos em um só compilador</h3>
+          <p>O final do arquivo define o que nasce em <code>output/&lt;projeto&gt;</code>: terminal, página web, API REST, webhook assinado ou ferramenta MCP.</p>
+          <a href="#destinos">Ver destinos suportados →</a>
+        </div>
+      </div>
+
+      <!-- SEÇÃO: INSTALAÇÃO -->
+      <section id="instalacao" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Comece já</span>
+            <h2>Instalação e comandos do terminal</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>Você precisa do <strong>Node.js 22.13 ou mais novo</strong>. No Windows, o compilador <code>ptg</code> roda dentro do <strong>WSL com Ubuntu</strong> (ex.: Ubuntu-24.04) e executa seus programas usando o Node.js do próprio Windows.</p>
+            <ol>
+              <li>Clone o repositório do GitHub: <code>git clone https://github.com/eumatoliveira/portugues.git</code></li>
+              <li>Entre na pasta e instale globalmente: <code>npm install -g ./pacotes/npm</code></li>
+              <li>Crie um projeto novo com <code>ptg novo meu-projeto</code> e abra o painel com <code>ptg painel</code>.</li>
+            </ol>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Comando</th><th>O que faz</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>ptg novo meu-projeto</code></td><td>Cria a pasta do projeto com arquivo inicial e <code>portugues.toml</code></td></tr>
+                  <tr><td><code>ptg executar ola.ptg</code></td><td>Compila e executa um programa de terminal</td></tr>
+                  <tr><td><code>ptg compilar</code></td><td>Atualiza o repositório gerado em <code>output/&lt;projeto&gt;</code></td></tr>
+                  <tr><td><code>ptg observar</code></td><td>Recompila automaticamente a cada arquivo salvo</td></tr>
+                  <tr><td><code>ptg verificar</code></td><td>Mostra erros e avisos <code>PTG-XXXX</code> sem rodar o código</td></tr>
+                  <tr><td><code>ptg traduzir ola.ptg --para en</code></td><td>Traduz o arquivo entre português, inglês e espanhol</td></tr>
+                  <tr><td><code>ptg painel</code></td><td>Abre o painel local em <code>127.0.0.1</code> para gerenciar projetos</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-yellow">
+              <strong>Nota honesta de pesquisa</strong>
+              A linguagem está em teste (<code>v0.4.0</code>). Os benefícios para pessoas neurodivergentes, com esquecimento ou iniciantes são o objetivo da pesquisa e ainda não foram medidos em estudo formal.
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span class="code-label">terminal • PowerShell / Bash</span>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <div class="code-panel active">
+<pre><code><span class="cm">// 1. Baixar e instalar o comando ptg</span>
+git clone https://github.com/eumatoliveira/portugues.git
+cd portugues
+npm install -g ./pacotes/npm
+
+<span class="cm">// 2. Criar e rodar seu primeiro programa</span>
+ptg novo meu-app
+cd meu-app
+ptg executar ola.ptg
+
+<span class="cm">// 3. Abrir o painel local (sem dependências npm)</span>
+ptg painel</code></pre>
+            </div>
+            <div class="code-output">
+              <span class="code-output-label">Estrutura gerada em output/meu-app</span><br>
+              output/meu-app/<br>
+              ├── interno/        (cópia automática em inglês)<br>
+              ├── package.json    (seu — adicione pacotes npm)<br>
+              └── Dockerfile      (pronto para rodar em contêiner)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 1: GUIA BÁSICO -->
+      <section id="guia-basico" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Guia estilo Portugol • Parte 1</span>
+            <h2>1. Escrever e guardar nomes</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>Cada parte do guia cabe em uma tela e pode ser lida em qualquer ordem. Para guardar um valor, basta escrever <code>nome = valor</code> — não é preciso declarar tipo nem usar <code>variável</code> ou <code>constante</code> (embora continuem aceitos).</p>
+            <ul>
+              <li><code>escreva "texto"</code> mostra uma mensagem na tela.</li>
+              <li>Dentro de aspas, <code>{nome}</code> ou <code>{pontos + 1}</code> insere o valor direto no texto.</li>
+              <li><code>//</code> inicia um comentário de linha e <code>/* ... */</code> um comentário de bloco.</li>
+              <li><strong>Acentos são opcionais</strong> nas palavras da linguagem: <code>função</code> e <code>funcao</code> funcionam igual.</li>
+            </ul>
+            <div class="callout callout-green">
+              <strong>Números decimais sem surpresa</strong>
+              O resultado de contas é arredondado para 15 algarismos. Por isso, <code>0.1 + 0.2 == 0.3</code> é <code>verdadeiro</code> em Português.
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <div class="code-tabs" role="tablist">
+                <button class="code-tab active" data-tab="pt" role="tab" aria-selected="true">Português</button>
+                <button class="code-tab" data-tab="en" role="tab" aria-selected="false">English</button>
+                <button class="code-tab" data-tab="es" role="tab" aria-selected="false">Español</button>
+                <button class="code-tab" data-tab="int" role="tab" aria-selected="false">Forma interna</button>
+              </div>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <div class="code-panel active" data-panel="pt">
+<pre><code><span class="cm">// Primeiro programa em Português</span>
+<span class="bi">escreva</span> <span class="st">"Olá!"</span>
+<span class="dc">nome</span> <span class="op">=</span> <span class="st">"Ana"</span>
+<span class="dc">pontos</span> <span class="op">=</span> <span class="nm">0</span>
+pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="nm">1</span>
+<span class="bi">escreva</span> <span class="st">"{nome} tem {pontos} ponto"</span></code></pre>
+            </div>
+            <div class="code-panel" data-panel="en">
+<pre><code><span class="kw">language</span> english
+
+<span class="bi">print</span> <span class="st">"Hello!"</span>
+<span class="dc">nome</span> <span class="op">=</span> <span class="st">"Ana"</span>
+<span class="dc">pontos</span> <span class="op">=</span> <span class="nm">0</span>
+pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="nm">1</span>
+<span class="bi">print</span> <span class="st">"{nome} tem {pontos} ponto"</span></code></pre>
+            </div>
+            <div class="code-panel" data-panel="es">
+<pre><code><span class="kw">idioma</span> español
+
+<span class="bi">escribe</span> <span class="st">"¡Hola!"</span>
+<span class="dc">nome</span> <span class="op">=</span> <span class="st">"Ana"</span>
+<span class="dc">pontos</span> <span class="op">=</span> <span class="nm">0</span>
+pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="nm">1</span>
+<span class="bi">escribe</span> <span class="st">"{nome} tem {pontos} ponto"</span></code></pre>
+            </div>
+            <div class="code-panel" data-panel="int">
+<pre><code><span class="cm">// Gerado automaticamente em output/&lt;projeto&gt;/interno</span>
+<span class="kw">language</span> english
+<span class="bi">print</span>(<span class="st">"Olá!"</span>)
+<span class="dc">nome</span> <span class="op">=</span> <span class="st">"Ana"</span>
+<span class="dc">pontos</span> <span class="op">=</span> <span class="nm">0</span>
+pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="nm">1</span>
+<span class="bi">print</span>(<span class="st">"{nome} tem {pontos} ponto"</span>)</code></pre>
+            </div>
+            <div class="code-output">
+              <span class="code-output-label">Saída com ptg executar</span><br>
+              Olá!<br>
+              Ana tem 1 ponto
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2: PERGUNTAR -->
+      <section id="guia-leitura" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Guia estilo Portugol • Parte 2</span>
+            <h2>2. Perguntar ao usuário</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>Para ler dados digitados no terminal, use <code>leia</code>. Ele mostra a pergunta e espera a resposta.</p>
+            <ul>
+              <li><code>leia "Pergunta"</code> devolve um <strong>Texto</strong>.</li>
+              <li><code>leia número "Pergunta"</code> já converte a resposta para <strong>Número</strong>.</li>
+              <li>Se o texto digitado não for um número, o programa aponta a linha exata com o código <code>PTG-0505</code>.</li>
+            </ul>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <div class="code-tabs" role="tablist">
+                <button class="code-tab active" data-tab="pt" role="tab" aria-selected="true">Português</button>
+                <button class="code-tab" data-tab="int" role="tab" aria-selected="false">Forma interna</button>
+              </div>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <div class="code-panel active" data-panel="pt">
+<pre><code><span class="dc">nome</span> <span class="op">=</span> <span class="bi">leia</span> <span class="st">"Qual é o seu nome?"</span>
+<span class="dc">idade</span> <span class="op">=</span> <span class="bi">leia</span> <span class="bi">número</span> <span class="st">"Quantos anos você tem?"</span>
+<span class="bi">escreva</span> <span class="st">"Olá, {nome}! Em 5 anos você terá {idade + 5}."</span></code></pre>
+            </div>
+            <div class="code-panel" data-panel="int">
+<pre><code><span class="dc">nome</span> <span class="op">=</span> <span class="bi">read</span>(<span class="st">"Qual é o seu nome?"</span>)
+<span class="dc">idade</span> <span class="op">=</span> <span class="bi">number</span>(<span class="bi">read</span>(<span class="st">"Quantos anos você tem?"</span>))
+<span class="bi">print</span>(<span class="st">"Olá, {nome}! Em 5 anos você terá {idade + 5}."</span>)</code></pre>
+            </div>
+            <div class="code-output">
+              <span class="code-output-label">Exemplo de execução</span><br>
+              Qual é o seu nome? Matheus<br>
+              Quantos anos você tem? 28<br>
+              Olá, Matheus! Em 5 anos você terá 33.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: DECIDIR -->
+      <section id="guia-decidir" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Guia estilo Portugol • Parte 3</span>
+            <h2>3. Decidir (se, senão se, senão)</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>Use <strong>4 espaços</strong> no começo da linha para mostrar o que pertence ao bloco. Não existe <code>{</code>, <code>}</code> nem <code>:</code>.</p>
+            <ul>
+              <li>Dentro de <code>se</code> e <code>enquanto</code>, um único <code>=</code> compara igualdade (<code>==</code> também funciona).</li>
+              <li>Operadores de comparação: <code>=</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>.</li>
+              <li>Conectivos lógicos em palavras: <code>e</code>, <code>ou</code>, <code>não</code>.</li>
+              <li>Condições exigem <code>verdadeiro</code> ou <code>falso</code>: <code>0</code> e <code>""</code> não valem como falso.</li>
+            </ul>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <div class="code-tabs" role="tablist">
+                <button class="code-tab active" data-tab="pt" role="tab" aria-selected="true">Português</button>
+                <button class="code-tab" data-tab="en" role="tab" aria-selected="false">English</button>
+                <button class="code-tab" data-tab="es" role="tab" aria-selected="false">Español</button>
+              </div>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <div class="code-panel active" data-panel="pt">
+<pre><code><span class="dc">idade</span> <span class="op">=</span> <span class="nm">18</span>
+
+<span class="kw">se</span> idade <span class="op">=</span> <span class="nm">18</span>
+    <span class="bi">escreva</span> <span class="st">"Acabou de virar adulto"</span>
+<span class="kw">senão se</span> idade <span class="op">&gt;</span> <span class="nm">18</span>
+    <span class="bi">escreva</span> <span class="st">"Adulto"</span>
+<span class="kw">senão</span>
+    <span class="bi">escreva</span> <span class="st">"Menor de idade"</span></code></pre>
+            </div>
+            <div class="code-panel" data-panel="en">
+<pre><code><span class="kw">language</span> english
+<span class="dc">idade</span> <span class="op">=</span> <span class="nm">18</span>
+
+<span class="kw">if</span> idade <span class="op">=</span> <span class="nm">18</span>
+    <span class="bi">print</span> <span class="st">"Just turned adult"</span>
+<span class="kw">else if</span> idade <span class="op">&gt;</span> <span class="nm">18</span>
+    <span class="bi">print</span> <span class="st">"Adult"</span>
+<span class="kw">else</span>
+    <span class="bi">print</span> <span class="st">"Minor"</span></code></pre>
+            </div>
+            <div class="code-panel" data-panel="es">
+<pre><code><span class="kw">idioma</span> español
+<span class="dc">idade</span> <span class="op">=</span> <span class="nm">18</span>
+
+<span class="kw">si</span> idade <span class="op">=</span> <span class="nm">18</span>
+    <span class="bi">escribe</span> <span class="st">"Recién mayor de edad"</span>
+<span class="kw">sino si</span> idade <span class="op">&gt;</span> <span class="nm">18</span>
+    <span class="bi">escribe</span> <span class="st">"Adulto"</span>
+<span class="kw">sino</span>
+    <span class="bi">escribe</span> <span class="st">"Menor de edad"</span></code></pre>
+            </div>
+            <div class="code-output">
+              <span class="code-output-label">Saída</span><br>
+              Acabou de virar adulto
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4: REPETIR -->
+      <section id="guia-repetir" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Guia estilo Portugol • Parte 4</span>
+            <h2>4. Repetir (laços)</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>Quatro formas diretas de repetir instruções, sem índices confusos:</p>
+            <ul>
+              <li><code>repita 3 vezes</code> — repete um número fixo de vezes.</li>
+              <li><code>para n em 1 até 5</code> — conta de 1 até 5 (incluindo o 5).</li>
+              <li><code>para fruta em ["uva" "manga"]</code> — percorre cada item da lista.</li>
+              <li><code>enquanto pontos &lt; 10</code> — repete enquanto a condição for verdadeira.</li>
+              <li>Use <code>pare</code> para sair do laço e <code>continue</code> para pular para a próxima volta.</li>
+            </ul>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span class="code-label">lacos.ptg</span>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <div class="code-panel active">
+<pre><code><span class="kw">repita</span> <span class="nm">3</span> <span class="kw">vezes</span>
+    <span class="bi">escreva</span> <span class="st">"Viva!"</span>
+
+<span class="kw">para</span> <span class="dc">n</span> <span class="kw">em</span> <span class="nm">1</span> <span class="kw">até</span> <span class="nm">5</span>
+    <span class="bi">escreva</span> n
+
+<span class="kw">para</span> <span class="dc">fruta</span> <span class="kw">em</span> [<span class="st">"uva"</span> <span class="st">"manga"</span>]
+    <span class="bi">escreva</span> fruta
+
+<span class="dc">pontos</span> <span class="op">=</span> <span class="nm">0</span>
+<span class="kw">enquanto</span> pontos <span class="op">&lt;</span> <span class="nm">3</span>
+    pontos <span class="op">=</span> pontos <span class="op">+</span> <span class="nm">1</span></code></pre>
+            </div>
+            <div class="code-output">
+              <span class="code-output-label">Saída</span><br>
+              Viva! (3x) • 1 2 3 4 5 • uva • manga
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5: LISTAS E FUNÇÕES -->
+      <section id="guia-listas" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Guia estilo Portugol • Parte 5</span>
+            <h2>5. Listas e funções</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <h3>Listas</h3>
+            <p>Itens dentro de <code>[ ]</code> são separados por espaço — sem vírgulas. A primeira posição é <code>0</code>.</p>
+            <ul>
+              <li><code>adicione notas 9</code> coloca o item no final da lista.</li>
+              <li><code>tamanho notas</code> devolve quantos itens existem.</li>
+            </ul>
+
+            <h3>Funções e regra dos parênteses</h3>
+            <p><strong>Quando usar parênteses?</strong> Apenas no meio de uma conta ou depois de <code>se</code> e <code>enquanto</code>. No começo da linha e depois de <code>=</code>, <code>retorne</code> ou <code>em</code>, eles são dispensáveis.</p>
+            <p>Para enviar um número negativo, mantenha o sinal colado ao número: <code>média 7 -2</code>. A escrita antiga com parênteses continua aceita para não quebrar códigos existentes.</p>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span class="code-label">funcoes.ptg</span>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <div class="code-panel active">
+<pre><code><span class="dc">notas</span> <span class="op">=</span> [<span class="nm">7</span> <span class="nm">8.5</span> <span class="nm">10</span>]
+<span class="bi">adicione</span> notas <span class="nm">9</span>
+<span class="bi">escreva</span> notas[<span class="nm">0</span>]
+<span class="bi">escreva</span> <span class="bi">tamanho</span> notas
+
+<span class="kw">função</span> <span class="fn">média</span> <span class="dc">a</span> <span class="dc">b</span>
+    <span class="kw">retorne</span> (a <span class="op">+</span> b) <span class="op">/</span> <span class="nm">2</span>
+
+<span class="bi">escreva</span> <span class="fn">média</span> <span class="nm">7</span> <span class="nm">9</span>
+
+<span class="kw">se</span> <span class="fn">média</span>(<span class="nm">7</span> <span class="nm">9</span>) <span class="op">&gt;</span> <span class="nm">5</span>
+    <span class="bi">escreva</span> <span class="st">"Passou"</span></code></pre>
+            </div>
+            <div class="code-output">
+              <span class="code-output-label">Saída</span><br>
+              7<br>
+              4<br>
+              8<br>
+              Passou
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 6: GUARDAR DADOS -->
+      <section id="guia-dados" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Guia estilo Portugol • Parte 6</span>
+            <h2>6. Guardar dados para depois</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>Salve e recupere valores sem configurar banco de dados manualmente:</p>
+            <ul>
+              <li><code>guarde "recorde" 50</code> salva o valor.</li>
+              <li><code>busque "recorde" 0</code> lê o valor salvo, ou devolve <code>0</code> se nada existir ainda.</li>
+              <li>Em programas, APIs, webhooks e MCP, tudo fica em um banco <strong>SQLite</strong> do projeto (tabela <code>dados</code>, visível na aba <strong>Tabelas</strong> do painel).</li>
+              <li>Em páginas (<code>.web.ptg</code>), os valores ficam salvos no navegador de quem usa.</li>
+            </ul>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span class="code-label">persistencia.ptg</span>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <div class="code-panel active">
+<pre><code><span class="dc">recorde</span> <span class="op">=</span> <span class="bi">busque</span> <span class="st">"recorde"</span> <span class="nm">0</span>
+<span class="bi">guarde</span> <span class="st">"recorde"</span> (recorde <span class="op">+</span> <span class="nm">10</span>)
+<span class="bi">escreva</span> <span class="bi">busque</span> <span class="st">"recorde"</span> <span class="nm">0</span></code></pre>
+            </div>
+            <div class="code-output">
+              <span class="code-output-label">Saída (1ª execução)</span><br>
+              10
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: DESTINOS -->
+      <section id="destinos" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Sistemas reais</span>
+            <h2>Páginas, APIs, Webhooks e MCP</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>O final do nome do arquivo escolhe automaticamente o tipo de sistema gerado em <code>output/&lt;projeto&gt;</code>:</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Final do arquivo</th><th>O que gera</th><th>Como chamar</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>.ptg</code></td><td>Programa de terminal</td><td><code>ptg executar arquivo.ptg</code></td></tr>
+                  <tr><td><code>.web.ptg</code></td><td>Página web com botões e campos</td><td>Aberto pelo servidor do painel</td></tr>
+                  <tr><td><code>.api.ptg</code></td><td>API HTTP com JSON</td><td><code>POST /api/&lt;arquivo&gt;/&lt;função&gt;</code></td></tr>
+                  <tr><td><code>.webhook.ptg</code></td><td>Webhook com assinatura conferida</td><td><code>POST /webhooks/&lt;arquivo&gt;/&lt;função&gt;</code> (<code>x-hub-signature-256</code>)</td></tr>
+                  <tr><td><code>.mcp.ptg</code></td><td>Ferramenta para assistentes de IA</td><td>Descoberta automática via MCP</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Em arquivos <code>.api.ptg</code>, <code>.webhook.ptg</code> e <code>.mcp.ptg</code>, o comentário logo acima da função vira a descrição oficial da rota ou ferramenta. Para webhooks, guarde a senha em <code>WEBHOOK_SEGREDO</code> na tela <strong>Variáveis</strong> do painel.</p>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <div class="code-tabs" role="tablist">
+                <button class="code-tab active" data-tab="web" role="tab" aria-selected="true">loja.web.ptg</button>
+                <button class="code-tab" data-tab="api" role="tab" aria-selected="false">contas.api.ptg</button>
+              </div>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <div class="code-panel active" data-panel="web">
+<pre><code><span class="bi">título</span> <span class="st">"Contador"</span>
+<span class="dc">total</span> <span class="op">=</span> <span class="nm">0</span>
+
+<span class="kw">função</span> <span class="fn">somar</span>
+    total <span class="op">=</span> total <span class="op">+</span> <span class="nm">1</span>
+    <span class="bi">limpe</span>
+    <span class="bi">escreva</span> total
+
+<span class="bi">botão</span> <span class="st">"Somar"</span> somar</code></pre>
+            </div>
+            <div class="code-panel" data-panel="api">
+<pre><code><span class="cm">// Calcula o desconto de um pedido</span>
+<span class="kw">função</span> <span class="fn">desconto</span> <span class="dc">valor</span> <span class="dc">taxa</span>
+    <span class="kw">retorne</span> valor <span class="op">-</span> (valor <span class="op">*</span> taxa <span class="op">/</span> <span class="nm">100</span>)</code></pre>
+            </div>
+            <div class="code-output">
+              <span class="code-output-label">Aparência</span><br>
+              Cores, fonte e animações configuráveis em portugues.toml ([aparencia]) ou no painel.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: INTELIGÊNCIA ARTIFICIAL -->
+      <section id="ia" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">IA sem pacotes</span>
+            <h2>Inteligência Artificial embutida</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>O programa aprende com tabelas e conversa com modelos de linguagem sem instalar bibliotecas externas:</p>
+            <ul>
+              <li><code>abra</code> lê <code>.csv</code>, <code>.txt</code>, URLs <code>https://</code> e conjuntos públicos do Hugging Face (<code>huggingface:scikit-learn/iris</code>, até 1000 linhas).</li>
+              <li><code>treine</code> aprende com a tabela — <strong>a última coluna é sempre a resposta</strong> (número para regressão, texto para classificação).</li>
+              <li><code>preveja</code> calcula a resposta de uma linha nova; <code>acerto</code> dá uma nota de 0 a 100 usando linhas separadas fora do treino.</li>
+              <li><code>agrupe</code> agrupa linhas parecidas; <code>encontre</code> busca até 3 textos parecidos sem precisar de IA ligada.</li>
+              <li><code>pergunte</code> conversa com o <strong>Ollama</strong> local por padrão, ou com qualquer serviço compatível com OpenAI.</li>
+            </ul>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Configuração / Limite</th><th>Valor exato</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Limite de <code>treine</code></td><td><strong>20 mil linhas</strong> e <strong>200 colunas</strong></td></tr>
+                  <tr><td>Mínimo para <code>acerto</code></td><td><strong>10 linhas</strong> ou mais</td></tr>
+                  <tr><td>Não funcionam em páginas (<code>.web.ptg</code>)</td><td><code>abra</code> e <code>pergunte</code></td></tr>
+                  <tr><td>Variáveis para serviço externo (no painel)</td><td><code>IA_ENDERECO</code> (terminado em <code>/v1</code>), <code>IA_MODELO</code>, <code>IA_CHAVE</code>, <code>IA_MODELO_BUSCA</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-yellow">
+              <strong>Uso responsável</strong>
+              Não faz redes neurais, geração de imagens nem treino de LLMs. Um modelo pode errar e repetir vieses dos dados — não use sozinho para decisões sobre pessoas, saúde ou finanças.
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <div class="code-tabs" role="tablist">
+                <button class="code-tab active" data-tab="tab" role="tab" aria-selected="true">Tabelas (CSV)</button>
+                <button class="code-tab" data-tab="llm" role="tab" aria-selected="false">LLM e Busca</button>
+              </div>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <div class="code-panel active" data-panel="tab">
+<pre><code><span class="dc">dados</span> <span class="op">=</span> <span class="bi">abra</span> <span class="st">"casas.csv"</span>
+<span class="dc">modelo</span> <span class="op">=</span> <span class="bi">treine</span> dados
+
+<span class="bi">escreva</span> <span class="bi">preveja</span> modelo [<span class="nm">75</span> <span class="nm">2</span> <span class="st">"Praia"</span>]
+<span class="bi">escreva</span> <span class="bi">acerto</span> modelo
+<span class="bi">escreva</span> <span class="bi">agrupe</span> dados <span class="nm">3</span>
+
+<span class="cm">// Salva o modelo treinado no SQLite</span>
+<span class="bi">guarde</span> <span class="st">"meu modelo"</span> modelo</code></pre>
+            </div>
+            <div class="code-panel" data-panel="llm">
+<pre><code><span class="cm">// Usa Ollama local por padrão</span>
+<span class="bi">escreva</span> <span class="bi">pergunte</span> <span class="st">"Explique o que é uma variável"</span>
+
+<span class="dc">regras</span> <span class="op">=</span> [
+    <span class="st">"A loja abre às 9 horas."</span>
+    <span class="st">"Trocas em até 7 dias."</span>
+]
+<span class="bi">escreva</span> <span class="bi">pergunte</span> <span class="st">"Que horas abre?"</span> regras
+<span class="bi">escreva</span> <span class="bi">encontre</span> <span class="st">"trocar um produto"</span> regras</code></pre>
+            </div>
+            <div class="code-output">
+              <span class="code-output-label">Reprodutibilidade</span><br>
+              O treino em modelos/ia.mjs usa semente fixa e valida o acerto apenas em linhas fora do treino.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: PAINEL E VS CODE -->
+      <section id="painel-vscode" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Ferramentas oficiais</span>
+            <h2>Painel local e Extensão do VS Code</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <h3>Painel local (<code>ptg painel</code>)</h3>
+            <p>Roda somente no seu computador (<code>127.0.0.1</code>, zero dependências npm, protegido por chave). Ele centraliza tudo:</p>
+            <ul>
+              <li>Compilar, ligar, desligar, desligar tudo e rodar dentro do Docker.</li>
+              <li>Ver gráficos de pedidos, CPU, memória, disco e saúde do projeto.</li>
+              <li>Gerenciar tabelas SQLite, rodar SQL, baixar CSV e agendar cópias diárias.</li>
+              <li>Guardar variáveis e senhas fora do código (ex.: <code>WEBHOOK_SEGREDO</code>, <code>IA_CHAVE</code>).</li>
+              <li>Editar arquivos <code>.ptg</code> com histórico de versões e testar funções.</li>
+            </ul>
+            <p><em>A agenda, os alertas e a cópia diária funcionam enquanto o painel estiver aberto.</em></p>
+          </div>
+
+          <div>
+            <h3 style="margin-top:0;">Legenda de cores do VS Code (v0.7.0)</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary); margin-top:0;">Cada cor tem um único significado nos três idiomas, sem itálico e com contraste ≥ 7:1 no escuro e ≥ 5,9:1 no claro.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Elemento</th><th>Exemplo</th><th>Escuro</th><th>Claro</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Palavras da linguagem</strong></td><td><code>se</code>, <code>função</code></td><td><span class="swatch" style="background:#FF9FD0"></span>#FF9FD0</td><td><span class="swatch" style="background:#A3195B"></span>#A3195B</td></tr>
+                  <tr><td><strong>Funções prontas</strong></td><td><code>escreva</code>, <code>treine</code></td><td><span class="swatch" style="background:#5BE7E0"></span>#5BE7E0</td><td><span class="swatch" style="background:#00615C"></span>#00615C</td></tr>
+                  <tr><td>Funções suas</td><td><code>média 7 9</code></td><td><span class="swatch" style="background:#7CC4FF"></span>#7CC4FF</td><td><span class="swatch" style="background:#0B5394"></span>#0B5394</td></tr>
+                  <tr><td>Nome criado aqui</td><td><code>total = 0</code></td><td><span class="swatch" style="background:#FFD166"></span>#FFD166</td><td><span class="swatch" style="background:#7A4B00"></span>#7A4B00</td></tr>
+                  <tr><td>Textos</td><td><code>"Olá"</code></td><td><span class="swatch" style="background:#FFB38A"></span>#FFB38A</td><td><span class="swatch" style="background:#9A3412"></span>#9A3412</td></tr>
+                  <tr><td>Números e lógicos</td><td><code>10</code>, <code>verdadeiro</code></td><td><span class="swatch" style="background:#C4B5FD"></span>#C4B5FD</td><td><span class="swatch" style="background:#5B21B6"></span>#5B21B6</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: COMPARATIVOS E GRÁFICOS SVG -->
+      <section id="comparativos" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Análise técnica</span>
+            <h2>Tabelas e gráficos comparativos</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <!-- GRÁFICO 1: Símbolos de pontuação -->
+          <div class="chart-card">
+            <h3>Símbolos de pontuação exigidos (menor é mais simples)</h3>
+            <p class="chart-sub">Contagem literal de <code>{ } ; , : ( )</code> no mesmo algoritmo (função média + <code>se</code> + laço de 3 voltas).</p>
+            <svg class="chart-svg" viewBox="0 0 500 220" role="img" aria-label="Gráfico de barras comparando símbolos exigidos: Português 2, Python 12, Portugol 18, JavaScript 24, C 29">
+              <g font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#111827">
+                <!-- Linhas guia -->
+                <line x1="120" y1="15" x2="120" y2="195" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="230" y1="15" x2="230" y2="195" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                <line x1="340" y1="15" x2="340" y2="195" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                <line x1="450" y1="15" x2="450" y2="195" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+
+                <!-- Português .ptg: 2 -->
+                <text x="110" y="38" text-anchor="end" font-weight="700" fill="#064e29">Português (.ptg)</text>
+                <rect x="120" y="22" width="24" height="24" rx="5" fill="#0b6e3a"/>
+                <text x="152" y="39" font-weight="700" fill="#064e29">2 símbolos</text>
+
+                <!-- Python: 12 -->
+                <text x="110" y="74" text-anchor="end">Python</text>
+                <rect x="120" y="58" width="136" height="24" rx="5" fill="#f5c400"/>
+                <text x="264" y="75" font-weight="600">12</text>
+
+                <!-- Portugol: 18 -->
+                <text x="110" y="110" text-anchor="end">Portugol</text>
+                <rect x="120" y="94" width="204" height="24" rx="5" fill="#2f855a"/>
+                <text x="332" y="111" font-weight="600">18</text>
+
+                <!-- JavaScript: 24 -->
+                <text x="110" y="146" text-anchor="end">JavaScript</text>
+                <rect x="120" y="130" width="272" height="24" rx="5" fill="#64748b"/>
+                <text x="400" y="147" font-weight="600">24</text>
+
+                <!-- C: 29 -->
+                <text x="110" y="182" text-anchor="end">C</text>
+                <rect x="120" y="166" width="328" height="24" rx="5" fill="#334155"/>
+                <text x="456" y="183" font-weight="600">29</text>
+              </g>
+            </svg>
+            <p class="chart-note">Em <code>.ptg</code>, os únicos símbolos necessários nesse algoritmo são os parênteses da conta <code>(a + b) / 2</code>.</p>
+          </div>
+
+          <!-- GRÁFICO 2: Recursos prontos sem instalar pacotes -->
+          <div class="chart-card">
+            <h3>Recursos embutidos sem instalar pacotes (de 5)</h3>
+            <p class="chart-sub">Critérios: sintaxe PT, sem chaves/vírgulas, tradução PT/EN/ES, IA tabular nativa e geração Web/API/MCP.</p>
+            <svg class="chart-svg" viewBox="0 0 500 220" role="img" aria-label="Gráfico comparando recursos nativos: Português 5 de 5, Portugol 1 de 5, Python padrão 1 de 5, JavaScript padrão 0 de 5">
+              <g font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#111827">
+                <!-- Eixo base -->
+                <line x1="50" y1="180" x2="470" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="50" y1="148" x2="470" y2="148" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                <line x1="50" y1="116" x2="470" y2="116" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                <line x1="50" y1="84" x2="470" y2="84" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                <line x1="50" y1="52" x2="470" y2="52" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                <line x1="50" y1="20" x2="470" y2="20" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+
+                <text x="38" y="184" text-anchor="end" font-size="11" fill="#4b5563">0</text>
+                <text x="38" y="120" text-anchor="end" font-size="11" fill="#4b5563">2</text>
+                <text x="38" y="56" text-anchor="end" font-size="11" fill="#4b5563">4</text>
+                <text x="38" y="24" text-anchor="end" font-size="11" fill="#4b5563">5</text>
+
+                <!-- Português: 5 -->
+                <rect x="82" y="20" width="66" height="160" rx="6" fill="#0b6e3a"/>
+                <text x="115" y="14" text-anchor="middle" font-weight="700" fill="#064e29">5 / 5</text>
+                <text x="115" y="202" text-anchor="middle" font-weight="700" fill="#064e29">Português</text>
+
+                <!-- Portugol: 1 -->
+                <rect x="188" y="148" width="66" height="32" rx="6" fill="#f5c400"/>
+                <text x="221" y="141" text-anchor="middle" font-weight="700">1 / 5</text>
+                <text x="221" y="202" text-anchor="middle">Portugol</text>
+
+                <!-- Python padrão: 1 -->
+                <rect x="294" y="148" width="66" height="32" rx="6" fill="#475569"/>
+                <text x="327" y="141" text-anchor="middle" font-weight="700">1 / 5</text>
+                <text x="327" y="202" text-anchor="middle">Python padrão</text>
+
+                <!-- JS padrão: 0 -->
+                <rect x="400" y="176" width="66" height="4" rx="2" fill="#94a3b8"/>
+                <text x="433" y="168" text-anchor="middle" font-weight="700">0 / 5</text>
+                <text x="433" y="202" text-anchor="middle">JS padrão</text>
+              </g>
+            </svg>
+            <p class="chart-note">Comparação baseada nos recursos presentes na instalação padrão, sem pacotes externos (pip/npm).</p>
+          </div>
+
+          <!-- GRÁFICO 3: Fluxo do compilador -->
+          <div class="chart-card full">
+            <h3>Arquitetura do compilador Português (<code>crates/compilador</code> → 5 destinos)</h3>
+            <p class="chart-sub">Você escreve apenas em <code>.ptg</code>. O compilador gera a forma interna em inglês e o JavaScript com source map ECMA-426.</p>
+            <svg class="chart-svg" viewBox="0 0 920 175" role="img" aria-label="Fluxo do compilador: Código .ptg passa pelo Compilador Rust e gera Forma Interna em inglês e JavaScript para Terminal, Web, API, Webhook e MCP">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b6e3a"/>
+                </marker>
+              </defs>
+              <g font-family="Inter, Segoe UI, sans-serif">
+                <!-- Passo 1 -->
+                <rect x="10" y="45" width="165" height="82" rx="10" fill="#fef9dc" stroke="#d9a700" stroke-width="2"/>
+                <text x="92" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Arquivo .ptg</text>
+                <text x="92" y="96" text-anchor="middle" font-size="12" fill="#374151">PT / EN / ES</text>
+                <text x="92" y="113" text-anchor="middle" font-size="11" fill="#4b5563">Única fonte da verdade</text>
+
+                <line x1="175" y1="86" x2="218" y2="86" stroke="#0b6e3a" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <!-- Passo 2 -->
+                <rect x="222" y="34" width="210" height="104" rx="10" fill="#0b6e3a"/>
+                <text x="327" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Compilador Rust (ptg)</text>
+                <text x="327" y="88" text-anchor="middle" font-size="12" fill="#ffffff">Léxico • Sintaxe • Semântica</text>
+                <text x="327" y="108" text-anchor="middle" font-size="12" fill="#ffd43b">Zero I/O em crates/compilador</text>
+                <text x="327" y="126" text-anchor="middle" font-size="11" fill="#ffffff">Diagnósticos PTG-XXXX</text>
+
+                <!-- Seta superior (Forma interna) -->
+                <path d="M 432 62 L 486 42" stroke="#0b6e3a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                <rect x="490" y="12" width="205" height="58" rx="9" fill="#f6faf7" stroke="#0b6e3a" stroke-width="1.5"/>
+                <text x="592" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#064e29">output/&lt;proj&gt;/interno/</text>
+                <text x="592" y="56" text-anchor="middle" font-size="11.5" fill="#374151">Forma interna em inglês (saída)</text>
+
+                <!-- Seta inferior (JavaScript) -->
+                <path d="M 432 110 L 486 130" stroke="#0b6e3a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                <rect x="490" y="102" width="205" height="58" rx="9" fill="#131922"/>
+                <text x="592" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd166">JavaScript + Source Map</text>
+                <text x="592" y="146" text-anchor="middle" font-size="11.5" fill="#cbd5e1">ECMA-426 • Node.js 22.13+</text>
+
+                <!-- Seta para 5 destinos -->
+                <line x1="695" y1="131" x2="736" y2="86" stroke="#0b6e3a" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <!-- Destinos -->
+                <rect x="740" y="16" width="170" height="142" rx="10" fill="#ffffff" stroke="#bfd3c6" stroke-width="1.5"/>
+                <text x="825" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#064e29">5 Destinos prontos</text>
+                <text x="756" y="62" font-size="12" fill="#111827">• .ptg → Terminal</text>
+                <text x="756" y="83" font-size="12" fill="#111827">• .web.ptg → Página</text>
+                <text x="756" y="104" font-size="12" fill="#111827">• .api.ptg → API JSON</text>
+                <text x="756" y="125" font-size="12" fill="#111827">• .webhook.ptg → Webhook</text>
+                <text x="756" y="146" font-size="12" fill="#111827">• .mcp.ptg → Tool IA</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tabela Comparativa -->
+        <h3>Comparativo detalhado por linguagem</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Critério</th>
+                <th>Português (<code>.ptg</code>)</th>
+                <th>Portugol</th>
+                <th>Python</th>
+                <th>JavaScript</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Idioma da sintaxe</strong></td>
+                <td><span class="pill-yes">PT, EN e ES + tradução</span></td>
+                <td><span class="pill-warn">Somente PT</span></td>
+                <td><span class="pill-no">Inglês</span></td>
+                <td><span class="pill-no">Inglês</span></td>
+              </tr>
+              <tr>
+                <td><strong>Acento opcional nas palavras-chave</strong></td>
+                <td><span class="pill-yes">Sim (função / funcao)</span></td>
+                <td><span class="pill-warn">Depende do dialeto</span></td>
+                <td><span class="pill-no">Não se aplica</span></td>
+                <td><span class="pill-no">Não se aplica</span></td>
+              </tr>
+              <tr>
+                <td><strong>Chaves <code>{ }</code>, vírgula e <code>;</code></strong></td>
+                <td><span class="pill-yes">Não usa</span></td>
+                <td><span class="pill-no">Usa chaves / vírgulas</span></td>
+                <td><span class="pill-warn">Usa <code>:</code> e vírgulas</span></td>
+                <td><span class="pill-no">Usa <code>{ }</code>, vírgula, <code>;</code></span></td>
+              </tr>
+              <tr>
+                <td><strong>Erros curtos em português com código</strong></td>
+                <td><span class="pill-yes">Sim (PTG-XXXX)</span></td>
+                <td><span class="pill-warn">Parcial</span></td>
+                <td><span class="pill-no">Em inglês</span></td>
+                <td><span class="pill-no">Em inglês</span></td>
+              </tr>
+              <tr>
+                <td><strong>IA tabular e LLM sem instalar pacotes</strong></td>
+                <td><span class="pill-yes">Sim (7 comandos)</span></td>
+                <td><span class="pill-no">Não</span></td>
+                <td><span class="pill-warn">Exige scikit-learn / SDKs</span></td>
+                <td><span class="pill-warn">Exige pacotes npm</span></td>
+              </tr>
+              <tr>
+                <td><strong>Gera Web, API, Webhook e MCP</strong></td>
+                <td><span class="pill-yes">Sim, pelo nome do arquivo</span></td>
+                <td><span class="pill-no">Foco didático</span></td>
+                <td><span class="pill-warn">Com frameworks</span></td>
+                <td><span class="pill-warn">Com frameworks</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: 3 IDIOMAS -->
+      <section id="idiomas" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Referência léxica</span>
+            <h2>Três idiomas e forma interna</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>A primeira linha define o idioma do arquivo: <code>idioma português</code> (padrão), <code>language english</code> ou <code>idioma español</code>. Ao compilar, o <code>ptg</code> grava automaticamente a cópia em inglês em <code>output/&lt;projeto&gt;/interno</code> — você não precisa editá-la.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Token</th><th>Português</th><th>English</th><th>Español</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Func</code></td><td><code>função</code>, <code>funcao</code></td><td><code>function</code></td><td><code>función</code>, <code>funcion</code></td></tr>
+              <tr><td><code>Var</code> / <code>Const</code></td><td><code>variável</code>, <code>constante</code></td><td><code>variable</code>, <code>constant</code></td><td><code>variable</code>, <code>constante</code></td></tr>
+              <tr><td><code>Return</code></td><td><code>retorne</code></td><td><code>return</code></td><td><code>retorna</code></td></tr>
+              <tr><td><code>If</code> / <code>Else</code></td><td><code>se</code> / <code>senão</code></td><td><code>if</code> / <code>else</code></td><td><code>si</code> / <code>sino</code></td></tr>
+              <tr><td><code>While</code></td><td><code>enquanto</code></td><td><code>while</code></td><td><code>mientras</code></td></tr>
+              <tr><td><code>For</code> / <code>In</code> / <code>Ate</code></td><td><code>para</code> / <code>em</code> / <code>até</code></td><td><code>for</code> / <code>in</code> / <code>to</code></td><td><code>para</code> / <code>en</code> / <code>hasta</code></td></tr>
+              <tr><td><code>Repita</code> / <code>Vezes</code></td><td><code>repita</code> / <code>vezes</code></td><td><code>repeat</code> / <code>times</code></td><td><code>repite</code> / <code>veces</code></td></tr>
+              <tr><td><code>Break</code> / <code>Continue</code></td><td><code>pare</code> / <code>continue</code></td><td><code>break</code> / <code>continue</code></td><td><code>rompe</code> / <code>continúa</code></td></tr>
+              <tr><td><code>True</code> / <code>False</code></td><td><code>verdadeiro</code> / <code>falso</code></td><td><code>true</code> / <code>false</code></td><td><code>verdadero</code> / <code>falso</code></td></tr>
+              <tr><td><code>And</code> / <code>Or</code> / <code>Not</code></td><td><code>e</code> / <code>ou</code> / <code>não</code></td><td><code>and</code> / <code>or</code> / <code>not</code></td><td><code>y</code> / <code>o</code> / <code>no</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: FUNÇÕES PRONTAS -->
+      <section id="funcoes" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Biblioteca padrão</span>
+            <h2>Funções prontas nos 3 idiomas</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Português</th><th>English</th><th>Español</th><th>O que faz</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>escreva</code></td><td><code>print</code></td><td><code>escribe</code></td><td>Mostra um valor na tela</td></tr>
+              <tr><td><code>leia</code></td><td><code>read</code></td><td><code>lee</code></td><td>Faz uma pergunta e devolve texto</td></tr>
+              <tr><td><code>número</code></td><td><code>number</code></td><td><code>número</code></td><td>Transforma um valor em número</td></tr>
+              <tr><td><code>texto</code></td><td><code>text</code></td><td><code>texto</code></td><td>Transforma um valor em texto</td></tr>
+              <tr><td><code>tamanho</code></td><td><code>length</code></td><td><code>longitud</code></td><td>Conta letras de um texto ou itens de uma lista</td></tr>
+              <tr><td><code>adicione</code></td><td><code>add</code></td><td><code>agrega</code></td><td>Coloca um item no final da lista</td></tr>
+              <tr><td><code>título</code></td><td><code>title</code></td><td><code>título</code></td><td>Define o título de uma página <code>.web.ptg</code></td></tr>
+              <tr><td><code>botão</code></td><td><code>button</code></td><td><code>botón</code></td><td>Cria um botão na página ligado a uma função</td></tr>
+              <tr><td><code>limpe</code></td><td><code>clear</code></td><td><code>limpia</code></td><td>Apaga as mensagens exibidas na página</td></tr>
+              <tr><td><code>guarde</code></td><td><code>save</code></td><td><code>guarda</code></td><td>Salva um valor no SQLite ou no navegador</td></tr>
+              <tr><td><code>busque</code></td><td><code>load</code></td><td><code>busca</code></td><td>Lê um valor salvo (com valor padrão se vazio)</td></tr>
+              <tr><td><code>abra</code></td><td><code>open</code></td><td><code>abre</code></td><td>Abre CSV, TXT, URL HTTPS ou conjunto Hugging Face</td></tr>
+              <tr><td><code>treine</code></td><td><code>train</code></td><td><code>entrena</code></td><td>Treina um modelo tabular (última coluna = resposta)</td></tr>
+              <tr><td><code>preveja</code></td><td><code>predict</code></td><td><code>predice</code></td><td>Prevê a resposta de uma linha nova</td></tr>
+              <tr><td><code>acerto</code></td><td><code>accuracy</code></td><td><code>acierto</code></td><td>Calcula nota de 0 a 100 em linhas fora do treino</td></tr>
+              <tr><td><code>agrupe</code></td><td><code>group</code></td><td><code>agrupa</code></td><td>Devolve o número do grupo de cada linha</td></tr>
+              <tr><td><code>pergunte</code></td><td><code>ask</code></td><td><code>pregunta</code></td><td>Conversa com Ollama local ou API OpenAI</td></tr>
+              <tr><td><code>encontre</code></td><td><code>find</code></td><td><code>encuentra</code></td><td>Retorna até 3 textos parecidos sem precisar de LLM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: DIAGNÓSTICOS -->
+      <section id="diagnosticos" class="doc-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Catálogo oficial</span>
+            <h2>Diagnósticos e códigos de erro (<code>PTG-XXXX</code>)</h2>
+          </div>
+          <div class="section-tools">
+            <button class="tool-btn" data-action="copy-ai">Copiar para IA</button>
+            <button class="tool-btn" data-action="view-md">Ver em Markdown</button>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>Cada erro mostra o arquivo, a linha exata, uma explicação curta e uma sugestão de correção. Filtre por categoria:</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar códigos de erro">
+          <button class="filter-pill active" data-cat="todos">Todos</button>
+          <button class="filter-pill" data-cat="lexico">Léxico (00xx)</button>
+          <button class="filter-pill" data-cat="sintaxe">Sintaxe (01xx)</button>
+          <button class="filter-pill" data-cat="tipos">Tipos (02xx)</button>
+          <button class="filter-pill" data-cat="escopo">Escopo (03xx)</button>
+          <button class="filter-pill" data-cat="traducao">Tradução (04xx)</button>
+          <button class="filter-pill" data-cat="execucao">Execução (05xx)</button>
+          <button class="filter-pill" data-cat="ambiente">Ambiente (09xx)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="diag-table">
+            <thead>
+              <tr><th>Código</th><th>Categoria</th><th>Severidade</th><th>Significado</th></tr>
+            </thead>
+            <tbody>
+              <tr data-cat="lexico"><td><code>PTG-0001</code></td><td>Léxico</td><td>Erro</td><td>Caractere inválido ou inesperado no código</td></tr>
+              <tr data-cat="lexico"><td><code>PTG-0002</code></td><td>Léxico</td><td>Erro</td><td>Texto (<code>"..."</code>) sem aspas de fechamento</td></tr>
+              <tr data-cat="lexico"><td><code>PTG-0005</code></td><td>Léxico</td><td>Erro</td><td>Número inválido ou acima de 2⁵³</td></tr>
+              <tr data-cat="lexico"><td><code>PTG-0007</code></td><td>Léxico</td><td>Aviso</td><td>Identificador visualmente confundível com outro (Unicode UTS #39)</td></tr>
+              <tr data-cat="lexico"><td><code>PTG-0009</code></td><td>Léxico</td><td>Erro</td><td>Diretiva de idioma desconhecida ou fora da primeira linha</td></tr>
+              <tr data-cat="lexico"><td><code>PTG-0010</code></td><td>Léxico</td><td>Erro</td><td>Símbolo que a linguagem não usa: <code>{</code>, <code>}</code>, <code>,</code>, <code>;</code>, <code>:</code> ou <code>-&gt;</code></td></tr>
+              <tr data-cat="sintaxe"><td><code>PTG-0101</code></td><td>Sintaxe</td><td>Erro</td><td>Palavra ou símbolo inesperado neste ponto</td></tr>
+              <tr data-cat="sintaxe"><td><code>PTG-0102</code></td><td>Sintaxe</td><td>Erro</td><td>Falta fechar <code>)</code> ou <code>]</code></td></tr>
+              <tr data-cat="sintaxe"><td><code>PTG-0106</code></td><td>Sintaxe</td><td>Erro</td><td><code>pare</code> ou <code>continue</code> usado fora de um laço</td></tr>
+              <tr data-cat="sintaxe"><td><code>PTG-0109</code></td><td>Sintaxe</td><td>Erro</td><td>Falta um bloco com recuo depois de <code>função</code>, <code>se</code>, <code>para</code> ou <code>enquanto</code></td></tr>
+              <tr data-cat="sintaxe"><td><code>PTG-0110</code></td><td>Sintaxe</td><td>Erro</td><td>Recuo no lugar errado ou diferente dos anteriores</td></tr>
+              <tr data-cat="tipos"><td><code>PTG-0202</code></td><td>Tipos</td><td>Erro</td><td>Condição precisa ser <code>verdadeiro</code> ou <code>falso</code></td></tr>
+              <tr data-cat="tipos"><td><code>PTG-0204</code></td><td>Tipos</td><td>Erro</td><td>Quantidade incorreta de argumentos na chamada</td></tr>
+              <tr data-cat="tipos"><td><code>PTG-0205</code></td><td>Tipos</td><td>Erro</td><td>Função devolve valor em um caminho e esquece em outro</td></tr>
+              <tr data-cat="tipos"><td><code>PTG-0213</code></td><td>Tipos</td><td>Erro</td><td><code>botão</code> precisa do nome de uma função sem parâmetros</td></tr>
+              <tr data-cat="escopo"><td><code>PTG-0301</code></td><td>Escopo</td><td>Erro</td><td>Nome usado antes de ser declarado</td></tr>
+              <tr data-cat="escopo"><td><code>PTG-0302</code></td><td>Escopo</td><td>Erro</td><td>Tentou mudar o valor de uma <code>constante</code></td></tr>
+              <tr data-cat="escopo"><td><code>PTG-0303</code></td><td>Escopo</td><td>Erro</td><td>Nome já criado neste bloco ou igual a uma função pronta</td></tr>
+              <tr data-cat="escopo"><td><code>PTG-0305</code></td><td>Escopo</td><td>Aviso</td><td>Nome novo, sem uso, muito parecido com outro já existente</td></tr>
+              <tr data-cat="traducao"><td><code>PTG-0401</code></td><td>Tradução</td><td>Erro</td><td>Nome escolhido vira palavra reservada no idioma de destino</td></tr>
+              <tr data-cat="traducao"><td><code>PTG-0402</code></td><td>Tradução</td><td>Erro</td><td>Não foi possível traduzir devido a erros léxicos no arquivo</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0502</code></td><td>Execução</td><td>Erro</td><td>Divisão por zero</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0504</code></td><td>Execução</td><td>Erro</td><td>Posição que não existe na lista</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0505</code></td><td>Execução</td><td>Erro</td><td>O valor não é um número</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0515</code></td><td>Execução</td><td>Erro</td><td>O nome ainda não recebeu um valor</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0516</code></td><td>Execução</td><td>Erro</td><td><code>abra</code> não encontrou ou não conseguiu ler o arquivo</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0517</code></td><td>Execução</td><td>Erro</td><td>A função não funciona em páginas (<code>.web.ptg</code>)</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0518</code></td><td>Execução</td><td>Erro</td><td>A tabela não serve para aprender, agrupar ou procurar</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0519</code></td><td>Execução</td><td>Erro</td><td>Não é um modelo, ou a linha não combina com ele</td></tr>
+              <tr data-cat="execucao"><td><code>PTG-0520</code></td><td>Execução</td><td>Erro</td><td>A IA não respondeu ou recusou o pedido</td></tr>
+              <tr data-cat="ambiente"><td><code>PTG-0901</code></td><td>Ambiente</td><td>Erro</td><td>Node.js não encontrado para executar o código gerado</td></tr>
+              <tr data-cat="ambiente"><td><code>PTG-0902</code></td><td>Ambiente</td><td>Erro</td><td>Erro ao ler ou gravar arquivo ou pasta</td></tr>
+              <tr data-cat="ambiente"><td><code>PTG-0905</code></td><td>Ambiente</td><td>Erro</td><td>A porta do painel está em uso</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- RODAPÉ -->
+      <footer class="footer">
+        <div class="footer-inner">
+          <div>
+            <strong>Português (.ptg)</strong> — Linguagem de programação simples em português.<br>
+            <span class="footer-meta">
+              Criada por <a href="https://www.linkedin.com/in/matheus-ai-pm/" target="_blank" rel="noopener noreferrer">Matheus Roberto (Mansilla - Oliveira) de Oliveira Souza</a>, fundador da <a href="https://mansilla-it.vercel.app/" target="_blank" rel="noopener noreferrer">mansi.lla</a>.
+            </span>
+          </div>
+          <div class="footer-meta">
+            <a href="https://github.com/eumatoliveira/portugues" target="_blank" rel="noopener noreferrer">GitHub (eumatoliveira/portugues)</a>
+            &nbsp;•&nbsp; Licença <strong>MIT OR Apache-2.0</strong>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal Ver em Markdown (estilo Stripe API) -->
+  <div id="md-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="md-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="md-modal-title">Markdown</h3>
+        <button class="copy-btn" data-close-modal aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <pre id="md-modal-pre"></pre>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" data-close-modal>Fechar</button>
+        <button id="md-modal-copy" class="btn btn-primary">Copiar Markdown</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

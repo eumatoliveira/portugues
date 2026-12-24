@@ -7,7 +7,7 @@
 <p align="center">
   <img src="docs/imagens/bandeira-brasil.png" width="48" alt="Bandeira do Brasil"><br>
   Uma linguagem de programação simples, em português.<br>
-  <a href="docs/README.en.md">Read in English</a>
+  <a href="https://portugues-docs.vercel.app"><strong>Documentação oficial (Vercel)</strong></a> • <a href="docs/README.en.md">Read in English</a>
 </p>
 
 ## O que é

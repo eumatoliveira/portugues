@@ -23,3 +23,6 @@ __pycache__/
 
 # Repositórios gerados pelo ptg
 output/
+
+# Metadados locais da Vercel
+.vercel/

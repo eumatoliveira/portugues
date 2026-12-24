@@ -41,6 +41,13 @@ description: >-
 4. `cargo run -p terminal --bin ptg -- executar docs/exemplos/ola.ptg`
 5. `node pacotes/npm/testes/painel.mjs`
 
+## Site de documentação e publicação
+- Repositório oficial: `https://github.com/eumatoliveira/portugues` (público).
+- Site de documentação: `docs/site/` (HTML/CSS/JS estático puro, sem dependências npm, deploy na Vercel em `portugues-docs` -> `https://portugues-docs.vercel.app`).
+- Identidade visual do site: fundo branco, verde Brasil (`#0B6E3A` com texto branco) e amarelo (`#F5C400` / `#FEF9DC` sempre com texto preto `#111827`), respeitando contraste WCAG AA.
+- Proibido adicionar playground executável no navegador no site de documentação.
+- Sempre que novos comandos, palavras-chave ou códigos `PTG-XXXX` forem adicionados, atualizar `docs/site/` junto com `docs/guia.md` e `docs/especificacao/`.
+
 ## Fontes
 Toda decisão técnica cita `docs/especificacao/fontes.md` com status ✅ verificado / ⚠️ reverificar /
 ❌ NÃO CONFIRMADO. Páginas com CAPTCHA/anti-bot: registrar como bloqueadas, nunca contornar.

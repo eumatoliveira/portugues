@@ -4,7 +4,7 @@
 
 # Português
 
-[Leia em português](../README.md)
+[Official Documentation (Vercel)](https://portugues-docs.vercel.app) • [Leia em português](../README.md)
 
 Português is a **research project** about making programming easier for neurodivergent people, for people with memory difficulties, and for anyone who wants to become a programmer or work with programming. It is still a test: the benefits are what the research wants to find out, and they have not been measured yet.
 
