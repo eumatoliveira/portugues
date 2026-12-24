@@ -1,0 +1,7 @@
+idioma português
+escreva(0.1 + 0.2 == 0.3)
+escreva(0.1 + 0.2)
+escreva(7 / 2)
+escreva(-7 % 3)
+escreva([1 -2 3 - 1])
+escreva([1 "a"] == [1 "a"])

@@ -1,0 +1,6 @@
+idioma español
+variable lista = [1 2]
+agrega(lista 3)
+mientras longitud(lista) < 5
+    agrega(lista longitud(lista) + 1)
+escribe(lista)

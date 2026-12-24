@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ptg-chave" content="%CHAVE%">
+  <title>Painel · Português</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/painel.css">
+</head>
+<body>
+  <a class="pular" href="#tela">Ir para o conteúdo</a>
+  <aside id="lateral" class="lateral">
+    <a class="marca" href="#inicio">Português <span>painel</span></a>
+    <label class="seletor" id="seletor">Projeto <select id="projeto-atual"></select></label>
+    <nav id="menu" aria-label="Menu"></nav>
+    <label class="seletor tema">Tema
+      <select id="tema">
+        <option value="">Igual ao computador</option>
+        <option value="claro">Claro</option>
+        <option value="escuro">Escuro</option>
+      </select>
+    </label>
+  </aside>
+  <div class="corpo">
+    <header class="topo">
+      <button id="abrir-menu" class="botao" type="button" aria-expanded="false" aria-controls="lateral">Menu</button>
+      <div class="busca" id="busca">
+        <input id="buscar" type="search" placeholder="Buscar no painel (tecla /)" aria-label="Buscar no painel" autocomplete="off">
+        <ul id="achados" hidden></ul>
+      </div>
+      <button id="desligar-tudo" class="botao perigo" type="button">Desligar tudo</button>
+    </header>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+    <main>
+      <div id="cabeca" class="cabeca"></div>
+      <div id="tela" tabindex="-1"></div>
+    </main>
+  </div>
+  <noscript>O painel precisa de JavaScript.</noscript>
+  <script type="module" src="/painel.js"></script>
+</body>
+</html>

@@ -20,3 +20,6 @@ __pycache__/
 
 # Local extension packages / Pacotes locais da extensão
 *.vsix
+
+# Repositórios gerados pelo ptg
+output/

@@ -1,0 +1,12 @@
+idioma español
+
+// Suma dos números.
+función sumar a b
+    retorna a + b
+
+// Calcula el promedio de una lista de notas.
+función promedio notas
+    suma = 0
+    para nota en notas
+        suma = suma + nota
+    retorna suma / longitud(notas)

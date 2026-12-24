@@ -1,0 +1,10 @@
+idioma português
+
+// Diz quantos itens de um produto existem no estoque.
+função consultar_estoque produto
+    retorne busque produto 0
+
+// Muda a quantidade de um produto no estoque.
+função mudar_estoque produto quantidade
+    guarde produto quantidade
+    retorne "{produto}: {quantidade}"

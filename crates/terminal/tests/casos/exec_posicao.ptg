@@ -1,0 +1,2 @@
+constante l = [1 2]
+escreva(l[5])

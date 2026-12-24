@@ -1,0 +1,5 @@
+idioma português
+// Responde usando só estes textos. Precisa de uma IA ligada, como o Ollama.
+regras = ["A loja abre às 9 horas." "Trocas em até 7 dias." "Aceitamos Pix e cartão."]
+dúvida = leia "Qual é a sua dúvida?"
+escreva pergunte dúvida regras

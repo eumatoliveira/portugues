@@ -1,0 +1,3 @@
+idioma português
+constante a = 2
+escreva("soma: {a + 1} chave: \{ crase: ` cifrão: ${a} aspas: \"ok\"")

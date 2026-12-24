@@ -1,0 +1,8 @@
+idioma português
+// Aprende o preço das casas. Os dados de casas.csv são inventados.
+casas = abra "casas.csv"
+modelo = treine casas
+escreva modelo
+
+preço = preveja modelo [75 2 "Praia"]
+escreva "Uma casa de 75 m² na Praia custa perto de {preço} mil."

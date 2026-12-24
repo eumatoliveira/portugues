@@ -1,9 +1,0 @@
-idioma português
-// Destino automático: web (gerado/web/index.html + loja.web.mjs)
-função principal() {
-    constante loja = "Minha Loja"
-    escreva("Bem-vindo à {loja}!")
-    para item em 1..=3 {
-        escreva("Produto {item}")
-    }
-}

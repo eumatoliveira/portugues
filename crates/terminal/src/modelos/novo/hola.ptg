@@ -1,0 +1,7 @@
+idioma español
+// Mi primer programa.
+nombre = lee "¿Cómo te llamas?"
+escribe "¡Hola, {nombre}!"
+
+para n en 1 hasta 3
+    escribe "Contando: {n}"

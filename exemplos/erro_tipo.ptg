@@ -1,3 +1,0 @@
-idioma português
-// Este arquivo tem um erro proposital para demonstrar o diagnóstico PTG-0201
-constante idade: Inteiro = "23"

@@ -1,0 +1,3 @@
+função f(n)
+    retorne f(n + 1)
+escreva(f(1))

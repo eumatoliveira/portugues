@@ -1,0 +1,15 @@
+idioma português
+variável i = 0
+enquanto verdadeiro
+    i = i + 1
+    se i == 2
+        continue
+    se i > 4
+        pare
+    escreva(i)
+para n em 3 até 1
+    escreva("nunca {n}")
+variável fim = 2
+para n em 1 até fim
+    fim = 10
+    escreva("n {n}")

@@ -1,0 +1,12 @@
+idioma português
+
+// Soma dois números.
+função somar a b
+    retorne a + b
+
+// Calcula a média de uma lista de notas.
+função média notas
+    soma = 0
+    para nota em notas
+        soma = soma + nota
+    retorne soma / tamanho(notas)

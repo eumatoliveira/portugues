@@ -1,0 +1,12 @@
+idioma português
+função média notas
+    soma = 0
+    para nota em notas
+        soma = soma + nota
+    retorne soma / tamanho(notas)
+
+notas = [7 8.5 10]
+se média(notas) >= 7
+    escreva "Aprovado com média {média(notas)}"
+senão
+    escreva "Reprovado"

@@ -1,0 +1,9 @@
+# Avisa quando sai uma versão nova das bibliotecas Rust e das ações do GitHub.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule: { interval: monthly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

@@ -1,0 +1,18 @@
+idioma português
+// Este arquivo mostra todas as cores da linguagem.
+nome = "Ana"
+total = 3
+
+função dobro n
+    retorne n * 2
+
+se total > 2 e não falso
+    escreva "Olá, {nome}!"
+senão
+    escreva dobro total
+
+repita 2 vezes
+    total = total + 1
+
+para n em 1 até 3
+    escreva "{n} vezes 2 é {dobro(n)}"

@@ -4,7 +4,7 @@ version = 3
 
 [[package]]
 name = "compilador"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "unicode-ident",
  "unicode-normalization",
@@ -13,7 +13,7 @@ dependencies = [
 
 [[package]]
 name = "terminal"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "compilador",
 ]

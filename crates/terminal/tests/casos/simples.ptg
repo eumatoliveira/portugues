@@ -1,0 +1,32 @@
+idioma português
+nome = leia "Nome?"
+idade = leia número "Idade?"
+escreva "Olá, {nome}!" idade + 1
+repita 2 vezes
+    escreva "oi"
+vezes = 3
+repita vezes vezes
+    vezes = vezes - 1
+escreva vezes
+se idade = 20 e nome != "Bia"
+    faixa = "vinte"
+senão
+    faixa = "outra"
+escreva faixa
+função dobro n
+    resultado = n * 2
+    retorne resultado
+função mostrar
+    escreva "total:" total
+total = dobro 4
+mostrar
+escreva dobro(total) (1 + 2) * 2 -1
+escreva (1 + 2) * 3
+x = dobro (2) + 1
+escreva x
+para número em [1 2]
+    se número = 2
+        achou = número
+escreva achou
+escreva busque "nada" 7
+escreva "dobro:" dobro dobro 3

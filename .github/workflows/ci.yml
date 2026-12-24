@@ -5,23 +5,47 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+# Um envio novo cancela o teste antigo do mesmo ramo.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_BUILD_WARNINGS: deny
+
 jobs:
   check-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          components: rustfmt, clippy
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+          node-version: 24
+          package-manager-cache: false
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
       - name: Format check
         run: cargo fmt --all -- --check
       - name: Clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets --locked
       - name: Unit, fuzz, and golden tests (requires Node)
-        run: cargo test --workspace
+        run: cargo test --workspace --locked
+      - name: Panel test
+        run: |
+          cargo build --release --locked -p terminal
+          mkdir -p pacotes/npm/native/linux-x64
+          cp target/release/ptg pacotes/npm/native/linux-x64/ptg
+          node pacotes/npm/testes/painel.mjs
+      - name: VS Code extension is up to date
+        run: |
+          node pacotes/vscode/gerar-extensao.cjs
+          git diff --exit-code pacotes/vscode
       - name: Legacy prototype v0.6 check
-        working-directory: prototipo-v0.6
+        working-directory: docs/legado/prototipo-v0.6
         run: node testes.js

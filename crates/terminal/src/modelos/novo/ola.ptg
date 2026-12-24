@@ -1,0 +1,7 @@
+idioma português
+// Meu primeiro programa.
+nome = leia "Qual é o seu nome?"
+escreva "Olá, {nome}!"
+
+para número em 1 até 3
+    escreva "Contando: {número}"

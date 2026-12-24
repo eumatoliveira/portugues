@@ -1,0 +1,7 @@
+idioma português
+função perguntar(texto_da_pergunta)
+    retorne leia(texto_da_pergunta)
+
+constante nome = perguntar("Nome? ")
+constante idade = número(perguntar("Idade? "))
+escreva("{nome} terá {idade + 1}")

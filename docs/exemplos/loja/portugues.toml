@@ -1,0 +1,10 @@
+[projeto]
+nome = "Loja de exemplo"
+idioma = "pt"
+
+[aparencia]
+cor = "verde"        # azul, verde, rosa, roxo, laranja
+tema = "auto"        # auto, claro, escuro
+fonte = "sistema"    # sistema, leitura, codigo
+tamanho = "normal"   # normal, grande
+animacoes = "sim"    # sim, nao

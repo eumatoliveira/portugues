@@ -1,12 +1,9 @@
 [workspace]
 resolver = "2"
-members = [
-    "compilador",
-    "terminal",
-]
+members = ["crates/*"]
 
 [workspace.package]
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 rust-version = "1.75"
@@ -18,3 +15,15 @@ missing_docs = "warn"
 
 [workspace.lints.clippy]
 all = "warn"
+
+# Desenvolvimento: só o necessário para mostrar arquivo e linha nos erros.
+[profile.dev]
+debug = "line-tables-only"
+
+# Bibliotecas de terceiros não precisam de dados de depuração.
+[profile.dev.package."*"]
+debug = false
+
+# Versão distribuída: binário menor.
+[profile.release]
+strip = true

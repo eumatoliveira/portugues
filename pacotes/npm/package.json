@@ -1,0 +1,25 @@
+{
+  "name": "portugues-lang",
+  "version": "0.4.0",
+  "description": "Compilador CLI `ptg` da linguagem Português (PT / EN / ES -> JavaScript ES Modules)",
+  "license": "MIT OR Apache-2.0",
+  "bin": {
+    "ptg": "bin/ptg.cjs"
+  },
+  "files": [
+    "bin/",
+    "native/",
+    "painel/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "keywords": [
+    "portugues",
+    "programming-language",
+    "compiler",
+    "ptg",
+    "multilingual"
+  ]
+}

@@ -1,67 +1,156 @@
-# Português — Linguagem de Programação (MVP v0.3)
+<p align="center">
+  <img src="docs/imagens/logo.png" width="260" alt="Logo da linguagem Português: duas pessoas de perfil, uma onça, um tucano e uma arara em uma floresta verde e amarela">
+</p>
 
-Linguagem de programação multiparadigma com superfície de **linguagem natural controlada** em **Português**, **English** e **Español**, compilada por um núcleo escrito em **Rust** para **JavaScript ES Modules** (`.mjs`) com comentários de origem e mapa de origem ECMA-426.
+<h1 align="center">Português</h1>
 
-> [Read in English → README.en.md](./README.en.md)
+<p align="center">
+  <img src="docs/imagens/bandeira-brasil.png" width="48" alt="Bandeira do Brasil"><br>
+  Uma linguagem de programação simples, em português.<br>
+  <a href="docs/README.en.md">Read in English</a>
+</p>
 
-## Princípios
+## O que é
 
-- **`.ptg` é a única fonte da verdade:** cada instrução no JS gerado leva `// arquivo.ptg:LINHA │ código original` + `.mjs.map` (ECMA-426).
-- **Acessibilidade cognitiva:** chaves `{}` explícitas, uma ideia por linha, palavras-chave aceitas com ou sem acento, diagnósticos curtos `PTG-XXXX` com sugestão de correção (`especificacao/acessibilidade.md`).
-- **Compilador 100% CPU e offline:** não exige GPU nem LLM. Assistente local opcional via RAG fica para a v0.6+.
-- **Núcleo puro + Adapters:** `compilador/` não faz I/O nem executa processos; efeitos externos ficam isolados em `terminal/`.
-- **Segurança básica desde o dia 1:** sem `eval`, escape seguro de palavras reservadas do ECMAScript e nenhuma instalação automática sem confirmação.
+O Português é um projeto de **pesquisa**. Ele estuda como facilitar a programação para:
 
-## Estrutura do repositório
+- pessoas neurodivergentes;
+- pessoas com esquecimento;
+- quem quer se tornar programador ou trabalhar com programação.
 
-| Pasta | Conteúdo |
-|---|---|
-| `compilador/` | Crate puro em Rust: léxico (NFC/XID/UTS #39), parser Pratt, AST canônica, tipos, diagnósticos, gerador JS, mapa ECMA-426 e tradutor PT/EN/ES |
-| `terminal/` | Binário CLI `ptg` + adapters (`ExecutorNode`, `projeto.rs`, `observador.rs`, `observabilidade.rs`) e harness golden |
-| `especificacao/` | Especificação formal v0.0.1 (`lexico.md`, `gramatica.ebnf`, `tipos.md`, `semantica.md`, `diagnosticos.md`, `acessibilidade.md`, `fontes.md`) |
-| `conhecimento/` | Curadoria do ecossistema (MCPs, APIs, webhooks, open source Rust, Hugging Face, GitHub e Stack Overflow) |
-| `exemplos/` | Programas oficiais em PT, EN, ES e projeto multi-destino (`api.backend.ptg` + `loja.web.ptg`) |
-| `testes/casos/` | Casos golden de saída e erro |
-| `documentacao/` | Roadmap completo (inclui GPU NVPTX, COBOL, mainframe, `ptg ambiente`, RAG/LLM local) |
-| `pacote-npm/` | Pacote npm (`portugues-lang`) que instala o comando global `ptg` com binário release |
-| `prototipo-v0.6/` | Legado de referência (gerador regex/templates, ML em Python, `colab/`, `cloud/`; `Portugol-Studio` excluído por licença LGPL/GPL) |
+A linguagem ainda está em teste. Os benefícios para esses públicos são o que a pesquisa quer descobrir, e ainda não foram medidos.
 
-## Primeiro programa
+## Como é o código
 
 ```text
 idioma português
-função principal() {
-    constante nome = "Matheus"
-    escreva("Olá, {nome}!")
-    para número em 1..=5 {
-        escreva(número)
-    }
-    escreva("Bem-vindo à linguagem Português!")
-}
+
+nome = leia "Qual é o seu nome?"
+escreva "Olá, {nome}!"
+
+repita 3 vezes
+    escreva "Viva!"
 ```
 
-## Comandos da CLI `ptg`
+Não há chaves, vírgulas, dois-pontos nem ponto e vírgula. Os parênteses só aparecem no meio de contas e condições. O espaço no começo da linha mostra o que está dentro de cada bloco.
 
-```powershell
-# Compilar e executar (requer Node.js no PATH)
-cargo run -p terminal --bin ptg -- executar exemplos/ola.ptg
+O que foi pensado para ajudar:
 
-# Gerar destinos backend e web
-cargo run -p terminal --bin ptg -- compilar exemplos/projeto
+- **Palavras em vez de símbolos:** `e`, `ou`, `não`, `até`.
+- **Acento é opcional** nas palavras da linguagem: `função` e `funcao` funcionam.
+- **Erros curtos**, com o lugar exato e uma sugestão.
+- **Cores com um só significado.** O amarelo mostra onde cada nome foi criado. Veja a [legenda](pacotes/vscode/README.md).
+- **Três idiomas:** português, inglês e espanhol, com tradução automática entre eles.
 
-# Observar mudanças e recompilar só o destino afetado
-cargo run -p terminal --bin ptg -- observar exemplos/projeto
+## Inteligência artificial
 
-# Verificar erros (texto ou JSON estilo LSP)
-cargo run -p terminal --bin ptg -- verificar exemplos/erro_tipo.ptg
-cargo run -p terminal --bin ptg -- verificar exemplos/erro_tipo.ptg --formato json
+O programa aprende com uma tabela, sem instalar nada a mais:
 
-# Traduzir preservando comentários e formatação
-cargo run -p terminal --bin ptg -- traduzir exemplos/ola.ptg --para es
+```text
+casas = abra "casas.csv"
+modelo = treine casas
+escreva preveja modelo [75 2 "Praia"]
 ```
 
-Aliases EN/ES: `new`/`nuevo`, `run`/`ejecutar`, `build`/`compila`, `check`/`verifica`, `watch`, `translate`/`traduce`.
+Também dá para agrupar dados, procurar textos parecidos e conversar com um modelo de linguagem, como os do Ollama. Veja o [guia](docs/guia.md#10-aprender-com-dados) e os [exemplos](docs/exemplos/ia).
+
+Não faz redes neurais, imagens nem treino de modelos de linguagem.
+
+## Como começar
+
+Você precisa do [Node.js](https://nodejs.org) 22.13 ou mais novo. No Windows, o compilador também precisa do WSL com Ubuntu.
+
+1. Abra um terminal nesta pasta e instale:
+
+   ```powershell
+   npm install -g ./pacotes/npm
+   ```
+
+2. Crie um projeto:
+
+   ```powershell
+   ptg novo meu-projeto
+   ```
+
+3. Abra o painel:
+
+   ```powershell
+   ptg painel
+   ```
+
+4. No painel, escolha a pasta e clique em **Compilar**. O projeto liga sozinho.
+5. Para parar, clique em **Desligar** ou em **Desligar tudo**.
+
+## Painel
+
+O painel é uma página que roda só no seu computador. Nele você pode:
+
+- ver os projetos, o tamanho, os erros e se estão ligados;
+- ver gráficos de pedidos, processador, memória e disco;
+- compilar, desligar e desinstalar;
+- ligar o Docker e usar o projeto dentro dele;
+- criar e mudar tabelas, colunas e linhas do banco de dados, ver o mapa das ligações, usar SQL e baixar CSV;
+- fazer cópias do banco, na hora ou uma por dia, e voltar para uma delas;
+- procurar nos registros e baixar em CSV;
+- escrever e salvar os arquivos `.ptg`, e voltar para uma versão antiga;
+- testar funções e chamar uma função na hora marcada;
+- conferir a saúde do projeto: alertas, erros agrupados e religar se ele parar;
+- ver conselhos do que arrumar e o histórico do que foi feito;
+- criar redirecionamentos, página de erro e aviso de manutenção;
+- guardar variáveis e senhas fora do código;
+- mudar cor, fonte, tema e porta;
+- instalar o que falta. O PowerShell abre como administrador e pergunta antes de cada programa.
+
+A agenda, os alertas e a cópia diária só funcionam com o painel aberto.
+
+## VS Code
+
+A extensão fica em [pacotes/vscode](pacotes/vscode/README.md). Ela colore o código, mostra os erros e gera o projeto quando você salva. Os botões **Compilar** e **Desligar** ficam na barra de baixo.
+
+## O que é gerado
+
+Cada projeto vira um repositório comum em `output/<projeto>`, com um passo a passo próprio:
+
+| Você escreve | Vira |
+|---|---|
+| `ola.ptg` | Programa de terminal |
+| `loja.web.ptg` | Página, com botões e campos |
+| `contas.api.ptg` | API |
+| `pedidos.webhook.ptg` | Webhook com assinatura conferida |
+| `estoque.mcp.ptg` | Ferramenta para assistentes de IA (MCP) |
+
+Você escreve em português. O compilador guarda o mesmo programa em inglês, na pasta `interno`, e gera JavaScript para rodar. O `Dockerfile` e o `package.json` são seus: pode mudar e colocar pacotes do npm.
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `ptg novo meu-projeto` | Cria um projeto |
+| `ptg executar ola.ptg` | Roda um programa |
+| `ptg compilar` | Atualiza a pasta `output` |
+| `ptg observar` | Compila a cada mudança |
+| `ptg verificar` | Mostra os erros |
+| `ptg traduzir ola.ptg --para en` | Traduz o código |
+| `ptg painel` | Abre o painel |
+
+## Pastas
+
+| Pasta | O que tem |
+|---|---|
+| `crates/compilador` | O compilador, em Rust |
+| `crates/terminal` | O comando `ptg` e os testes |
+| `pacotes/npm` | Instalador do `ptg` e o painel |
+| `pacotes/vscode` | Extensão do VS Code |
+| `docs` | [Guia](docs/guia.md), [exemplos](docs/exemplos), [especificação](docs/especificacao), [plano](docs/ROADMAP.md) e [catálogo de ferramentas](docs/catalogo-ecossistema.md) |
+
+Para mudar o compilador, use `cargo test --workspace`.
+
+## Quem criou
+
+A linguagem foi criada por **[Matheus Roberto (Mansilla - Oliveira) de Oliveira Souza](https://www.linkedin.com/in/matheus-ai-pm/)**, fundador da **[mansi.lla](https://mansilla-it.vercel.app/)**.
+
+LinkedIn: [www.linkedin.com/in/matheus-ai-pm](https://www.linkedin.com/in/matheus-ai-pm)
 
 ## Licença
 
-Dupla licença `MIT OR Apache-2.0` (`LICENSE-MIT` e `LICENSE-APACHE`).
+`MIT OR Apache-2.0`. Veja [LICENSE-MIT](LICENSE-MIT) e [LICENSE-APACHE](LICENSE-APACHE).

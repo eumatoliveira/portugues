@@ -1,0 +1,12 @@
+language english
+
+// Adds two numbers.
+function sum a b
+    return a + b
+
+// Finds the average of a list of grades.
+function average grades
+    total = 0
+    for grade in grades
+        total = total + grade
+    return total / length(grades)

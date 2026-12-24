@@ -1,0 +1,42 @@
+(* Gramática da linguagem Português 0.4.
+   MAIÚSCULAS são palavras da linguagem, em pt, en ou es (veja lexico.md).
+   RECUO e FIM_RECUO são o começo e o fim dos espaços à esquerda. *)
+
+programa    = [ diretiva ] { funcao | instrucao } ;
+diretiva    = ( "idioma" ( "português" | "español" ) | "language" "english" ) LINHA ;
+
+funcao      = FUNCAO NOME ( "(" { NOME } ")" | { NOME } ) bloco ;
+bloco       = LINHA RECUO instrucao { instrucao } FIM_RECUO ;
+
+instrucao   = [ VARIAVEL | CONSTANTE ] NOME "=" entrada LINHA
+            | alvo "=" entrada LINHA
+            | RETORNE [ entrada ] LINHA
+            | PARE LINHA
+            | CONTINUE LINHA
+            | SE expr bloco { SENAO SE expr bloco } [ SENAO bloco ]
+            | ENQUANTO expr bloco
+            | PARA NOME EM entrada [ ATE expr ] bloco
+            | REPITA expr VEZES bloco
+            | entrada LINHA ;
+entrada     = comando | expr ;
+comando     = NOME { expr } [ comando ]     (* sem parênteses: vai até o fim da linha *)
+            | LEIA NUMERO_ [ expr ] ;        (* leia número "Idade?" = número(leia("Idade?")) *)
+alvo        = NOME { "[" expr "]" } ;
+
+expr        = e { OU e } ;
+e           = igualdade { E igualdade } ;
+igualdade   = comparacao { ( "==" | "=" | "!=" ) comparacao } ;
+comparacao  = soma { ( "<" | "<=" | ">" | ">=" ) soma } ;
+soma        = produto { ( "+" | "-" ) produto } ;
+produto     = unario { ( "*" | "/" | "%" ) unario } ;
+unario      = ( "-" | NAO ) unario | chamada ;
+chamada     = valor { "(" { expr } ")" | "[" expr "]" } ;
+valor       = NUMERO | TEXTO | VERDADEIRO | FALSO | NOME
+            | "[" { expr } "]" | "(" expr ")" ;
+
+(* "=" só compara depois de SE e ENQUANTO.
+   REPITA e VEZES só são palavras da linguagem nesse lugar. *)
+
+(* Entre itens separados por espaço:
+   - "(" e "[" só continuam o item anterior quando estão colados nele;
+   - "-" com espaço antes e sem espaço depois começa um novo item: [3 -1]. *)

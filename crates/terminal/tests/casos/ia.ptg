@@ -1,0 +1,27 @@
+idioma português
+// Aprende com uma tabela. A última coluna é a resposta.
+notas = [[2 "reprovado"] [3 "reprovado"] [4 "reprovado"] [8 "aprovado"] [9 "aprovado"]]
+modelo = treine notas
+escreva modelo
+escreva preveja modelo [9.5]
+escreva preveja modelo [[1] [10]]
+se preveja(modelo [1]) = "reprovado"
+    escreva "Precisa estudar"
+
+// A resposta é um número: preço = 2 × tamanho + 1.
+casas = []
+para i em 1 até 20
+    adicione casas [i i * 2 + 1]
+preço = treine casas
+escreva preveja preço [30]
+escreva acerto preço
+
+// Um modelo pode ser guardado.
+guarde "preço" preço
+lido = busque "preço"
+escreva preveja lido [100]
+
+escreva agrupe [[1 1] [9 9] [1 2] [8 9]] 2
+textos = ["O gato dorme na cama" "A loja abre às nove horas" "O carro é azul"]
+para achado em encontre "que horas a loja abre?" textos
+    escreva achado

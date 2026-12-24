@@ -1,0 +1,3 @@
+constante zero = 0
+escreva(1)
+escreva(1 / zero)

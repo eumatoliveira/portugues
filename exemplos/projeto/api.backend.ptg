@@ -1,6 +1,0 @@
-idioma português
-// Destino automático: backend (gerado/backend/api.backend.mjs)
-função principal() {
-    constante servico = "API Português"
-    escreva("Serviço ativo: {servico}")
-}

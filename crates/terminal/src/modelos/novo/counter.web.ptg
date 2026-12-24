@@ -1,0 +1,20 @@
+language english
+title "Counter"
+total = load "total" 0
+
+function show
+    clear
+    print "Total: {total}"
+    save "total" total
+
+function add_one
+    total = total + 1
+    show
+
+function reset
+    total = 0
+    show
+
+button "Add" add_one
+button "Reset" reset
+show

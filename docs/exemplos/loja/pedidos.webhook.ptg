@@ -1,0 +1,8 @@
+idioma português
+
+// Recebe um pedido e conta quantos já chegaram.
+função novo_pedido produto quantidade
+    total = busque("pedidos" 0) + 1
+    guarde "pedidos" total
+    escreva "Pedido {total}: {quantidade} de {produto}"
+    retorne total

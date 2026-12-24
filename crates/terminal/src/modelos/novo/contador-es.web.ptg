@@ -1,0 +1,20 @@
+idioma español
+título "Contador"
+total = busca "total" 0
+
+función mostrar
+    limpia
+    escribe "Total: {total}"
+    guarda "total" total
+
+función sumar
+    total = total + 1
+    mostrar
+
+función reiniciar
+    total = 0
+    mostrar
+
+botón "Sumar" sumar
+botón "Reiniciar" reiniciar
+mostrar

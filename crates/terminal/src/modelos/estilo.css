@@ -1,0 +1,80 @@
+/* Visual das páginas feitas em Português.
+   Mude as cores, a fonte e as animações no arquivo portugues.toml, em [aparencia]. */
+:root {
+  color-scheme: light;
+  --fundo: #f6f7f9; --superficie: #ffffff; --texto: #1f2937; --suave: #475569; --linha: #cbd5e1;
+  --erro: #9b1c1c; --erro-fundo: #fdecec; --certo: #14532d; --certo-fundo: #e7f6ec;
+  --azul: #0b5394; --verde: #00615c; --rosa: #a3195b; --roxo: #5b21b6; --laranja: #9a3412;
+  --sobre-cor: #ffffff;
+  --fonte: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tamanho: 1.125rem;
+  --canto: 0.75rem; --espaco: 1rem; --tempo: 180ms;
+  --cor: var(--azul);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --fundo: #12161d; --superficie: #1b212b; --texto: #eaf0f6; --suave: #c3ccd8; --linha: #465264;
+    --erro: #ffb4b4; --erro-fundo: #3a1a1d; --certo: #a7e8bd; --certo-fundo: #14301f;
+    --azul: #7cc4ff; --verde: #5be7e0; --rosa: #ff9fd0; --roxo: #c4b5fd; --laranja: #ffb38a;
+    --sobre-cor: #12161d;
+  }
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #12161d; --superficie: #1b212b; --texto: #eaf0f6; --suave: #c3ccd8; --linha: #465264;
+  --erro: #ffb4b4; --erro-fundo: #3a1a1d; --certo: #a7e8bd; --certo-fundo: #14301f;
+  --azul: #7cc4ff; --verde: #5be7e0; --rosa: #ff9fd0; --roxo: #c4b5fd; --laranja: #ffb38a;
+  --sobre-cor: #12161d;
+}
+[data-cor="verde"] { --cor: var(--verde); }
+[data-cor="rosa"] { --cor: var(--rosa); }
+[data-cor="roxo"] { --cor: var(--roxo); }
+[data-cor="laranja"] { --cor: var(--laranja); }
+[data-fonte="leitura"] { --fonte: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif; }
+[data-fonte="codigo"] { --fonte: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+[data-tamanho="grande"] { --tamanho: 1.375rem; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: var(--tamanho) / 1.6 var(--fonte);
+}
+main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; display: grid; gap: 1.25rem; }
+h1 { font-size: 1.75em; line-height: 1.25; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { font-size: 1.25em; margin: 1rem 0 0; }
+a { color: var(--cor); }
+code { background: var(--superficie); border: 1px solid var(--linha); border-radius: 0.375rem; padding: 0.1em 0.35em; overflow-wrap: anywhere; }
+
+.botao {
+  min-height: 2.75rem; padding: 0.55rem 1.25rem; border: 2px solid var(--cor); border-radius: var(--canto);
+  background: var(--cor); color: var(--sobre-cor); font: inherit; font-weight: 650; cursor: pointer;
+  transition: filter var(--tempo), transform var(--tempo);
+}
+.botao:hover { filter: brightness(1.12); }
+.botao:active { transform: scale(0.98); }
+.botao[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+.botao-claro { background: transparent; color: var(--cor); }
+:focus-visible { outline: 3px solid var(--cor); outline-offset: 3px; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.acoes:empty, .perguntas:empty { display: none; }
+.cartao, .mensagem, .alerta { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--canto); }
+.cartao { padding: 1.25rem; }
+.mensagens { display: grid; gap: 0.5rem; }
+.mensagem { margin: 0; padding: 0.6rem 1rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+.alerta { padding: 1rem; color: var(--erro); background: var(--erro-fundo); border-color: currentColor; }
+.alerta p { margin: 0.35rem 0; }
+.alerta-certo { color: var(--certo); background: var(--certo-fundo); }
+.pergunta { display: grid; gap: 0.75rem; justify-items: start; }
+.rotulo { font-weight: 650; }
+.campo {
+  width: 100%; min-height: 2.75rem; padding: 0.55rem 0.85rem; font: inherit; color: var(--texto);
+  background: var(--fundo); border: 2px solid var(--suave); border-radius: var(--canto);
+}
+.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+
+@keyframes surgir { from { opacity: 0; transform: translateY(0.5rem); } }
+.mensagem, .alerta, .pergunta { animation: surgir var(--tempo) ease-out; }
+[data-animacoes="nao"] * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

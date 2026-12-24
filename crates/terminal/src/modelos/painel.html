@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da linguagem Português</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1.125rem/1.6 system-ui, "Segoe UI", sans-serif; max-width: 38rem; margin: 4rem auto; padding: 0 1.25rem; }
+    h1 { line-height: 1.25; }
+    li { margin: 0.5rem 0; }
+    code { font-size: 0.95em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Painel da linguagem Português</h1>
+    <p id="estado" role="status">Procurando o painel…</p>
+    <div id="ajuda" hidden>
+      <p>O navegador não pode ligar programas sozinho. Por isso, o primeiro passo é seu:</p>
+      <ol>
+        <li>Nesta mesma pasta, abra <strong>Abrir painel.cmd</strong> com dois cliques.</li>
+        <li>Espere. Esta página muda sozinha quando o painel ligar.</li>
+      </ol>
+      <p>No Linux ou no Mac, use o comando <code>ptg painel</code>.</p>
+    </div>
+  </main>
+  <script>
+    const painel = "http://127.0.0.1:4170";
+    function procurar() {
+      const teste = document.createElement("script");
+      teste.src = painel + "/ligado.js?" + Date.now();
+      teste.onload = () => location.replace(painel);
+      teste.onerror = () => {
+        teste.remove();
+        document.getElementById("estado").textContent = "O painel está desligado.";
+        document.getElementById("ajuda").hidden = false;
+        setTimeout(procurar, 2000);
+      };
+      document.head.append(teste);
+    }
+    procurar();
+  </script>
+</body>
+</html>

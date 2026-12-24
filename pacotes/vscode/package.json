@@ -1,0 +1,333 @@
+{
+  "name": "portugues-lang-vscode",
+  "displayName": "Português (.ptg)",
+  "description": "Cores, ícone e edição da linguagem Português (.ptg) em português, inglês e espanhol",
+  "version": "0.7.0",
+  "publisher": "portugues-lang",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "icon": "icones/brasil.png",
+  "main": "./extension.js",
+  "keywords": [
+    "portugues",
+    "ptg",
+    "iniciantes",
+    "acessibilidade",
+    "multilingual"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Sem confiança na pasta, só as cores funcionam.",
+      "restrictedConfigurations": [
+        "ptg.executavel"
+      ]
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "ptg.compilar",
+        "title": "Compilar e ligar",
+        "category": "Português",
+        "icon": "$(play)"
+      },
+      {
+        "command": "ptg.desligar",
+        "title": "Desligar",
+        "category": "Português",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "ptg.executar",
+        "title": "Executar no terminal",
+        "category": "Português",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "ptg.painel",
+        "title": "Abrir painel",
+        "category": "Português",
+        "icon": "$(dashboard)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "ptg.compilar",
+          "when": "resourceLangId == ptg",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ptg.desligar",
+          "when": "resourceLangId == ptg",
+          "group": "navigation@2"
+        },
+        {
+          "command": "ptg.executar",
+          "when": "resourceLangId == ptg",
+          "group": "navigation@3"
+        },
+        {
+          "command": "ptg.painel",
+          "when": "resourceLangId == ptg",
+          "group": "navigation@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Português",
+      "properties": {
+        "ptg.executavel": {
+          "type": "string",
+          "default": "ptg",
+          "scope": "machine",
+          "description": "Comando do compilador. Mude só se `ptg` não for encontrado."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "ptg",
+        "aliases": [
+          "Português",
+          "portugues"
+        ],
+        "extensions": [
+          ".ptg"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icones/brasil.png",
+          "dark": "./icones/brasil.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ptg",
+        "scopeName": "source.ptg",
+        "path": "./ptg.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "[*]": {
+          "textMateRules": [
+            {
+              "name": "Palavras da linguagem",
+              "scope": [
+                "source.ptg keyword.control",
+                "source.ptg keyword.operator.logical",
+                "source.ptg keyword.other.directive",
+                "source.ptg storage.type.function",
+                "source.ptg storage.type.variable",
+                "source.ptg punctuation.section.interpolation"
+              ],
+              "settings": {
+                "foreground": "#FF9FD0",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "Funções",
+              "scope": [
+                "source.ptg entity.name.function"
+              ],
+              "settings": {
+                "foreground": "#7CC4FF",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Funções prontas",
+              "scope": [
+                "source.ptg support.function"
+              ],
+              "settings": {
+                "foreground": "#5BE7E0",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "Nome criado aqui",
+              "scope": [
+                "source.ptg variable.other.definition",
+                "source.ptg variable.parameter"
+              ],
+              "settings": {
+                "foreground": "#FFD166",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Textos",
+              "scope": [
+                "source.ptg string.quoted.double"
+              ],
+              "settings": {
+                "foreground": "#FFB38A",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Números e lógicos",
+              "scope": [
+                "source.ptg constant.numeric",
+                "source.ptg constant.language",
+                "source.ptg constant.character.escape"
+              ],
+              "settings": {
+                "foreground": "#C4B5FD",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Nomes seus",
+              "scope": [
+                "source.ptg variable.other.readwrite"
+              ],
+              "settings": {
+                "foreground": "#EAF0F6",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Sinais",
+              "scope": [
+                "source.ptg keyword.operator",
+                "source.ptg punctuation"
+              ],
+              "settings": {
+                "foreground": "#C3CCD8",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Comentários",
+              "scope": [
+                "source.ptg comment"
+              ],
+              "settings": {
+                "foreground": "#A3AEBF",
+                "fontStyle": ""
+              }
+            }
+          ]
+        },
+        "[*Light*][*light*][*Claro*][*Day*][*Dawn*][*Latte*]": {
+          "textMateRules": [
+            {
+              "name": "Palavras da linguagem",
+              "scope": [
+                "source.ptg keyword.control",
+                "source.ptg keyword.operator.logical",
+                "source.ptg keyword.other.directive",
+                "source.ptg storage.type.function",
+                "source.ptg storage.type.variable",
+                "source.ptg punctuation.section.interpolation"
+              ],
+              "settings": {
+                "foreground": "#A3195B",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "Funções",
+              "scope": [
+                "source.ptg entity.name.function"
+              ],
+              "settings": {
+                "foreground": "#0B5394",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Funções prontas",
+              "scope": [
+                "source.ptg support.function"
+              ],
+              "settings": {
+                "foreground": "#00615C",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "Nome criado aqui",
+              "scope": [
+                "source.ptg variable.other.definition",
+                "source.ptg variable.parameter"
+              ],
+              "settings": {
+                "foreground": "#7A4B00",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Textos",
+              "scope": [
+                "source.ptg string.quoted.double"
+              ],
+              "settings": {
+                "foreground": "#9A3412",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Números e lógicos",
+              "scope": [
+                "source.ptg constant.numeric",
+                "source.ptg constant.language",
+                "source.ptg constant.character.escape"
+              ],
+              "settings": {
+                "foreground": "#5B21B6",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Nomes seus",
+              "scope": [
+                "source.ptg variable.other.readwrite"
+              ],
+              "settings": {
+                "foreground": "#1F2937",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Sinais",
+              "scope": [
+                "source.ptg keyword.operator",
+                "source.ptg punctuation"
+              ],
+              "settings": {
+                "foreground": "#475569",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "Comentários",
+              "scope": [
+                "source.ptg comment"
+              ],
+              "settings": {
+                "foreground": "#5A6472",
+                "fontStyle": ""
+              }
+            }
+          ]
+        }
+      },
+      "[ptg]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+      }
+    }
+  }
+}

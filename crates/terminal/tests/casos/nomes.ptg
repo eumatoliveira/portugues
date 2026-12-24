@@ -1,0 +1,11 @@
+idioma português
+constante class = "a"
+constante await = "b"
+constante console = "c"
+função new(this)
+    retorne "{class}{await}{console}{this}"
+escreva(new("d"))
+se verdadeiro
+    variável class = "dentro"
+    escreva(class)
+escreva(class)
